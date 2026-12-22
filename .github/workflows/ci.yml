@@ -34,5 +34,5 @@ jobs:
       - run: uv run ruff check src tests benchmarks tools
       - run: uv run pytest
       - run: uv build
-      - run: uv run --no-sync python -c "import glob, subprocess, sys; wheels = glob.glob('dist/unified_libs-*.whl'); assert len(wheels) == 1, wheels; subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--force-reinstall', wheels[0]])"
+      - run: uv run --no-sync python -c "import glob, subprocess, sys; wheels = glob.glob('dist/unified_libs-*.whl'); assert len(wheels) == 1, wheels; subprocess.check_call(['uv', 'pip', 'install', '--python', sys.executable, '--force-reinstall', '--no-deps', wheels[0]])"
       - run: uv run --no-sync python -c "import unified_libs, unified_libs.cfb, unified_libs.hyphenation, unified_libs.math, unified_libs.odttf, unified_libs.ooxml_crypto, unified_libs.table_formula, unified_libs.textprep, unified_libs.unicode_text, unified_libs.xml; print(unified_libs.__version__)"

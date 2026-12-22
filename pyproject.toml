@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unified-libs"
+version = "2.0.0"
+description = "Standalone, stdlib-only Python libraries for text, XML, OOXML, and spreadsheet processing."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.12"
+authors = [{ name = "Berkay Gediz and unified-libs contributors" }]
+keywords = ["unicode", "xml", "ooxml", "spreadsheet", "libraries"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/berkaygediz/unified-libs"
+Repository = "https://github.com/berkaygediz/unified-libs"
+Issues = "https://github.com/berkaygediz/unified-libs/issues"
+Changelog = "https://github.com/berkaygediz/unified-libs/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+unicode-text = []
+xml = []
+cfb = []
+odttf = []
+ooxml-crypto = []
+table-formula = []
+hyphenation = []
+textprep = []
+math = []
+all = []
+dev = ["pytest>=8.0", "ruff>=0.6.0", "build>=1.2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["unified_libs*"]
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

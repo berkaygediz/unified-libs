@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --extra dev
+      - run: uv run ruff check src tests benchmarks tools
+      - run: uv run pytest
+      - run: uv build
+      - run: uv run --no-sync python -c "import glob, subprocess, sys; wheels = glob.glob('dist/unified_libs-*.whl'); assert len(wheels) == 1, wheels; subprocess.check_call([sys.executable, '-m', 'pip', 'install', '--force-reinstall', wheels[0]])"
+      - run: uv run --no-sync python -c "import unified_libs, unified_libs.cfb, unified_libs.hyphenation, unified_libs.math, unified_libs.odttf, unified_libs.ooxml_crypto, unified_libs.table_formula, unified_libs.textprep, unified_libs.unicode_text, unified_libs.xml; print(unified_libs.__version__)"

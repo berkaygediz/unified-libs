@@ -1,0 +1,4664 @@
+{
+ "provenance": {
+  "decision": "A12e",
+  "generator": "textprep-vectors",
+  "derivation": "Reviewed Unicode 17.0.0 and textprep layout regression vectors.",
+  "unicode_data_version": "17.0.0"
+ },
+ "computeSegmentLevels": [
+  {
+   "name": "plain-ltr",
+   "text": "hello",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseLevel": null,
+   "levels": null
+  },
+  {
+   "name": "plain-rtl",
+   "text": "שלום",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "arabic-hello",
+   "text": "مرحبا",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "mixed-ltr-rtl",
+   "text": "hello שלום world",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "baseLevel": null,
+   "levels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "mixed-rtl-ltr",
+   "text": "שלום hello",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "arabic-latin-digits",
+   "text": "abc 123 مرحبا",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "baseLevel": null,
+   "levels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "arabic-arabic-digits",
+   "text": "abc ١٢٣ مرحبا",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "baseLevel": null,
+   "levels": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "hebrew-punct",
+   "text": "שלום, עולם!",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "an-pairs",
+   "text": "12abc34",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "baseLevel": null,
+   "levels": null
+  },
+  {
+   "name": "es-cs",
+   "text": "a+1-2b",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "baseLevel": null,
+   "levels": null
+  },
+  {
+   "name": "et-run",
+   "text": "a$1$2b",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "baseLevel": null,
+   "levels": null
+  },
+  {
+   "name": "nsm-marks",
+   "text": "áb שלום",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "baseLevel": null,
+   "levels": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "baselevel-0-on-rtl",
+   "text": "שלום hello",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "baseLevel": 0,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "baselevel-1-on-ltr-start",
+   "text": "hello שלום",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "baseLevel": 1,
+   "levels": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "baselevel-0-plain-rtl",
+   "text": "שלום",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "baseLevel": 0,
+   "levels": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "baselevel-1-plain-ltr",
+   "text": "hello",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "baseLevel": 1,
+   "levels": null
+  },
+  {
+   "name": "empty",
+   "text": "",
+   "segStarts": [],
+   "baseLevel": null,
+   "levels": null
+  },
+  {
+   "name": "ltr-only-null",
+   "text": "abc",
+   "segStarts": [
+    0,
+    1,
+    2
+   ],
+   "baseLevel": null,
+   "levels": null
+  },
+  {
+   "name": "emoji-surrogate",
+   "text": "hi 😀 שלום",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "baseLevel": null,
+   "levels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "subset-starts",
+   "text": "hi 😀 שלום",
+   "segStarts": [
+    0,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "baseLevel": null,
+   "levels": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "rtl-with-an-number",
+   "text": "שלום ١٢٣ עולם",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "nsm-after-ltr-mixed",
+   "text": "á שלום",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "baseLevel": null,
+   "levels": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "nsm-after-al",
+   "text": "اَب",
+   "segStarts": [
+    0,
+    1,
+    2
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "es-between-en-rtl",
+   "text": "שלום 1+2 עולם",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "cs-between-an",
+   "text": "مرحبا 12,34 مرحبا",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "et-around-en",
+   "text": "שלום 12$ עולם",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "out-of-range-start",
+   "text": "שלום",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    99
+   ],
+   "baseLevel": null,
+   "levels": [
+    1,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "negative-start",
+   "text": "שלום",
+   "segStarts": [
+    -1,
+    0
+   ],
+   "baseLevel": null,
+   "levels": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "base0-punct-first",
+   "text": ", שלום",
+   "segStarts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "baseLevel": 0,
+   "levels": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "empty-segment-starts",
+   "text": "שלום",
+   "segStarts": [],
+   "baseLevel": null,
+   "levels": []
+  }
+ ],
+ "normalizeWhitespaceNormal": [
+  {
+   "text": "  hello   world  ",
+   "normalized": "hello world"
+  },
+  {
+   "text": "a \n b",
+   "normalized": "a b"
+  },
+  {
+   "text": "a\r\nb",
+   "normalized": "a b"
+  },
+  {
+   "text": " nbsp",
+   "normalized": " nbsp"
+  },
+  {
+   "text": "tab\tsep",
+   "normalized": "tab sep"
+  },
+  {
+   "text": "  mixed \t  ",
+   "normalized": " mixed"
+  },
+  {
+   "text": " ",
+   "normalized": ""
+  },
+  {
+   "text": "",
+   "normalized": ""
+  },
+  {
+   "text": "こんにちは　世界",
+   "normalized": "こんにちは　世界"
+  },
+  {
+   "text": "a  b",
+   "normalized": "a b"
+  },
+  {
+   "text": "multiple\t\ttabs",
+   "normalized": "multiple tabs"
+  },
+  {
+   "text": "\t\n\r\f ",
+   "normalized": ""
+  },
+  {
+   "text": "  narrow",
+   "normalized": "  narrow"
+  },
+  {
+   "text": "  ",
+   "normalized": "  "
+  }
+ ],
+ "isCJK": [
+  {
+   "s": "hello",
+   "isCJK": false
+  },
+  {
+   "s": "你好",
+   "isCJK": true
+  },
+  {
+   "s": "あいう",
+   "isCJK": true
+  },
+  {
+   "s": "한국어",
+   "isCJK": true
+  },
+  {
+   "s": "こんにちは",
+   "isCJK": true
+  },
+  {
+   "s": "ＡＢ",
+   "isCJK": true
+  },
+  {
+   "s": "한",
+   "isCJK": true
+  },
+  {
+   "s": "(tableName)",
+   "isCJK": false
+  },
+  {
+   "s": "、。",
+   "isCJK": true
+  },
+  {
+   "s": "",
+   "isCJK": false
+  },
+  {
+   "s": "ひらがな",
+   "isCJK": true
+  },
+  {
+   "s": "カタカナ",
+   "isCJK": true
+  },
+  {
+   "s": "한글",
+   "isCJK": true
+  },
+  {
+   "s": "中文abc",
+   "isCJK": true
+  },
+  {
+   "s": "😀",
+   "isCJK": false
+  },
+  {
+   "s": "é",
+   "isCJK": false
+  },
+  {
+   "s": "𠀀",
+   "isCJK": true
+  },
+  {
+   "s": "abc、def",
+   "isCJK": true
+  }
+ ],
+ "analyzeText": [
+  {
+   "text": "hello world",
+   "len": 3,
+   "texts": [
+    "hello",
+    " ",
+    "world"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    5,
+    6
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "hello world"
+  },
+  {
+   "text": "  leading and trailing  ",
+   "len": 5,
+   "texts": [
+    "leading",
+    " ",
+    "and",
+    " ",
+    "trailing"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    7,
+    8,
+    11,
+    12
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 5,
+     "consumedEndSegmentIndex": 5
+    }
+   ],
+   "normalized": "leading and trailing"
+  },
+  {
+   "text": "one\ttwo",
+   "len": 3,
+   "texts": [
+    "one",
+    " ",
+    "two"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    3,
+    4
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "one two"
+  },
+  {
+   "text": "line\nbreak",
+   "len": 3,
+   "texts": [
+    "line",
+    " ",
+    "break"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    4,
+    5
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "line break"
+  },
+  {
+   "text": "two spaces",
+   "len": 1,
+   "texts": [
+    "two spaces"
+   ],
+   "isWordLike": [
+    true
+   ],
+   "kinds": [
+    "text"
+   ],
+   "starts": [
+    0
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 1,
+     "consumedEndSegmentIndex": 1
+    }
+   ],
+   "normalized": "two spaces"
+  },
+  {
+   "text": "zero​width",
+   "len": 3,
+   "texts": [
+    "zero",
+    "​",
+    "width"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "zero-width-break",
+    "text"
+   ],
+   "starts": [
+    0,
+    4,
+    5
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "zero​width"
+  },
+  {
+   "text": "soft­hyphen",
+   "len": 3,
+   "texts": [
+    "soft",
+    "­",
+    "hyphen"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "soft-hyphen",
+    "text"
+   ],
+   "starts": [
+    0,
+    4,
+    5
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "soft­hyphen"
+  },
+  {
+   "text": "你好。世界",
+   "len": 4,
+   "texts": [
+    "你",
+    "好。",
+    "世",
+    "界"
+   ],
+   "isWordLike": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "kinds": [
+    "text",
+    "text",
+    "text",
+    "text"
+   ],
+   "starts": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 4,
+     "consumedEndSegmentIndex": 4
+    }
+   ],
+   "normalized": "你好。世界"
+  },
+  {
+   "text": "end.”quoted",
+   "len": 2,
+   "texts": [
+    "end.”",
+    "quoted"
+   ],
+   "isWordLike": [
+    true,
+    true
+   ],
+   "kinds": [
+    "text",
+    "text"
+   ],
+   "starts": [
+    0,
+    5
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 2,
+     "consumedEndSegmentIndex": 2
+    }
+   ],
+   "normalized": "end.”quoted"
+  },
+  {
+   "text": "12.5 tokens",
+   "len": 3,
+   "texts": [
+    "12.5",
+    " ",
+    "tokens"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    4,
+    5
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "12.5 tokens"
+  },
+  {
+   "text": "keep-all 内容 テスト",
+   "len": 7,
+   "texts": [
+    "keep-",
+    "all",
+    " ",
+    "内",
+    "容",
+    " ",
+    "テスト"
+   ],
+   "isWordLike": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "text",
+    "space",
+    "text",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 7,
+     "consumedEndSegmentIndex": 7
+    }
+   ],
+   "normalized": "keep-all 内容 テスト"
+  },
+  {
+   "text": "a  b   c",
+   "len": 5,
+   "texts": [
+    "a",
+    " ",
+    "b",
+    " ",
+    "c"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 5,
+     "consumedEndSegmentIndex": 5
+    }
+   ],
+   "normalized": "a b c"
+  },
+  {
+   "text": "、始め",
+   "len": 3,
+   "texts": [
+    "、",
+    "始",
+    "め"
+   ],
+   "isWordLike": [
+    false,
+    true,
+    false
+   ],
+   "kinds": [
+    "text",
+    "text",
+    "text"
+   ],
+   "starts": [
+    0,
+    1,
+    2
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "、始め"
+  },
+  {
+   "text": "。終わり",
+   "len": 4,
+   "texts": [
+    "。",
+    "終",
+    "わ",
+    "り"
+   ],
+   "isWordLike": [
+    false,
+    true,
+    false,
+    false
+   ],
+   "kinds": [
+    "text",
+    "text",
+    "text",
+    "text"
+   ],
+   "starts": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 4,
+     "consumedEndSegmentIndex": 4
+    }
+   ],
+   "normalized": "。終わり"
+  },
+  {
+   "text": "mixed English 与中文 words",
+   "len": 9,
+   "texts": [
+    "mixed",
+    " ",
+    "English",
+    " ",
+    "与",
+    "中",
+    "文",
+    " ",
+    "words"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text",
+    "space",
+    "text",
+    "text",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    5,
+    6,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 9,
+     "consumedEndSegmentIndex": 9
+    }
+   ],
+   "normalized": "mixed English 与中文 words"
+  },
+  {
+   "text": "emoji 😀 here",
+   "len": 5,
+   "texts": [
+    "emoji",
+    " ",
+    "😀",
+    " ",
+    "here"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    5,
+    6,
+    8,
+    9
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 5,
+     "consumedEndSegmentIndex": 5
+    }
+   ],
+   "normalized": "emoji 😀 here"
+  },
+  {
+   "text": "​zwsp only",
+   "len": 4,
+   "texts": [
+    "​",
+    "zwsp",
+    " ",
+    "only"
+   ],
+   "isWordLike": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "zero-width-break",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    1,
+    5,
+    6
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 4,
+     "consumedEndSegmentIndex": 4
+    }
+   ],
+   "normalized": "​zwsp only"
+  },
+  {
+   "text": "trailing space ",
+   "len": 3,
+   "texts": [
+    "trailing",
+    " ",
+    "space"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    8,
+    9
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "trailing space"
+  },
+  {
+   "text": "\t leading tab",
+   "len": 3,
+   "texts": [
+    "leading",
+    " ",
+    "tab"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    7,
+    8
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "leading tab"
+  },
+  {
+   "text": "multiple   spaces",
+   "len": 3,
+   "texts": [
+    "multiple",
+    " ",
+    "spaces"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    8,
+    9
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "multiple spaces"
+  },
+  {
+   "text": "a\tb\nc",
+   "len": 5,
+   "texts": [
+    "a",
+    " ",
+    "b",
+    " ",
+    "c"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 5,
+     "consumedEndSegmentIndex": 5
+    }
+   ],
+   "normalized": "a b c"
+  },
+  {
+   "text": " leading nbsp",
+   "len": 3,
+   "texts": [
+    " leading",
+    " ",
+    "nbsp"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    8,
+    9
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": " leading nbsp"
+  },
+  {
+   "text": "line1\r\nline2",
+   "len": 3,
+   "texts": [
+    "line1",
+    " ",
+    "line2"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    5,
+    6
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "line1 line2"
+  },
+  {
+   "text": "“quoted” text",
+   "len": 3,
+   "texts": [
+    "“quoted”",
+    " ",
+    "text"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    8,
+    9
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 3,
+     "consumedEndSegmentIndex": 3
+    }
+   ],
+   "normalized": "“quoted” text"
+  },
+  {
+   "text": "日本語 テスト",
+   "len": 5,
+   "texts": [
+    "日",
+    "本",
+    "語",
+    " ",
+    "テスト"
+   ],
+   "isWordLike": [
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "text",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 5,
+     "consumedEndSegmentIndex": 5
+    }
+   ],
+   "normalized": "日本語 テスト"
+  },
+  {
+   "text": "emoji 😀😀 here",
+   "len": 6,
+   "texts": [
+    "emoji",
+    " ",
+    "😀",
+    "😀",
+    " ",
+    "here"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    5,
+    6,
+    8,
+    10,
+    11
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 6,
+     "consumedEndSegmentIndex": 6
+    }
+   ],
+   "normalized": "emoji 😀😀 here"
+  },
+  {
+   "text": "mixed 12.5 and 1,000",
+   "len": 7,
+   "texts": [
+    "mixed",
+    " ",
+    "12.5",
+    " ",
+    "and",
+    " ",
+    "1,000"
+   ],
+   "isWordLike": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "kinds": [
+    "text",
+    "space",
+    "text",
+    "space",
+    "text",
+    "space",
+    "text"
+   ],
+   "starts": [
+    0,
+    5,
+    6,
+    10,
+    11,
+    14,
+    15
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 7,
+     "consumedEndSegmentIndex": 7
+    }
+   ],
+   "normalized": "mixed 12.5 and 1,000"
+  },
+  {
+   "text": "narrow space",
+   "len": 1,
+   "texts": [
+    "narrow space"
+   ],
+   "isWordLike": [
+    true
+   ],
+   "kinds": [
+    "text"
+   ],
+   "starts": [
+    0
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 1,
+     "consumedEndSegmentIndex": 1
+    }
+   ],
+   "normalized": "narrow space"
+  },
+  {
+   "text": "word⁠joiner",
+   "len": 1,
+   "texts": [
+    "word⁠joiner"
+   ],
+   "isWordLike": [
+    true
+   ],
+   "kinds": [
+    "text"
+   ],
+   "starts": [
+    0
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 1,
+     "consumedEndSegmentIndex": 1
+    }
+   ],
+   "normalized": "word⁠joiner"
+  },
+  {
+   "text": "trailing nbsp",
+   "len": 1,
+   "texts": [
+    "trailing nbsp"
+   ],
+   "isWordLike": [
+    true
+   ],
+   "kinds": [
+    "text"
+   ],
+   "starts": [
+    0
+   ],
+   "chunks": [
+    {
+     "startSegmentIndex": 0,
+     "endSegmentIndex": 1,
+     "consumedEndSegmentIndex": 1
+    }
+   ],
+   "normalized": "trailing nbsp"
+  }
+ ],
+ "kinsoku": {
+  "start": [
+   "、",
+   "。",
+   "々",
+   "〉",
+   "》",
+   "」",
+   "』",
+   "】",
+   "〕",
+   "〗",
+   "〙",
+   "〛",
+   "〻",
+   "ゝ",
+   "ゞ",
+   "・",
+   "ー",
+   "ヽ",
+   "ヾ",
+   "！",
+   "）",
+   "，",
+   "．",
+   "：",
+   "；",
+   "？"
+  ],
+  "end": [
+   "\"",
+   "(",
+   "[",
+   "{",
+   "¡",
+   "«",
+   "¿",
+   "‘",
+   "‚",
+   "“",
+   "„",
+   "‹",
+   "⸘",
+   "〈",
+   "《",
+   "「",
+   "『",
+   "【",
+   "〔",
+   "〖",
+   "〘",
+   "〚",
+   "（"
+  ],
+  "leftSticky": [
+   "!",
+   "\"",
+   "%",
+   ")",
+   ",",
+   ".",
+   ":",
+   ";",
+   "?",
+   "]",
+   "}",
+   "»",
+   "،",
+   "؛",
+   "؟",
+   "।",
+   "॥",
+   "၊",
+   "။",
+   "၌",
+   "၍",
+   "၏",
+   "’",
+   "”",
+   "…",
+   "›"
+  ]
+ },
+ "endsWithClosingQuote": [
+  {
+   "t": "end.\"",
+   "r": false
+  },
+  {
+   "t": "end.”",
+   "r": true
+  },
+  {
+   "t": "plain",
+   "r": false
+  },
+  {
+   "t": "\"",
+   "r": false
+  },
+  {
+   "t": "end.”,",
+   "r": true
+  },
+  {
+   "t": "end.”…",
+   "r": true
+  },
+  {
+   "t": "、”",
+   "r": true
+  },
+  {
+   "t": "“",
+   "r": false
+  },
+  {
+   "t": "”",
+   "r": true
+  },
+  {
+   "t": "end. ”",
+   "r": true
+  },
+  {
+   "t": "a'b",
+   "r": false
+  },
+  {
+   "t": "😀”",
+   "r": true
+  },
+  {
+   "t": "𠀀”",
+   "r": true
+  },
+  {
+   "t": "",
+   "r": false
+  }
+ ],
+ "isNumericRunSegment": [
+  {
+   "t": "12",
+   "r": true
+  },
+  {
+   "t": "12.5",
+   "r": true
+  },
+  {
+   "t": "1,000",
+   "r": true
+  },
+  {
+   "t": "abc",
+   "r": false
+  },
+  {
+   "t": "12abc",
+   "r": false
+  },
+  {
+   "t": "",
+   "r": false
+  },
+  {
+   "t": "١٢٣",
+   "r": true
+  },
+  {
+   "t": "12:30",
+   "r": true
+  },
+  {
+   "t": "12/05",
+   "r": true
+  },
+  {
+   "t": "12×3",
+   "r": true
+  },
+  {
+   "t": "1.000.000",
+   "r": true
+  },
+  {
+   "t": "-5",
+   "r": true
+  },
+  {
+   "t": "+",
+   "r": true
+  },
+  {
+   "t": ",",
+   "r": true
+  },
+  {
+   "t": "12−3",
+   "r": false
+  }
+ ],
+ "canContinueKeepAll": [
+  {
+   "prev": "a",
+   "breakAfterPunctuation": false,
+   "r": true
+  },
+  {
+   "prev": "a.",
+   "breakAfterPunctuation": true,
+   "r": false
+  },
+  {
+   "prev": "a.",
+   "breakAfterPunctuation": false,
+   "r": true
+  },
+  {
+   "prev": "a",
+   "breakAfterPunctuation": true,
+   "r": true
+  },
+  {
+   "prev": "。",
+   "breakAfterPunctuation": true,
+   "r": false
+  },
+  {
+   "prev": "",
+   "breakAfterPunctuation": false,
+   "r": true
+  },
+  {
+   "prev": "a ",
+   "breakAfterPunctuation": true,
+   "r": false
+  },
+  {
+   "prev": "a ",
+   "breakAfterPunctuation": false,
+   "r": false
+  },
+  {
+   "prev": "a、",
+   "breakAfterPunctuation": true,
+   "r": false
+  },
+  {
+   "prev": "a、",
+   "breakAfterPunctuation": false,
+   "r": true
+  },
+  {
+   "prev": "a.b",
+   "breakAfterPunctuation": true,
+   "r": true
+  },
+  {
+   "prev": "”。",
+   "breakAfterPunctuation": true,
+   "r": false
+  }
+ ],
+ "parseFontSize": [
+  {
+   "f": "italic 700 16px Carlito",
+   "size": 16.0
+  },
+  {
+   "f": "400 10.5px Arimo",
+   "size": 10.5
+  },
+  {
+   "f": "bold 2rem serif",
+   "size": 16.0
+  },
+  {
+   "f": "16px sans-serif",
+   "size": 16.0
+  },
+  {
+   "f": "",
+   "size": 16.0
+  },
+  {
+   "f": "12",
+   "size": 16.0
+  },
+  {
+   "f": "12.5",
+   "size": 16.0
+  },
+  {
+   "f": " 12.5px  ",
+   "size": 12.5
+  },
+  {
+   "f": "0px",
+   "size": 0.0
+  },
+  {
+   "f": "-3px",
+   "size": 3.0
+  },
+  {
+   "f": "16PX",
+   "size": 16.0
+  },
+  {
+   "f": "1.5.5px",
+   "size": 5.5
+  },
+  {
+   "f": "px",
+   "size": 16.0
+  },
+  {
+   "f": "400 24px NotoSansSC",
+   "size": 24.0
+  }
+ ],
+ "getSegmentMetrics": [
+  {
+   "font": "400 16px Carlito",
+   "seg": "hello",
+   "width": 40.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "a b",
+   "width": 24.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "你好",
+   "width": 16.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "、",
+   "width": 8.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "😀",
+   "width": 16.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "x",
+   "width": 8.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "、。",
+   "width": 16.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "mix英文",
+   "width": 40.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "  ",
+   "width": 16.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "é",
+   "width": 8.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "á",
+   "width": 16.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "日本語",
+   "width": 24.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "😀😀",
+   "width": 32.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 16px Carlito",
+   "seg": "co­operate",
+   "width": 80.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "hello",
+   "width": 40.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "a b",
+   "width": 24.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "你好",
+   "width": 16.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "、",
+   "width": 8.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "😀",
+   "width": 16.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "x",
+   "width": 8.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "、。",
+   "width": 16.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "mix英文",
+   "width": 40.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "  ",
+   "width": 16.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "é",
+   "width": 8.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "á",
+   "width": 16.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "日本語",
+   "width": 24.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "😀😀",
+   "width": 32.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "italic 700 12px Arimo",
+   "seg": "co­operate",
+   "width": 80.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "hello",
+   "width": 40.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "a b",
+   "width": 24.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "你好",
+   "width": 16.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "、",
+   "width": 8.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "😀",
+   "width": 16.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "x",
+   "width": 8.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "、。",
+   "width": 16.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "mix英文",
+   "width": 40.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "  ",
+   "width": 16.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "é",
+   "width": 8.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "á",
+   "width": 16.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "日本語",
+   "width": 24.0,
+   "containsCJK": true,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "😀😀",
+   "width": 32.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  },
+  {
+   "font": "400 24px NotoSansSC",
+   "seg": "co­operate",
+   "width": 80.0,
+   "containsCJK": false,
+   "emojiCount": null,
+   "breakableFitMode": null,
+   "breakableFitAdvances": null
+  }
+ ],
+ "richInline": [
+  {
+   "name": "single-word",
+   "items": [
+    {
+     "text": "hello",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "hello",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 40,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "hello",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 20,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "he",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 2
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "ll",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 4
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "o",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "two-words",
+   "items": [
+    {
+     "text": "hello world",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "hello world",
+         "gapBefore": 0.0,
+         "occupiedWidth": 88.0
+        }
+       ],
+       "width": 88.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 60,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "hello ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "world",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 45,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "hello ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "world",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 40,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "hello ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "world",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "multi-run-styles",
+   "items": [
+    {
+     "text": "bold ",
+     "font": "700 16px Carlito"
+    },
+    {
+     "text": "and italic",
+     "font": "italic 400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "bold",
+         "gapBefore": 0.0,
+         "occupiedWidth": 32.0
+        },
+        {
+         "itemIndex": 1,
+         "text": "and italic",
+         "gapBefore": 8.0,
+         "occupiedWidth": 80.0
+        }
+       ],
+       "width": 120.0,
+       "end": {
+        "itemIndex": 2,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 70,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "bold",
+         "gapBefore": 0.0,
+         "occupiedWidth": 32.0
+        },
+        {
+         "itemIndex": 1,
+         "text": "and ",
+         "gapBefore": 8.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 64.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 1,
+         "text": "italic",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 2,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 50,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "bold",
+         "gapBefore": 0.0,
+         "occupiedWidth": 32.0
+        }
+       ],
+       "width": 32.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 1,
+         "text": "and ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 1,
+         "text": "italic",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 2,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "spaces-collapse",
+   "items": [
+    {
+     "text": "  a   b  c  ",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "a b c",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 60,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "a b c",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "break-never-pill",
+   "items": [
+    {
+     "text": "mention chip",
+     "font": "400 16px Carlito",
+     "break": "never"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "mention chip",
+         "gapBefore": 0.0,
+         "occupiedWidth": 96.0
+        }
+       ],
+       "width": 96.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 50,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "mention chip",
+         "gapBefore": 0.0,
+         "occupiedWidth": 96.0
+        }
+       ],
+       "width": 96.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "extra-width",
+   "items": [
+    {
+     "text": "ab",
+     "font": "400 16px Carlito",
+     "extraWidth": 30
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "ab",
+         "gapBefore": 0.0,
+         "occupiedWidth": 46.0
+        }
+       ],
+       "width": 46.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 45,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "a",
+         "gapBefore": 0.0,
+         "occupiedWidth": 38.0
+        }
+       ],
+       "width": 38.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 1
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "b",
+         "gapBefore": 0.0,
+         "occupiedWidth": 38.0
+        }
+       ],
+       "width": 38.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 40,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "a",
+         "gapBefore": 0.0,
+         "occupiedWidth": 38.0
+        }
+       ],
+       "width": 38.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 1
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "b",
+         "gapBefore": 0.0,
+         "occupiedWidth": 38.0
+        }
+       ],
+       "width": 38.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "letter-spacing",
+   "items": [
+    {
+     "text": "abcd",
+     "font": "400 16px Carlito",
+     "letterSpacing": 4
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "abcd",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 50,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "abcd",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 40,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "abc",
+         "gapBefore": 0.0,
+         "occupiedWidth": 36.0
+        }
+       ],
+       "width": 36.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 3
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "d",
+         "gapBefore": 0.0,
+         "occupiedWidth": 12.0
+        }
+       ],
+       "width": 12.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cjk-chars",
+   "items": [
+    {
+     "text": "日本語のテキストです",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "日本語のテキストです",
+         "gapBefore": 0.0,
+         "occupiedWidth": 80.0
+        }
+       ],
+       "width": 80.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 80,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "日本語のテキストです",
+         "gapBefore": 0.0,
+         "occupiedWidth": 80.0
+        }
+       ],
+       "width": 80.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 40,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "日本語のテ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 5,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "キストです",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cjk-punct",
+   "items": [
+    {
+     "text": "終わり。次",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "終わり。次",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 40,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "終わり。次",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "arabic-run",
+   "items": [
+    {
+     "text": "مرحبا بالعالم",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "مرحبا بالعالم",
+         "gapBefore": 0.0,
+         "occupiedWidth": 104.0
+        }
+       ],
+       "width": 104.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 60,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "مرحبا ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "بالعالم",
+         "gapBefore": 0.0,
+         "occupiedWidth": 56.0
+        }
+       ],
+       "width": 56.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hebrew-run",
+   "items": [
+    {
+     "text": "שלום עולם",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "שלום עולם",
+         "gapBefore": 0.0,
+         "occupiedWidth": 72.0
+        }
+       ],
+       "width": 72.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 60,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "שלום ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 32.0
+        }
+       ],
+       "width": 32.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "עולם",
+         "gapBefore": 0.0,
+         "occupiedWidth": 32.0
+        }
+       ],
+       "width": 32.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mixed-bidi",
+   "items": [
+    {
+     "text": "hello שלום world",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "hello שלום world",
+         "gapBefore": 0.0,
+         "occupiedWidth": 128.0
+        }
+       ],
+       "width": 128.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 60,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "hello ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "שלום ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 32.0
+        }
+       ],
+       "width": 32.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 4,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "world",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "small-font",
+   "items": [
+    {
+     "text": "tiny text wraps",
+     "font": "400 12px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "tiny text wraps",
+         "gapBefore": 0.0,
+         "occupiedWidth": 90.0
+        }
+       ],
+       "width": 90.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 50,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "tiny ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "text ",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 4,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "wraps",
+         "gapBefore": 0.0,
+         "occupiedWidth": 30.0
+        }
+       ],
+       "width": 30.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "atomic-then-flow",
+   "items": [
+    {
+     "text": "see ",
+     "font": "400 16px Carlito"
+    },
+    {
+     "text": "@chip",
+     "font": "400 16px Carlito",
+     "break": "never",
+     "extraWidth": 8
+    },
+    {
+     "text": " now",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "see",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        },
+        {
+         "itemIndex": 1,
+         "text": "@chip",
+         "gapBefore": 8.0,
+         "occupiedWidth": 48.0
+        },
+        {
+         "itemIndex": 2,
+         "text": "now",
+         "gapBefore": 8.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 112.0,
+       "end": {
+        "itemIndex": 3,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 70,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "see",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 1,
+         "text": "@chip",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 2,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 2,
+         "text": "now",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 3,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 55,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "see",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 1,
+         "text": "@chip",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 2,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 2,
+         "text": "now",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 3,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "newlines",
+   "items": [
+    {
+     "text": "a\nb",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "a b",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tab-item",
+   "items": [
+    {
+     "text": "a\tb",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "a b",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "soft-hyphen",
+   "items": [
+    {
+     "text": "soft­hyphen",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "softhyphen",
+         "gapBefore": 0.0,
+         "occupiedWidth": 80.0
+        }
+       ],
+       "width": 80.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 60,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "soft-",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "hyphen",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "trailing-space-hangs",
+   "items": [
+    {
+     "text": "word   ",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 40,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "word",
+         "gapBefore": 0.0,
+         "occupiedWidth": 32.0
+        }
+       ],
+       "width": 32.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "single-long-word",
+   "items": [
+    {
+     "text": "supercalifragilistic",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 50,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "superc",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 6
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "alifra",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 12
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "gilist",
+         "gapBefore": 0.0,
+         "occupiedWidth": 48.0
+        }
+       ],
+       "width": 48.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 18
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "ic",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "empty-item",
+   "items": [
+    {
+     "text": "",
+     "font": "400 16px Carlito"
+    },
+    {
+     "text": "x",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 1,
+         "text": "x",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "boundary-fit-exact",
+   "items": [
+    {
+     "text": "ab",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "ab",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 16,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "ab",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 15.995,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "ab",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 15.9,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "a",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 1
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "b",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 8,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "a",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 1
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "b",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mixed-cjk-latin",
+   "items": [
+    {
+     "text": "abc你好",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "abc你好",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 48,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "abc你好",
+         "gapBefore": 0.0,
+         "occupiedWidth": 40.0
+        }
+       ],
+       "width": 40.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 24,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "abc",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 1,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "你好",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 8,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "a",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 1
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "b",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 0,
+        "graphemeIndex": 2
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "c",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 1,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "你",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "好",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "soft-hyphen-flow",
+   "items": [
+    {
+     "text": "co­operate",
+     "font": "400 16px Carlito"
+    }
+   ],
+   "walks": [
+    {
+     "maxWidth": 1000,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "cooperate",
+         "gapBefore": 0.0,
+         "occupiedWidth": 72.0
+        }
+       ],
+       "width": 72.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 32,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "co-",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "oper",
+         "gapBefore": 0.0,
+         "occupiedWidth": 32.0
+        }
+       ],
+       "width": 32.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 4
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "ate",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    },
+    {
+     "maxWidth": 16,
+     "lines": [
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "co-",
+         "gapBefore": 0.0,
+         "occupiedWidth": 24.0
+        }
+       ],
+       "width": 24.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 0
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "op",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 2
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "er",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 4
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "at",
+         "gapBefore": 0.0,
+         "occupiedWidth": 16.0
+        }
+       ],
+       "width": 16.0,
+       "end": {
+        "itemIndex": 0,
+        "segmentIndex": 2,
+        "graphemeIndex": 6
+       }
+      },
+      {
+       "fragments": [
+        {
+         "itemIndex": 0,
+         "text": "e",
+         "gapBefore": 0.0,
+         "occupiedWidth": 8.0
+        }
+       ],
+       "width": 8.0,
+       "end": {
+        "itemIndex": 1,
+        "segmentIndex": 0,
+        "graphemeIndex": 0
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

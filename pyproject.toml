@@ -34,6 +34,7 @@ dependencies = []
 [project.urls]
 Homepage = "https://github.com/berkaygediz/unified-libs"
 Repository = "https://github.com/berkaygediz/unified-libs"
+PyPI = "https://pypi.org/project/unified-libs/"
 Issues = "https://github.com/berkaygediz/unified-libs/issues"
 Changelog = "https://github.com/berkaygediz/unified-libs/blob/main/CHANGELOG.md"
 

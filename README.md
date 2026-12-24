@@ -6,15 +6,24 @@ optional extra so downstream projects can declare the capabilities they use.
 
 ## Install
 
-The package is distributed from the repository and is not published to PyPI.
-Install it directly from Git or build a wheel locally:
+Install the released package from PyPI:
 
 ```bash
-# Install straight from the repository (extras work the same way)
-pip install "unified-libs @ git+https://github.com/berkaygediz/unified-libs.git"
-pip install "unified-libs[unicode-text] @ git+https://github.com/berkaygediz/unified-libs.git"
+pip install unified-libs
+# or with uv
+uv add unified-libs
+```
 
-# Or build the wheel locally and install it
+Extras work the same way:
+
+```bash
+pip install "unified-libs[unicode-text]"
+pip install "unified-libs[all]"
+```
+
+To build and install a wheel from a source checkout instead:
+
+```bash
 git clone https://github.com/berkaygediz/unified-libs.git
 cd unified-libs
 uv build

@@ -25,6 +25,7 @@ from .measurement import get_engine_profile
 
 __all__ = [
     "PreparedRichInline",
+    "PreparedRichInlineItem",
     "RichInlineBreakMode",
     "RichInlineCursor",
     "RichInlineFragment",
@@ -49,6 +50,7 @@ _TRAILING_COLLAPSIBLE_BOUNDARY_RE = re.compile(r"[ \t\n\f\r]+$")
 
 @dataclass(frozen=True, slots=True)
 class RichInlineItem:
+    """One inline item: raw text, font, optional spacing, and break style."""
 
     # Raw author text, including any leading/trailing collapsible spaces.
     text: str
@@ -63,6 +65,7 @@ class RichInlineItem:
 
 @dataclass(slots=True)
 class RichInlineCursor:
+    """Cursor into the prepared rich-inline item/segment/grapheme arrays."""
 
     item_index: int
     segment_index: int
@@ -71,6 +74,7 @@ class RichInlineCursor:
 
 @dataclass(frozen=True, slots=True)
 class RichInlineFragment:
+    """Materialized text fragment of one rich-inline item on a line."""
 
     # Index into the original RichInlineItem array.
     item_index: int
@@ -88,6 +92,7 @@ class RichInlineFragment:
 
 @dataclass(frozen=True, slots=True)
 class RichInlineFragmentRange:
+    """Cursor-only fragment range before text materialization."""
 
     # Index into the original RichInlineItem array.
     item_index: int
@@ -103,6 +108,7 @@ class RichInlineFragmentRange:
 
 @dataclass(frozen=True, slots=True)
 class RichInlineLine:
+    """A materialized line of rich-inline fragments."""
 
     fragments: list[RichInlineFragment]
     width: float
@@ -111,6 +117,7 @@ class RichInlineLine:
 
 @dataclass(frozen=True, slots=True)
 class RichInlineLineRange:
+    """A line of rich-inline fragment ranges before materialization."""
 
     fragments: list[RichInlineFragmentRange]
     width: float
@@ -119,6 +126,7 @@ class RichInlineLineRange:
 
 @dataclass(frozen=True, slots=True)
 class RichInlineStats:
+    """Aggregate line count and maximum painted line width."""
 
     line_count: int
     max_line_width: float
@@ -126,6 +134,7 @@ class RichInlineStats:
 
 @dataclass(frozen=True, slots=True)
 class PreparedRichInlineItem:
+    """One measured rich-inline item ready for line flow."""
 
     break_: RichInlineBreakMode
     end_grapheme_index: int
@@ -139,10 +148,9 @@ class PreparedRichInlineItem:
 
 @dataclass(frozen=True, slots=True)
 class PreparedRichInline:
-    """
-    Holds the measured items plus the source-index lookup would
-    materialize fragments (``itemsBySourceItemIndex`` holes are ``None`` -
-    skipped, whitespace-only items never reach the flow).
+    """Measured rich-inline items plus the source-index lookup used to
+    materialize fragments. Holes (skipped or whitespace-only source items)
+    are ``None`` in ``items_by_source_item_index``.
     """
 
     items: tuple[PreparedRichInlineItem, ...]
@@ -379,7 +387,8 @@ def _step_rich_inline_line(
         at_item_start = _is_line_start_cursor(cursor)
 
         if item.break_ == "never":
-            # Atomic item: only placeable at the start of a line, never split.
+            # Atomic item: placed whole at an item boundary and never split;
+            # wraps before itself when it cannot fit after existing content.
             if not at_item_start:
                 item_index += 1
                 cursor.segment_index = 0

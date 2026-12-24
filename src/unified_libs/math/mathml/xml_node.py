@@ -5,8 +5,8 @@
 
 from __future__ import annotations
 
-from unified_libs.math._xml.entities import xml_trim
-from unified_libs.math._xml.model import XmlNode
+from unified_libs.xml.entities import xml_trim
+from unified_libs.xml.model import XmlNode
 
 __all__ = ["attr", "child_by_local", "child_els", "local", "math_on", "math_val", "text"]
 

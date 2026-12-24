@@ -10,8 +10,9 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal, overload
 
-from ._unicode.segmenter import GraphemeSegmenter
-from ._unicode.utf16 import u16_len, u16_slice
+from unified_libs.unicode_text.segmenter import GraphemeSegmenter
+from unified_libs.unicode_text.utf16 import u16_len, u16_slice
+
 from .analysis import (
     AnalysisChunk,
     AnalysisProfile,
@@ -79,6 +80,7 @@ __all__ = [
     "measure_natural_width",
     "prepare",
     "prepare_with_segments",
+    "set_cache_scope_provider",
     "set_locale",
     "walk_line_ranges",
 ]
@@ -1051,12 +1053,27 @@ _cache_scope_provider: Callable[[], object] | None = None
 
 
 def set_cache_scope_provider(provider: Callable[[], object] | None) -> None:
-    """Install a host callback returning extra prepared-cache key material."""
+    """Install a host callback returning extra prepared-cache key material.
+
+    The callback runs whenever ``prepare`` / ``prepare_with_segments`` builds a
+    cache key; its returned value joins the key so changes in host scope
+    (registry state, locale, fallback families) cannot reuse stale prepared
+    data. The returned value must be hashable. Pass ``None`` to remove the
+    provider. Changing the provider does not itself clear existing prepared
+    entries; call :func:`clear_cache` when the old scope should be discarded
+    immediately.
+    """
     global _cache_scope_provider
     _cache_scope_provider = provider
 
 
 def clear_cache(*, preserve_prepared: bool = False) -> None:
+    """Clear cached analysis, line-text, and measurement state.
+
+    ``preserve_prepared=True`` keeps the prepared-text memo warm across the
+    clear while still dropping analysis, line-text, measurement, and registered
+    hook caches. The default clears the prepared memo as well.
+    """
     clear_analysis_caches()
     global _shared_grapheme_segmenter
     _shared_grapheme_segmenter = None

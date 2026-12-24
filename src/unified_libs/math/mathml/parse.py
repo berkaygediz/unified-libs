@@ -10,9 +10,6 @@ import re
 from collections.abc import Sequence
 from typing import Literal, cast
 
-from unified_libs.math._xml.entities import XML_WS_CLASS, xml_trim
-from unified_libs.math._xml.model import XmlNode, is_element_node
-from unified_libs.math._xml.reader import parse_strict
 from unified_libs.math.math_ast import (
     MathEquation,
     MathFenced,
@@ -33,6 +30,9 @@ from unified_libs.math.math_ast import (
     MathVariant,
     empty_math_row,
 )
+from unified_libs.xml.entities import XML_WS_CLASS, xml_trim
+from unified_libs.xml.model import XmlNode, is_element_node
+from unified_libs.xml.reader import parse_strict
 
 from .xml_node import attr, child_els, local, text
 

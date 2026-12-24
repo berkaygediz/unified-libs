@@ -237,9 +237,15 @@ def _node(n: MathNode) -> tuple[str, bool]:
             t = f"\\overset{{{_inner(n.over)}}}{{{t}}}"
         return (t, True)
     if isinstance(n, MathNary):  
-        op = BIG_R.get(n.op) or OPS_R.get(n.op) or n.op
         sub = f"_{{{_inner(n.sub)}}}" if n.sub is not None else ""
         sup = f"^{{{_inner(n.sup)}}}" if n.sup is not None else ""
+        if n.hide_op:
+            # Keep the bounds and body, but omit the operator glyph. A leading
+            # empty group gives the scripts a valid LaTeX base.
+            if sub or sup:
+                return (f"{{}}{sub}{sup} {_inner(n.body)}", False)
+            return (_inner(n.body), False)
+        op = BIG_R.get(n.op) or OPS_R.get(n.op) or n.op
         return (f"{op}{sub}{sup} {_inner(n.body)}", False)
     if isinstance(n, MathMatrix):  
         return (_matrix(n.rows, "matrix"), True)

@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python-version: ["3.12", "3.14"]
+        python-version: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,9 +30,14 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-      - run: uv sync --extra dev
-      - run: uv run ruff check src tests benchmarks tools
-      - run: uv run pytest
+      - run: uv sync --locked --extra dev
+      - run: uv run --no-sync ruff check src tests benchmarks tools
+      - run: uv run --no-sync pytest
+      - name: Benchmark smoke
+        timeout-minutes: 10
+        run: uv run --no-sync python tools/lib_benchmarks.py --timeout 120
       - run: uv build
-      - run: uv run --no-sync python -c "import glob, subprocess, sys; wheels = glob.glob('dist/unified_libs-*.whl'); assert len(wheels) == 1, wheels; subprocess.check_call(['uv', 'pip', 'install', '--python', sys.executable, '--force-reinstall', '--no-deps', wheels[0]])"
-      - run: uv run --no-sync python -c "import unified_libs, unified_libs.cfb, unified_libs.hyphenation, unified_libs.math, unified_libs.odttf, unified_libs.ooxml_crypto, unified_libs.table_formula, unified_libs.textprep, unified_libs.unicode_text, unified_libs.xml; print(unified_libs.__version__)"
+      - name: Install built wheel
+        run: uv run --no-sync python -c "import glob, subprocess, sys; wheels = glob.glob('dist/unified_libs-*.whl'); assert len(wheels) == 1, wheels; subprocess.check_call(['uv', 'pip', 'install', '--python', sys.executable, '--force-reinstall', '--no-deps', wheels[0]])"
+      - name: Wheel smoke
+        run: uv run --no-sync python -P tools/wheel_smoke.py

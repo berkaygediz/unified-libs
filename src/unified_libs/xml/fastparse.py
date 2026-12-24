@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import Any, Final
 from xml.parsers import expat
 
+from .limits import MAX_ELEMENT_COUNT, MAX_ELEMENT_DEPTH
 from .model import XmlNode
+from .reader import XmlError, _is_declaration_start, _parse_declaration
 
 __all__ = ["parse_with_expat"]
 
@@ -38,13 +40,20 @@ _WRAPPER: Final[str] = "unified-fastparse-root"
 class _Builder:
     """Collect expat events into :class:`XmlNode` trees."""
 
-    __slots__ = ("roots", "stack")
+    __slots__ = ("roots", "stack", "count")
 
     def __init__(self) -> None:
         self.roots: list[XmlNode | str] = []
         self.stack: list[tuple[str, dict[str, str], list[XmlNode | str]]] = []
+        self.count = 0
 
     def start(self, name: str, attrs: list[str]) -> None:
+        if self.stack:
+            if len(self.stack) > MAX_ELEMENT_DEPTH:
+                raise _NotSupported
+            self.count += 1
+            if self.count > MAX_ELEMENT_COUNT:
+                raise _NotSupported
         attributes = {attrs[i]: attrs[i + 1] for i in range(0, len(attrs), 2)}
         self.stack.append((name, attributes, []))
 
@@ -92,11 +101,11 @@ def parse_with_expat(text: str) -> list[XmlNode | str] | None:
     should use the owned strict reader instead.
     """
     start = len(_BOM) if text.startswith(_BOM) else 0
-    if text.startswith("<?xml", start):
-        end = text.find("?>", start)
-        if end < 0:
+    if _is_declaration_start(text, start):
+        try:
+            _, start = _parse_declaration(text, start)
+        except XmlError:
             return None
-        start = end + 2
     body = text[start:]
     for marker in _UNSUPPORTED_MARKUP:
         if marker in body:
@@ -108,7 +117,7 @@ def parse_with_expat(text: str) -> list[XmlNode | str] | None:
         parser.Parse(f"<{_WRAPPER}>", False)
         parser.Parse(body, False)
         parser.Parse(f"</{_WRAPPER}>", True)
-    except (expat.ExpatError, _NotSupported, ValueError):
+    except (expat.ExpatError, _NotSupported, ValueError, RecursionError, OverflowError):
         return None
     if builder.stack or not builder.roots:
         return None

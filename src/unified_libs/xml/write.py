@@ -9,6 +9,7 @@ import re
 from collections.abc import Mapping
 
 from .entities import XML_WS_CLASS as _XML_WS_CLASS
+from .names import is_valid_name
 
 __all__ = [
     "Attrs",
@@ -85,19 +86,25 @@ def _escape_attr(s: str) -> str:
 def _serialize_attrs(attrs: Attrs | None) -> str:
     if not attrs:
         return ""
-    out = ""
+    parts: list[str] = []
     for k, v in attrs.items():
+        if not is_valid_name(k):
+            raise ValueError(f"invalid XML attribute name {k!r}")
         if v is None or v is False:
             continue
-        out += f' {k}="{_escape_attr(xml_value_text(v))}"'
-    return out
+        parts.append(f' {k}="{_escape_attr(xml_value_text(v))}"')
+    return "".join(parts)
 
 
 def el(tag: str, attrs: Attrs | None = None, children: str | None = None) -> str:
+    """Serialize an element with validated XML tag and attribute names.
+
+    Attribute values are escaped, while ``children`` is pre-serialized XML (the
+    caller joins arrays and escapes text). Pass ``""`` or ``None`` for an empty
+    element (self-closing). Invalid tag or attribute names raise ``ValueError``.
     """
-    ``children`` is pre-serialized XML (the caller joins arrays). Pass ``""``
-    or ``None`` for an empty element (self-closing).
-    """
+    if not is_valid_name(tag):
+        raise ValueError(f"invalid XML tag name {tag!r}")
     a = _serialize_attrs(attrs)
     if children is None or children == "":
         return f"<{tag}{a}/>"

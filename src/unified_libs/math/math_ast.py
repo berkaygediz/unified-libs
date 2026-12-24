@@ -58,6 +58,7 @@ MathVariant = Literal[
 
 @dataclass(frozen=True, slots=True)
 class MathRow:
+    """A horizontal sequence of math nodes."""
 
     children: tuple[MathNode, ...]
     type: Literal["row"] = "row"
@@ -65,6 +66,7 @@ class MathRow:
 
 @dataclass(frozen=True, slots=True)
 class MathIdent:
+    """An identifier such as a variable or function name."""
 
     text: str
     type: Literal["ident"] = "ident"
@@ -73,6 +75,7 @@ class MathIdent:
 
 @dataclass(frozen=True, slots=True)
 class MathNumber:
+    """A numeric literal."""
 
     text: str
     type: Literal["number"] = "number"
@@ -81,6 +84,7 @@ class MathNumber:
 
 @dataclass(frozen=True, slots=True)
 class MathOperator:
+    """An operator or relation symbol."""
 
     text: str
     type: Literal["op"] = "op"
@@ -90,6 +94,7 @@ class MathOperator:
 
 @dataclass(frozen=True, slots=True)
 class MathText:
+    """Literal text rendered upright inside a formula."""
 
     text: str
     type: Literal["text"] = "text"
@@ -97,6 +102,7 @@ class MathText:
 
 @dataclass(frozen=True, slots=True)
 class MathSpace:
+    """Horizontal spacing, optionally with an explicit em width."""
 
     type: Literal["space"] = "space"
     width_em: float | None = None
@@ -104,6 +110,7 @@ class MathSpace:
 
 @dataclass(frozen=True, slots=True)
 class MathFrac:
+    """A stacked, bevelled, or linear fraction."""
 
     num: MathNode
     den: MathNode
@@ -117,6 +124,7 @@ class MathFrac:
 
 @dataclass(frozen=True, slots=True)
 class MathScript:
+    """A base with an optional subscript and superscript."""
 
     base: MathNode
     type: Literal["script"] = "script"
@@ -126,6 +134,7 @@ class MathScript:
 
 @dataclass(frozen=True, slots=True)
 class MathRadical:
+    """A square or nth root."""
 
     radicand: MathNode
     type: Literal["radical"] = "radical"
@@ -135,6 +144,7 @@ class MathRadical:
 
 @dataclass(frozen=True, slots=True)
 class MathFenced:
+    """A delimiter pair wrapped around a child expression."""
 
     open: str
     close: str
@@ -146,6 +156,7 @@ class MathFenced:
 
 @dataclass(frozen=True, slots=True)
 class MathLimit:
+    """A base with optional under/over limits or accents."""
 
     base: MathNode
     type: Literal["limit"] = "limit"
@@ -157,6 +168,10 @@ class MathLimit:
 
 @dataclass(frozen=True, slots=True)
 class MathNary:
+    """An n-ary operator with optional bounds and a body operand.
+
+    ``hide_op`` hides only the operator glyph while keeping the bounds and body.
+    """
 
     op: str
     body: MathNode
@@ -168,6 +183,7 @@ class MathNary:
 
 @dataclass(frozen=True, slots=True)
 class MathMatrix:
+    """A row-major table of math nodes."""
 
     rows: tuple[tuple[MathNode, ...], ...]
     type: Literal["matrix"] = "matrix"
@@ -176,6 +192,7 @@ class MathMatrix:
 
 @dataclass(frozen=True, slots=True)
 class MathPhantom:
+    """An invisible child that still occupies its layout dimensions."""
 
     child: MathNode
     type: Literal["phantom"] = "phantom"
@@ -183,6 +200,7 @@ class MathPhantom:
 
 @dataclass(frozen=True, slots=True)
 class MathUnknown:
+    """A placeholder for markup that could not be mapped to a richer node."""
 
     type: Literal["unknown"] = "unknown"
     omml: str | None = None
@@ -210,24 +228,29 @@ MathNode = (
 
 @dataclass(frozen=True, slots=True)
 class MathEquation:
+    """A complete display or inline equation."""
 
     root: MathRow
     display: bool
 
 
 def empty_math_row() -> MathRow:
+    """Return an empty math row."""
     return MathRow(children=())
 
 
 def is_empty_math_row(n: MathNode) -> bool:
+    """Return whether ``n`` is a row with no children."""
     return isinstance(n, MathRow) and not n.children
 
 
 def as_math_row(n: MathNode) -> MathRow:
+    """Return ``n`` when it is already a row, otherwise wrap it in one."""
     return n if isinstance(n, MathRow) else MathRow(children=(n,))
 
 
 def math_slots(n: MathNode) -> tuple[MathNode, ...]:
+    """Return a node's structural children in deterministic slot order."""
     slots: list[MathNode]
     match n:
         case MathRow():
@@ -272,6 +295,7 @@ def math_slots(n: MathNode) -> tuple[MathNode, ...]:
 
 
 def map_math_slots(n: MathNode, f: Callable[[MathNode], MathNode]) -> MathNode:
+    """Rebuild ``n`` by applying ``f`` to each direct slot child."""
     match n:
         case MathRow():
             return replace(n, children=tuple(f(c) for c in n.children))
@@ -315,12 +339,14 @@ def map_math_slots(n: MathNode, f: Callable[[MathNode], MathNode]) -> MathNode:
 
 
 def walk_math(n: MathNode, visit: Callable[[MathNode], None]) -> None:
+    """Visit ``n`` and all descendants in pre-order."""
     visit(n)
     for child in math_slots(n):
         walk_math(child, visit)
 
 
 def math_to_plain_text(n: MathNode) -> str:
+    """Flatten a math node to a plain-text approximation."""
     match n:
         case MathIdent() | MathNumber() | MathOperator() | MathText():
             return n.text
@@ -331,6 +357,7 @@ def math_to_plain_text(n: MathNode) -> str:
         case MathFenced():
             return f"{n.open}{math_to_plain_text(n.child)}{n.close}"
         case MathNary():
-            return n.op + "".join(math_to_plain_text(s) for s in math_slots(n))
+            op = "" if n.hide_op else n.op
+            return op + "".join(math_to_plain_text(s) for s in math_slots(n))
         case _:
             return "".join(math_to_plain_text(s) for s in math_slots(n))

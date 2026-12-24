@@ -150,10 +150,13 @@ def _validated_integer_digits(text: str, decimal: str) -> str | None:
 def _localized_value(text: str, lang: str | None) -> float | None:
     decimal = decimal_separator(lang)
     body = text.strip()
+    negative = False
+    if body.startswith("(") and body.endswith(")"):
+        body = body[1:-1].strip()
+        negative = True
     if body.endswith("%"):
         body = body[:-1].rstrip()
     body = _remove_currency_words(body)
-    negative = False
     for sign in ("-", "\u2212", "\u2013"):
         if body.startswith(sign):
             negative = True
@@ -224,7 +227,7 @@ def parse_number(text: str, lang: str | None = None) -> float | None:
     except ValueError:
         return None
     if negative:
-        fallback = -fallback
+        fallback = -abs(fallback)
     return fallback if math.isfinite(fallback) else None
 
 
@@ -277,6 +280,13 @@ def _safe_power(base: float, exponent: float) -> float:
     try:
         return math.pow(base, exponent)
     except OverflowError:
+        if (
+            base < 0.0
+            and math.isfinite(exponent)
+            and float(exponent) % 1.0 == 0.0
+            and int(exponent) % 2 != 0
+        ):
+            return -math.inf
         return math.inf
     except ValueError:
         if base == 0.0 and exponent < 0.0:

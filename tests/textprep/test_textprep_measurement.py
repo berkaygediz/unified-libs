@@ -17,7 +17,6 @@ from pathlib import Path
 import pytest
 
 from unified_libs.textprep import set_measure_context
-from unified_libs.textprep._unicode.utf16 import u16_len
 from unified_libs.textprep.measurement import (
     BreakableFitMode,
     EngineProfile,
@@ -35,6 +34,7 @@ from unified_libs.textprep.measurement import (
     parse_font_size,
     text_may_contain_emoji,
 )
+from unified_libs.unicode_text.utf16 import u16_len
 
 _TESTS = Path(__file__).parent
 GOLDEN = json.loads((_TESTS / "golden" / "textprep_golden.json").read_text(encoding="utf-8"))

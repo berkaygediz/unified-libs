@@ -8,8 +8,6 @@ from __future__ import annotations
 import re
 from typing import Literal
 
-from unified_libs.math._xml.entities import XML_WS_CLASS as _XML_WS_CLASS
-from unified_libs.math._xml.model import XmlNode
 from unified_libs.math.math_ast import (
     MathFenced,
     MathFrac,
@@ -30,6 +28,8 @@ from unified_libs.math.math_ast import (
     MathVariant,
     empty_math_row,
 )
+from unified_libs.xml.entities import XML_WS_CLASS as _XML_WS_CLASS
+from unified_libs.xml.model import XmlNode
 
 from .xml_node import (
     child_by_local,
@@ -304,7 +304,13 @@ def node_from(n: XmlNode) -> MathNode:
                           child=child)
     if name == "nary":
         nary_pr = child_by_local(n, "naryPr")
-        op = (math_val(nary_pr, "chr") if nary_pr is not None else None) or "∫"
+        chr_el = child_by_local(nary_pr, "chr") if nary_pr is not None else None
+        chr_value = math_val(nary_pr, "chr") if nary_pr is not None else None
+        hidden_op = chr_el is not None and chr_value == ""
+        if hidden_op:
+            op = ""
+        else:
+            op = chr_value or "∫"
         sub_hidden = math_on(nary_pr, "subHide") if nary_pr is not None else False
         sup_hidden = math_on(nary_pr, "supHide") if nary_pr is not None else False
         sub_el = child_by_local(n, "sub")
@@ -321,7 +327,13 @@ def node_from(n: XmlNode) -> MathNode:
             if not sup_hidden and sup_el is not None and child_els(sup_el)
             else None
         )
-        return MathNary(op=op, sub=sub, sup=sup, body=slot(n, "e"))
+        return MathNary(
+            op=op,
+            sub=sub,
+            sup=sup,
+            body=slot(n, "e"),
+            hide_op=True if hidden_op else None,
+        )
     if name == "limLow":
         # Combined under+over (munderover) exports as nested limUpp/limLow; collapse
         # the inner partner back into a single limit so it round-trips.

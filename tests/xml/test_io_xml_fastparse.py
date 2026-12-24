@@ -11,6 +11,7 @@ reader is deliberately more tolerant, so ``parse_xml`` keeps its behaviour.
 from __future__ import annotations
 
 from unified_libs.xml.fastparse import parse_with_expat
+from unified_libs.xml.limits import MAX_ELEMENT_COUNT
 from unified_libs.xml.model import XmlNode
 from unified_libs.xml.reader import parse_strict
 
@@ -98,3 +99,39 @@ def test_declines_a_document_that_is_not_well_formed() -> None:
 def test_skips_a_byte_order_mark_and_the_declaration() -> None:
     fast = parse_with_expat('\ufeff<?xml version="1.0"?><a b="1"/>')
     assert fast == [XmlNode("a", {"b": "1"}, ())]
+
+
+def test_declines_xml_prefixed_targets_that_are_not_declarations() -> None:
+    for source in (
+        "<?xml-stylesheet type='text/xsl' href='a.xsl'?><a/>",
+        "<?xmlfoo a=b?><a/>",
+        "<?XML version='1.0'?><a/>",
+    ):
+        assert parse_with_expat(source) is None
+        parsed = parse_strict(source)
+        assert any(isinstance(n, XmlNode) and n.tagName != "?xml" for n in parsed)
+
+
+def test_declaration_followed_by_whitespace_or_close_is_skipped() -> None:
+    assert parse_with_expat('<?xml version="1.0"?><a/>') == [XmlNode("a", {}, ())]
+    assert parse_with_expat("<?xml?><a/>") == [XmlNode("a", {}, ())]
+    assert parse_with_expat("<?xml\nversion='1.0'?><a/>") == [XmlNode("a", {}, ())]
+
+
+def test_declines_deep_trees_and_excessive_counts() -> None:
+    assert parse_with_expat("<a>" * 1200 + "</a>" * 1200) is None
+    assert parse_with_expat("<a/>" * (MAX_ELEMENT_COUNT + 1)) is None
+
+
+def test_declines_invalid_declarations_before_they_can_be_skipped() -> None:
+    assert parse_with_expat('<?xml version="1.0" \x01?><a/>') is None
+    assert parse_with_expat('<?xml version="&#xD800;"?><a/>') is None
+    assert parse_with_expat("<?xml version='1.0'") is None
+
+
+def test_declines_entity_declarations_without_expanding_them() -> None:
+    bomb = (
+        '<!DOCTYPE a [<!ENTITY x "lol"><!ENTITY y "&x;&x;&x;&x;">]>'
+        "<a>&y;</a>"
+    )
+    assert parse_with_expat(bomb) is None

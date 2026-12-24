@@ -9,7 +9,8 @@ from bisect import bisect_right
 from collections.abc import Sequence
 from typing import Final, Literal
 
-from ._unicode.utf16 import u16_char_width, u16_len
+from unified_libs.unicode_text.utf16 import u16_char_width, u16_len
+
 from .bidi_data import LATIN1_BIDI_TYPES, NON_LATIN1_BIDI_RANGES
 
 __all__ = ["compute_segment_levels"]

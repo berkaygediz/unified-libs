@@ -7,12 +7,12 @@ Test discipline: pure AST - no Qt, no clipboard, no event loop."""
 
 from __future__ import annotations
 
-from unified_libs.math._utf16 import u16_len
 from unified_libs.math.math_ast import MathEquation, MathRow, MathText
 from unified_libs.math.mathml.latex import latex_to_math
 from unified_libs.math.mathml.parse import parse_mathml
 from unified_libs.math.mathml.serialize import serialize_mathml
 from unified_libs.math.mathml.to_latex import math_to_latex
+from unified_libs.unicode_text.utf16 import u16_len
 
 
 def from_latex(tex: str) -> MathRow:

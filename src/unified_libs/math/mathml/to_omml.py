@@ -9,8 +9,6 @@ import math
 import re
 from typing import Literal
 
-from unified_libs.math._xml.entities import XML_WS_CLASS as _XML_WS_CLASS
-from unified_libs.math._xml.write import el, escape_text
 from unified_libs.math.math_ast import (
     MathEquation,
     MathFenced,
@@ -31,6 +29,8 @@ from unified_libs.math.math_ast import (
     MathUnknown,
     MathVariant,
 )
+from unified_libs.xml.entities import XML_WS_CLASS as _XML_WS_CLASS
+from unified_libs.xml.write import el, escape_text
 
 
 def _round_half_up(v: float) -> int:
@@ -211,10 +211,13 @@ def _node_xml(n: MathNode) -> str:
                 return el("m:limUpp", None, e + _wrap("m:lim", n.over))
             return lower if lower is not None else _wrap("m:e", n.base)
         case MathNary():
+            # `hide_op` emits an empty n-ary operator character: OMML keeps the
+            # sub/sup/body structure but paints no operator glyph.
+            chr_xml = el("m:chr", {"m:val": "" if n.hide_op else n.op})
             nary_pr = el(
                 "m:naryPr",
                 None,
-                el("m:chr", {"m:val": n.op})
+                chr_xml
                 + ("" if n.sub else el("m:subHide", {"m:val": "1"}))
                 + ("" if n.sup else el("m:supHide", {"m:val": "1"})),
             )

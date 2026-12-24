@@ -10,8 +10,9 @@ from bisect import bisect_right
 from dataclasses import dataclass
 from typing import Final, Literal, Protocol, runtime_checkable
 
-from ._unicode.segmenter import GraphemeSegmenter
-from ._unicode.utf16 import u16_len
+from unified_libs.unicode_text.segmenter import GraphemeSegmenter
+from unified_libs.unicode_text.utf16 import u16_len
+
 from .analysis import is_cjk
 from .char_classes import (
     EMOJI_PRESENTATION_RANGES,
@@ -100,6 +101,7 @@ __all__ = [
     "SegmentMetrics",
     "clear_measurement_caches",
     "clear_measurement_caches_if_oversized",
+    "deterministic_context",
     "get_corrected_segment_width",
     "get_engine_profile",
     "get_font_measurement_state",
@@ -137,6 +139,7 @@ SegmentMetricCache = dict[str, SegmentMetrics]
 
 @dataclass(frozen=True, slots=True)
 class EngineProfile:
+    """Tunable wrapping-profile switches used by layout and prepare."""
 
     line_fit_epsilon: float
     carry_cjk_after_closing_quote: bool
@@ -147,6 +150,7 @@ class EngineProfile:
 
 @dataclass(frozen=True, slots=True)
 class FontMeasurementState:
+    """Font-scoped metric cache, parsed size, and emoji correction."""
 
     cache: SegmentMetricCache
     font_size: float
@@ -206,10 +210,12 @@ _shared_grapheme_segmenter: GraphemeSegmenter | None = None
 
 
 def get_measure_context() -> MeasureContext:
+    """Return the injected host context or the deterministic default shim."""
     return _injected_context if _injected_context is not None else _DEFAULT_CONTEXT
 
 
 def get_segment_metric_cache(font: str) -> SegmentMetricCache:
+    """Return the mutable segment-metrics cache bucket for ``font``."""
     cache = _segment_metric_caches.get(font)
     if cache is None:
         cache = {}
@@ -441,6 +447,7 @@ def get_segment_breakable_fit_advances(
 def get_font_measurement_state(
     font: str, needs_emoji_correction: bool
 ) -> FontMeasurementState:
+    """Prime the measure context for ``font`` and return its cache/state."""
     ctx = get_measure_context()
     ctx.font = font
     cache = get_segment_metric_cache(font)
@@ -452,6 +459,7 @@ def get_font_measurement_state(
 
 
 def clear_measurement_caches() -> None:
+    """Drop per-font segment metrics, emoji corrections, and the segmenter."""
     global _shared_grapheme_segmenter
     _segment_metric_caches.clear()
     _emoji_correction_cache.clear()

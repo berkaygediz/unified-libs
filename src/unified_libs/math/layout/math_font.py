@@ -3,14 +3,14 @@
 
 """The metric/constant provider the math typesetter depends on.
 
-``MathConstants``, ``MathFont``, ``defaultMathConstants``,
-``stixMathConstants``, ``createMathFont``.
+``MathConstants``, ``MathFont``, ``default_math_constants``,
+``stix_math_constants``, and ``create_math_font``.
 
-Abstracted behind :class:`MathFont` (a ``Protocol``) so the engine is PURE
+Abstracted behind :class:`MathFont` (a ``Protocol``) so the engine is pure
 (testable with a stub) and so the real STIX Two Math OpenType MATH-table data
 can replace the defaults without touching layout_math. ``constants`` are
-scaled per call by font size; the default ratios are the classic TeX values
-(a good approximation until the MATH table is wired in). No Qt, no I/O.
+scaled per call by font size; the TeX-derived defaults remain the fallback for
+stub or clone fonts while STIX uses its extracted MATH constants. No Qt, no I/O.
 """
 
 from __future__ import annotations
@@ -111,9 +111,7 @@ class MathFont(Protocol):
 
 
 def default_math_constants(size_px: float) -> MathConstants:
-    """TeX-derived default constants (placeholder for the STIX MATH table).
-
-    """
+    """TeX-derived fallback constants used when no STIX MATH table applies."""
     mu = size_px / 18
     rule = max(0.5, 0.04 * size_px)
     return MathConstants(
@@ -145,10 +143,10 @@ def default_math_constants(size_px: float) -> MathConstants:
 
 
 def stix_math_constants(size_px: float) -> MathConstants:
-    """Real STIX Two Math constants (extracted from its OpenType MATH table).
+    """Real STIX Two Math constants extracted from its OpenType MATH table.
 
-    the bundled math font so positioning matches a professional math renderer;
-    the TeX defaults remain the fallback for the stub font in tests.
+    Used for the bundled math font so positioning matches a professional math
+    renderer; the TeX defaults remain the fallback for stub/clone fonts.
     """
     s = STIX_MATH_CONSTANTS
     mu = size_px / 18
@@ -181,12 +179,12 @@ def stix_math_constants(size_px: float) -> MathConstants:
 
 
 class _CloneMathFont:
-    """Default provider backed by the clone-metric measurement surface.
+    """Default measurement-backed provider using the clone metric surface.
 
     Uses the bundled metric clone of ``family`` so the editor, screen paint and
-    PDF export measure identically. Per-glyph bounding boxes and real italic
-    correction await full STIX MATH integration; until then ascent/descent come
-    from the font's overall metrics and italic correction is a small estimate.
+    PDF export measure identically. Ascent/descent come from the font's overall
+    metrics and italic correction is a small estimate; STIX ink bounds are
+    applied by the fraction/limit layout helpers where available.
     """
 
     __slots__ = ("_constants", "family")
@@ -221,9 +219,7 @@ class _CloneMathFont:
 
 
 def create_math_font(family: str) -> MathFont:
-    """Default provider backed by the clone-metric measurement surface.
-
-    """
+    """Create the default provider backed by the clone-metric measurement surface."""
     return _CloneMathFont(family)
 
 

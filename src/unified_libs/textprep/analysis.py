@@ -10,8 +10,9 @@ from bisect import bisect_right
 from dataclasses import dataclass
 from typing import Final, Literal
 
-from ._unicode.segmenter import WordSegmenter
-from ._unicode.utf16 import u16_char_width, u16_len, u16_slice
+from unified_libs.unicode_text.segmenter import WordSegmenter
+from unified_libs.unicode_text.utf16 import u16_char_width, u16_len, u16_slice
+
 from .char_classes import (
     ARABIC_SCRIPT_RANGES,
     DECIMAL_DIGIT_RANGES,

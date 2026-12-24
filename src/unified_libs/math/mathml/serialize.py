@@ -5,7 +5,6 @@
 
 from __future__ import annotations
 
-from unified_libs.math._xml.write import el, escape_text, xml_value_text
 from unified_libs.math.math_ast import (
     MathEquation,
     MathFenced,
@@ -26,6 +25,7 @@ from unified_libs.math.math_ast import (
     MathUnknown,
     MathVariant,
 )
+from unified_libs.xml.write import el, escape_text, xml_value_text
 
 __all__ = ["math_node_to_mathml", "serialize_mathml"]
 
@@ -129,12 +129,17 @@ def _node_xml(n: MathNode) -> str:
             return _node_xml(n.base)
         case MathNary():
             # No MathML n-ary element: emit a scripted operator then the body.
-            op_node = MathOperator(text=n.op, stretchy=False)
-            scripted: MathNode = (
-                MathRow(children=())
-                if n.hide_op
-                else MathScript(base=op_node, sub=n.sub, sup=n.sup)
-            )
+            # `hide_op` hides only the operator glyph; the empty base keeps the
+            # script structure so sub/sup and the body still render.
+            if n.hide_op:
+                if n.sub is None and n.sup is None:
+                    return _node_xml(n.body)
+                scripted: MathNode = MathScript(
+                    base=MathRow(children=()), sub=n.sub, sup=n.sup
+                )
+            else:
+                op_node = MathOperator(text=n.op, stretchy=False)
+                scripted = MathScript(base=op_node, sub=n.sub, sup=n.sup)
             return el("mrow", None, _node_xml(scripted) + _node_xml(n.body))
         case MathMatrix():
             return el(

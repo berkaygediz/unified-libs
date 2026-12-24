@@ -5,6 +5,10 @@
 
 from __future__ import annotations
 
+import re
+
+from .errors import XmlError
+
 __all__ = ["XML_WS_CLASS", "decode_entities", "is_valid_codepoint", "xml_trim"]
 
 
@@ -15,6 +19,9 @@ XML_WS_CLASS = (
 
 
 _NAMED_ENTITIES = {"amp": "&", "lt": "<", "gt": ">", "quot": '"', "apos": "'"}
+_DECIMAL_REF_RE = re.compile(r"[0-9]+")
+_HEX_REF_RE = re.compile(r"[0-9a-fA-F]+")
+
 
 # XML 1.0 section 2.2 Char production.
 def is_valid_codepoint(cp: int) -> bool:
@@ -31,9 +38,11 @@ def decode_entities(s: str) -> str:
     """Decode the supported entity subset.
 
     Named references for the five built-in entities and numeric character
-    references are decoded. References outside the XML 1.0 Char production
-    (including surrogate code points) raise ``ValueError``. Unknown named
-    references are preserved verbatim.
+    references are decoded. Numeric references must use decimal digits
+    (``&#[0-9]+;``) or hexadecimal ``x``/``X`` digits (``&#x[0-9a-fA-F]+;``).
+    Malformed numeric references and references outside the XML 1.0 Char
+    production (including surrogate code points) raise :class:`XmlError`.
+    Unknown named references and stray ampersands are preserved verbatim.
     """
     out: list[str] = []
     i = 0
@@ -55,21 +64,28 @@ def decode_entities(s: str) -> str:
             i = end + 1
             continue
         if body.startswith("#"):
-            digits = body[2:] if len(body) > 1 and body[1] in "xX" else body[1:]
-            if len(digits) == 0:
-                out.append(s[start : end + 1])
-                i = end + 1
-                continue
+            if body[1:2] in ("x", "X"):
+                digits = body[2:]
+                valid = _HEX_REF_RE.fullmatch(digits) is not None
+                base = 16
+            else:
+                digits = body[1:]
+                valid = _DECIMAL_REF_RE.fullmatch(digits) is not None
+                base = 10
+            if not valid:
+                raise XmlError(f"invalid character reference {s[start : end + 1]}")
             try:
-                value = int(digits, 16 if body[1] in "xX" else 10)
+                value = int(digits, base)
             except ValueError:
-                out.append(s[start : end + 1])
-                i = end + 1
-                continue
+                raise XmlError(
+                    f"character reference {s[start : end + 1]} is out of range"
+                ) from None
             if is_valid_codepoint(value):
                 out.append(chr(value))
             else:
-                raise ValueError(f"character reference {s[start:end + 1]} is not an XML 1.0 Char")
+                raise XmlError(
+                    f"character reference {s[start : end + 1]} is not an XML 1.0 Char"
+                )
             i = end + 1
             continue
         out.append(s[start : end + 1])

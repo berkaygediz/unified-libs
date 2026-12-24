@@ -11,8 +11,6 @@ import json
 from dataclasses import asdict
 from typing import Any
 
-from unified_libs.math._xml.model import XmlNode, is_element_node
-from unified_libs.math._xml.reader import parse_strict
 from unified_libs.math.math_ast import (
     MathEquation,
     MathFenced,
@@ -24,6 +22,8 @@ from unified_libs.math.math_ast import (
     MathRow,
 )
 from unified_libs.math.mathml import mathml_to_omml, omml_to_mathml, parse_mathml, serialize_mathml
+from unified_libs.xml.model import XmlNode, is_element_node
+from unified_libs.xml.reader import parse_strict
 
 
 def canonical(mathml: str) -> str:

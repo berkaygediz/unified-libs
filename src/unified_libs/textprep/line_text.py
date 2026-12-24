@@ -1,7 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Per-prepared line text reconstruction (range → visible string)."""
+"""Per-prepared line text reconstruction (range → visible string).
+
+The line-text cache is a :class:`weakref.WeakKeyDictionary` keyed by the
+prepared object. A prepared type used with :func:`get_line_text_cache` must
+therefore be weak-referenceable and hashable. Frozen slots dataclasses need
+``weakref_slot=True`` (or a base carrying ``__slots__ = ("__weakref__",)``);
+lookup follows the object's ``__hash__``/``__eq__`` semantics, so
+identity-hashed prepared objects (``PreparedText``) receive per-object entries
+while value-hashed test doubles share entries by value.
+"""
 
 from __future__ import annotations
 
@@ -9,7 +18,8 @@ from collections.abc import Sequence
 from typing import Protocol
 from weakref import WeakKeyDictionary
 
-from ._unicode.segmenter import GraphemeSegmenter
+from unified_libs.unicode_text.segmenter import GraphemeSegmenter
+
 from .analysis import SegmentBreakKind
 
 __all__ = [
@@ -70,8 +80,13 @@ def _line_has_discretionary_hyphen(
     kinds: Sequence[SegmentBreakKind],
     start_segment_index: int,
     end_segment_index: int,
+    end_grapheme_index: int,
 ) -> bool:
-    return end_segment_index > start_segment_index and kinds[end_segment_index - 1] == "soft-hyphen"
+    return (
+        end_grapheme_index == 0
+        and end_segment_index > start_segment_index
+        and kinds[end_segment_index - 1] == "soft-hyphen"
+    )
 
 
 def _append_segment_grapheme_range(
@@ -86,9 +101,10 @@ def _append_segment_grapheme_range(
 
 
 def get_line_text_cache(prepared: PreparedTextWithSegments) -> LineTextCache:
-    """
-    See the module docstring for the weakref/hashable requirement on
-    ``prepared``.
+    """Return the line-text grapheme cache for ``prepared``.
+
+    The key must be weak-referenceable and hashable; see the module docstring
+    for the cache's hash/equality semantics.
     """
     cache = _shared_line_text_caches.get(prepared)
     if cache is not None:
@@ -118,6 +134,7 @@ def build_line_text_from_range(
         prepared.kinds,
         start_segment_index,
         end_segment_index,
+        end_grapheme_index,
     )
 
     for i in range(start_segment_index, end_segment_index):
@@ -148,6 +165,7 @@ def build_line_text_from_range(
 
 
 def clear_line_text_caches() -> None:
+    """Drop all line-text caches and the shared grapheme segmenter."""
     global _shared_grapheme_segmenter, _shared_line_text_caches
     _shared_line_text_caches = WeakKeyDictionary()
     _shared_grapheme_segmenter = None

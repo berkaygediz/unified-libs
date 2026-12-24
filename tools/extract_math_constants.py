@@ -1,0 +1,160 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Berkay Gediz and unified-libs contributors
+
+"""Extract STIX Two Math OpenType MATH-table constants for unified-libs.
+
+The font binary is not redistributed with unified-libs. Point this developer
+tool at STIX Two Math Regular (upstream: https://github.com/stipub/stixfonts).
+Ratios are emitted as fractions of the em, except the percentage fields
+(``script_percent``, ``script_script_percent``, and ``radical_degree_raise``),
+which are fractions of 100 as used by the layout engine.
+
+Requires ``fontTools`` (developer dependency only). The font path may be given
+as an argument, via ``STIX_TWO_MATH_FONT``, or via ``--font``; output defaults
+to ``src/unified_libs/math/layout/stix_constants.py``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_OUT = (
+    REPO_ROOT / "src" / "unified_libs" / "math" / "layout" / "stix_constants.py"
+)
+
+# (generated field name, OpenType MATH constant name, divisor kind)
+_FIELDS: tuple[tuple[str, str, str], ...] = (
+    ("axis_height", "AxisHeight", "em"),
+    ("rule_thickness", "FractionRuleThickness", "em"),
+    ("script_percent", "ScriptPercentScaleDown", "percent"),
+    ("script_script_percent", "ScriptScriptPercentScaleDown", "percent"),
+    ("frac_num_shift_up", "FractionNumeratorShiftUp", "em"),
+    ("frac_den_shift_down", "FractionDenominatorShiftDown", "em"),
+    ("frac_num_gap_min", "FractionNumeratorGapMin", "em"),
+    ("frac_den_gap_min", "FractionDenominatorGapMin", "em"),
+    ("sup_shift_up", "SuperscriptShiftUp", "em"),
+    ("sup_shift_up_cramped", "SuperscriptShiftUpCramped", "em"),
+    ("sub_shift_down", "SubscriptShiftDown", "em"),
+    ("sup_sub_gap_min", "SubSuperscriptGapMin", "em"),
+    ("space_after_script", "SpaceAfterScript", "em"),
+    ("upper_limit_gap_min", "UpperLimitGapMin", "em"),
+    ("upper_limit_baseline_rise_min", "UpperLimitBaselineRiseMin", "em"),
+    ("lower_limit_gap_min", "LowerLimitGapMin", "em"),
+    ("lower_limit_baseline_drop_min", "LowerLimitBaselineDropMin", "em"),
+    ("stack_gap_min", "StackGapMin", "em"),
+    ("radical_vertical_gap", "RadicalVerticalGap", "em"),
+    ("radical_rule_thickness", "RadicalRuleThickness", "em"),
+    ("radical_extra_ascender", "RadicalExtraAscender", "em"),
+    ("radical_kern_before_degree", "RadicalKernBeforeDegree", "em"),
+    ("radical_kern_after_degree", "RadicalKernAfterDegree", "em"),
+    ("radical_degree_raise", "RadicalDegreeBottomRaisePercent", "percent"),
+    ("overbar_vertical_gap", "OverbarVerticalGap", "em"),
+    ("overbar_rule_thickness", "OverbarRuleThickness", "em"),
+    ("overbar_extra_ascender", "OverbarExtraAscender", "em"),
+    ("underbar_vertical_gap", "UnderbarVerticalGap", "em"),
+    ("accent_base_height", "AccentBaseHeight", "em"),
+    ("display_operator_min_height", "DisplayOperatorMinHeight", "em"),
+    ("delimited_sub_formula_min_height", "DelimitedSubFormulaMinHeight", "em"),
+    ("math_leading", "MathLeading", "em"),
+)
+
+_FIELD_TYPES = "\n".join(f"    {name}: float" for name, _, _ in _FIELDS)
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "font",
+        nargs="?",
+        default=os.environ.get("STIX_TWO_MATH_FONT"),
+        help="path to StixTwoMath-Regular.ttf (or set STIX_TWO_MATH_FONT)",
+    )
+    parser.add_argument("--font", dest="font_option", help="path to STIX Two Math Regular")
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUT, help="output module path")
+    return parser
+
+
+def _value(constants: object, name: str) -> float:
+    raw = getattr(constants, name)
+    return float(raw.Value if hasattr(raw, "Value") else raw)
+
+
+def _fmt(value: float) -> str:
+    text = repr(round(value, 6))
+    return "0" if text == "-0.0" else text
+
+
+def render_module(font_path: Path) -> str:
+    """Return the generated ``stix_constants.py`` source for ``font_path``."""
+    try:
+        from fontTools.ttLib import TTFont
+    except ImportError as exc:  # pragma: no cover - developer tool guidance
+        raise SystemExit(
+            "extract_math_constants.py requires fontTools (install it in a dev environment)."
+        ) from exc
+
+    font = TTFont(str(font_path))
+    units_per_em = font["head"].unitsPerEm
+    constants = font["MATH"].table.MathConstants
+    values = []
+    for field_name, otf_name, kind in _FIELDS:
+        divisor = 100.0 if kind == "percent" else float(units_per_em)
+        values.append((field_name, _fmt(_value(constants, otf_name) / divisor)))
+    initializer = "\n".join(f"    {name}={value}," for name, value in values)
+    return f'''# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Berkay Gediz and unified-libs contributors
+
+"""STIX Two Math OpenType MATH-table constants (fractions of the em).
+
+``StixMathConstants`` and ``STIX_MATH_CONSTANTS``. Generated by
+``tools/extract_math_constants.py`` - do not edit by hand. Values are
+multiplied by the font size at layout time (see
+:mod:`unified_libs.math.layout.math_font`).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+__all__ = ["STIX_MATH_CONSTANTS", "StixMathConstants"]
+
+
+@dataclass(frozen=True, slots=True)
+class StixMathConstants:
+    """Layout constant ratios (fractions of the em).
+
+    StixMathConstants. Ratios (``script_percent``, ``script_script_percent``,
+    ``radical_degree_raise``) are NOT scaled by font size; everything else is.
+    """
+
+{_FIELD_TYPES}
+
+
+STIX_MATH_CONSTANTS = StixMathConstants(
+{initializer}
+)
+'''
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    font_value = args.font_option or args.font
+    if not font_value:
+        raise SystemExit(
+            "Provide the STIX Two Math Regular font path as an argument, "
+            "--font, or STIX_TWO_MATH_FONT."
+        )
+    font_path = Path(font_value)
+    if not font_path.is_file():
+        raise SystemExit(f"STIX Two Math font not found: {font_path}")
+    args.output.write_text(render_module(font_path), encoding="utf-8")
+    print(f"wrote {args.output}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -4,9 +4,11 @@
 """Automatic hyphenation: where a word may be broken across two lines.
 
 The break points come from Grady Ward's Moby Hyphenator II (public domain), committed as
-:mod:`unified_libs.hyphenation.hyph_data`. A word that is not in the table gets no
-points, which matches Word: Word hyphenates only words its dictionary knows, so an unknown
-word moves to the next line whole.
+:mod:`unified_libs.hyphenation.hyph_data`. An exact table miss first tries the
+inflection-stem fallbacks in :data:`_INFLECTIONS`; only a word whose exact spelling and
+known inflection stems are both absent gets no points, so an unknown word moves to the
+next line whole. Break points are then filtered to keep at least ``MIN_LEFT`` and
+``MIN_RIGHT`` letters on both sides of a break.
 """
 
 from __future__ import annotations
@@ -50,7 +52,7 @@ _INFLECTIONS: Final[tuple[tuple[str, str], ...]] = (
     ("s", ""),
 )
 
-_WORD_RUN: Final = re.compile(r"[A-Za-z]+")
+_WORD_RUN: Final = re.compile(r"[A-Za-z\u00ad]+")
 
 _words: list[str] | None = None
 _points: list[tuple[int, ...]] = []
@@ -105,7 +107,7 @@ def _from_stem(word: str) -> tuple[int, ...]:
             continue
         stem = word[:stem_length] + replacement
         found = _exact(stem)
-        if found:
+        if found is not None:
             # Only points that still fall inside the inflected spelling.
             return tuple(p for p in found if p < len(word))
     return ()
@@ -114,8 +116,9 @@ def _from_stem(word: str) -> tuple[int, ...]:
 def break_positions(word: str) -> tuple[int, ...]:
     """Offsets in ``word`` where a line break may be taken.
 
-    Offsets already honour Word's three-letters-on-each-side minimum; the table
-    itself also lists shorter runs, so they are filtered here rather than trusted.
+    Exact table hits and recognized inflection stems are both filtered so at
+    least ``MIN_LEFT`` / ``MIN_RIGHT`` letters remain on each side of a break;
+    unknown words return an empty tuple.
     """
     if len(word) < MIN_LEFT + MIN_RIGHT:
         return ()
@@ -127,17 +130,20 @@ def hyphenate_text(text: str) -> str:
     """``text`` with a soft hyphen at every allowed break point.
 
     Returns ``text`` itself when no word in it can be broken, so the common case
-    allocates nothing.  Words already carrying a soft hyphen are left alone, and
-    anything that is not a plain run of ASCII letters (numbers, tags, paths) is
-    never split here - the line breaker's own rules handle those characters.
+    allocates nothing.  A word already carrying a soft hyphen is skipped as a
+    whole, while other words in the same string are still hyphenated. Anything
+    that is not an ASCII letter run (numbers, tags, paths) is never split here -
+    the line breaker's own rules handle those characters.
     """
-    if len(text) < MIN_LEFT + MIN_RIGHT or SOFT_HYPHEN in text:
+    if len(text) < MIN_LEFT + MIN_RIGHT:
         return text
     out: list[str] = []
     cursor = 0
     changed = False
     for match in _WORD_RUN.finditer(text):
         word = match.group()
+        if SOFT_HYPHEN in word:
+            continue
         points = break_positions(word)
         if not points:
             continue

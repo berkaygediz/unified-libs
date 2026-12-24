@@ -43,6 +43,7 @@ from .layout_core import (
     measure_natural_width,
     prepare,
     prepare_with_segments,
+    set_cache_scope_provider,
     set_locale,
     walk_line_ranges,
 )
@@ -73,6 +74,7 @@ from .measurement import (
     SegmentMetrics,
     TextMetrics,
     clear_measurement_caches,
+    clear_measurement_caches_if_oversized,
     deterministic_context,
     get_corrected_segment_width,
     get_engine_profile,
@@ -88,6 +90,7 @@ from .measurement import (
 )
 from .rich_inline import (
     PreparedRichInline,
+    PreparedRichInlineItem,
     RichInlineBreakMode,
     RichInlineCursor,
     RichInlineFragment,
@@ -122,6 +125,7 @@ __all__ = [
     "PrepareOptions",
     "PreparedLineBreakData",
     "PreparedRichInline",
+    "PreparedRichInlineItem",
     "PreparedText",
     "PreparedTextWithSegments",
     "RichInlineBreakMode",
@@ -146,6 +150,7 @@ __all__ = [
     "clear_cache",
     "clear_line_text_caches",
     "clear_measurement_caches",
+    "clear_measurement_caches_if_oversized",
     "compute_segment_levels",
     "count_prepared_lines",
     "deterministic_context",
@@ -182,6 +187,7 @@ __all__ = [
     "prepare_rich_inline",
     "prepare_with_segments",
     "set_analysis_locale",
+    "set_cache_scope_provider",
     "set_locale",
     "set_measure_context",
     "step_prepared_line_geometry",

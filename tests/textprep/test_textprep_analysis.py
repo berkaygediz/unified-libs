@@ -13,7 +13,6 @@ from pathlib import Path
 import pytest
 
 from unified_libs.textprep import analysis as analysis_module
-from unified_libs.textprep._unicode.utf16 import u16_len
 from unified_libs.textprep.analysis import (
     AnalysisProfile,
     TextAnalysis,
@@ -29,6 +28,7 @@ from unified_libs.textprep.analysis import (
     normalize_whitespace_normal,
     set_analysis_locale,
 )
+from unified_libs.unicode_text.utf16 import u16_len
 
 GOLDEN = json.loads(
     (Path(__file__).parent / "golden" / "textprep_golden.json").read_text(encoding="utf-8")

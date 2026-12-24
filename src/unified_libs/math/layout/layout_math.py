@@ -191,7 +191,7 @@ def layout_math_node(n: MathNode, ctx: MathLayoutCtx) -> MathBox:
         case MathScript():
             # Scripts on a limit-style operator in display style sit UNDER/OVER
             # (∑_{i=1}^{n}); integrals keep sub/superscripts (LIMITS_OPS, not
-            # BIG_OPS - matching naryBox), everywhere else they're true
+            # BIG_OPS - matching nary_box), everywhere else they're true
             # sub/superscripts.
             if ctx.style.display and isinstance(n.base, MathOperator):
                 if n.base.text in _LIMITS_OPS:
@@ -240,6 +240,7 @@ def layout_math_node(n: MathNode, ctx: MathLayoutCtx) -> MathBox:
                 width=b.width,
                 ascent=b.ascent,
                 descent=b.descent,
+                italic_correction=b.italic_correction,
                 caret_stops=b.caret_stops,
             )
         case MathUnknown():

@@ -7,8 +7,16 @@ import time
 
 from unified_libs.hyphenation import break_positions, table_word_count
 
-table_word_count()
-start = time.perf_counter()
-for _ in range(50000):
+
+def main() -> None:
+    table_word_count()
+    # The table is decoded lazily on the first lookup; warm it before timing.
     break_positions("standardization")
-print(f"hyphenation: {time.perf_counter() - start:.4f}s for 50000 warmed lookups")
+    start = time.perf_counter()
+    for _ in range(50000):
+        break_positions("standardization")
+    print(f"hyphenation: {time.perf_counter() - start:.4f}s for 50000 warmed lookups")
+
+
+if __name__ == "__main__":
+    main()

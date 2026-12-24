@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+from . import nodes
 from .emitter import stringify_verbatim
 from .entities import XML_WS_CLASS, decode_entities, xml_trim
 from .fastparse import parse_with_expat
@@ -31,6 +32,7 @@ __all__ = [
     "el",
     "escape_text",
     "is_element_node",
+    "nodes",
     "parse_strict",
     "parse_with_expat",
     "stringify_verbatim",

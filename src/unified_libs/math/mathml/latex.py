@@ -10,8 +10,6 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 from typing import NamedTuple
 
-from unified_libs.math._utf16 import u16_len
-from unified_libs.math._xml.entities import XML_WS_CLASS as _XML_WS_CLASS
 from unified_libs.math.math_ast import (
     MathFenced,
     MathFrac,
@@ -31,6 +29,8 @@ from unified_libs.math.math_ast import (
     MathVariant,
     empty_math_row,
 )
+from unified_libs.unicode_text.utf16 import u16_len
+from unified_libs.xml.entities import XML_WS_CLASS as _XML_WS_CLASS
 
 __all__ = [
     "ACCENTS",

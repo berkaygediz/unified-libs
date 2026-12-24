@@ -11,9 +11,10 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Callable
 from typing import Protocol, runtime_checkable
 
-from ._utf16 import u16_len
+from unified_libs.unicode_text.utf16 import u16_len
 
 __all__ = [
     "FontMetrics",
@@ -110,14 +111,37 @@ class _DeterministicContext:
 
 _DEFAULT_CONTEXT: MeasureContext = _DeterministicContext()
 _injected_context: MeasureContext | None = None
+_measure_context_generation = 0
+_measure_cache_clear_hooks: list[Callable[[], None]] = []
+
+
+def _register_measure_cache_clear_hook(hook: Callable[[], None]) -> None:
+    """Register a callback run whenever the measurement context changes."""
+    _measure_cache_clear_hooks.append(hook)
+
+
+def _current_measure_context_generation() -> int:
+    """Revision number incremented by each :func:`set_measure_context` call."""
+    return _measure_context_generation
 
 
 def set_measure_context(context: MeasureContext | None) -> None:
-    global _injected_context
+    """Install a host measurement context, or restore the deterministic default.
+
+    Passing ``None`` restores the built-in deterministic context. Every call
+    advances the measurement generation and invokes registered cache-clear
+    hooks, so equation boxes and fonts laid out under the previous context are
+    not reused.
+    """
+    global _injected_context, _measure_context_generation
     _injected_context = context
+    _measure_context_generation += 1
+    for hook in _measure_cache_clear_hooks:
+        hook()
 
 
 def get_measure_context() -> MeasureContext:
+    """Return the installed host measurement context or the deterministic default."""
     return _injected_context if _injected_context is not None else _DEFAULT_CONTEXT
 
 

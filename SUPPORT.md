@@ -1,6 +1,6 @@
 # Support
 
-- Usage questions, bug reports, and feature requests: open an issue on
+- Questions, bug reports, and feature requests: open an issue on
   [GitHub Issues](https://github.com/berkaygediz/unified-libs/issues).
 - Security vulnerabilities: report privately as described in
   [SECURITY.md](SECURITY.md).

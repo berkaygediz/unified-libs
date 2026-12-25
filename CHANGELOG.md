@@ -4,6 +4,20 @@ All notable changes to unified-libs are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases
 use [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] - 2026-12-25
+
+### Changed
+
+- Pointed installation docs to the PyPI release (`pip install unified-libs`,
+  `uv add unified-libs`) and added the PyPI project URL to package metadata.
+- Copy-edited the Markdown documentation for clarity without changing technical
+  content.
+
+### Verification
+
+- Test suite, Ruff lint checks, benchmarks, and wheel build smoke verification
+  run in CI.
+
 ## [2.1.0] - 2026-12-24
 
 ### Added
@@ -92,3 +106,4 @@ use [Semantic Versioning](https://semver.org/).
 [2.0.0]: https://github.com/berkaygediz/unified-libs/releases/tag/v2.0.0
 
 [2.1.0]: https://github.com/berkaygediz/unified-libs/releases/tag/v2.1.0
+[2.1.1]: https://github.com/berkaygediz/unified-libs/releases/tag/v2.1.1

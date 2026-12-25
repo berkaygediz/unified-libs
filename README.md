@@ -1,8 +1,7 @@
 # unified-libs
 
-A collection of standalone, standard-library-only Python libraries. Each
-library is included in the base wheel and can also be selected through an
-optional extra so downstream projects can declare the capabilities they use.
+Standalone, standard-library-only Python libraries. Every library ships in the
+base wheel and as an optional extra.
 
 ## Install
 
@@ -21,23 +20,22 @@ pip install "unified-libs[unicode-text]"
 pip install "unified-libs[all]"
 ```
 
-To build and install a wheel from a source checkout instead:
+Build and install a wheel from a source checkout:
 
 ```bash
 git clone https://github.com/berkaygediz/unified-libs.git
 cd unified-libs
 uv build
-pip install dist/unified_libs-2.1.0-py3-none-any.whl
+pip install dist/unified_libs-2.1.1-py3-none-any.whl
 ```
 
-All 12 libraries are always included in the base wheel. The per-library extras
+The base wheel always includes all 12 libraries. The per-library extras
 (`unicode-text`, `xml`, `cfb`, `odttf`, `ooxml-crypto`, `table-formula`,
-`hyphenation`, `textprep`, `math`, `msdoc`, `ooxml`, `opc`) exist only so
-downstream projects can declare the capabilities they use; none pulls an
-additional runtime package. The `all` extra is an empty convenience marker for
-requesting every library, and `dev` installs the development tooling
-(`pytest`, `ruff`, and `build`). Tagged releases attach the built wheel and
-source archive to the GitHub release.
+`hyphenation`, `textprep`, `math`, `msdoc`, `ooxml`, `opc`) add no runtime
+packages; they exist only so downstream projects can declare the capabilities
+they use. `all` is an empty convenience marker for requesting every library;
+`dev` installs development tooling (`pytest`, `ruff`, and `build`). Tagged
+releases attach the built wheel and source archive to the GitHub release.
 
 ## Libraries
 
@@ -64,25 +62,25 @@ from unified_libs.xml import parse_strict
 ## Requirements
 
 - Python 3.12 or newer (tested on 3.12, 3.13, and 3.14).
-- No third-party runtime dependencies. Every library uses only the Python
+- No third-party runtime dependencies; every library uses only the Python
   standard library.
 
 ### Dependencies
 
-Internal imports stay within the owning package unless a documented one-way
-dependency on a lower-level unified-libs package avoids duplicating shared
-code. The dependency graph is acyclic; the complete current edge list is:
+Imports stay inside the owning package unless a documented one-way dependency
+on a lower-level unified-libs package avoids duplicate shared code. The
+dependency graph is acyclic. Current edges:
 
-- `cfb`, `unicode_text`, `xml` are dependency-free lower layers.
+- `cfb`, `unicode_text`, and `xml` are dependency-free lower layers.
 - `math` -> `xml`, `unicode_text`
-- `odttf`, `hyphenation`, `table_formula`, `msdoc` are self-contained.
+- `odttf`, `hyphenation`, `table_formula`, and `msdoc` are self-contained.
 - `textprep` -> `unicode_text`
 - `ooxml_crypto` -> `cfb`
 - `ooxml` -> `xml`, `odttf`, `math`
 - `opc` -> `xml`
 
 All other libraries are self-contained. Shared primitives live in their owning
-lower-level package so shared helpers are not duplicated across packages.
+lower-level package to avoid duplication.
 
 ## Development
 
@@ -95,16 +93,16 @@ uv run python -m build
 
 ## Benchmarks
 
-The benchmark scripts live in `benchmarks/` and can be run all at once through
-the subprocess runner, which uses `python -P` and a per-script timeout:
+Run all benchmark scripts in `benchmarks/` through the subprocess runner, which
+uses `python -P` and a per-script timeout:
 
 ```bash
 uv run python tools/lib_benchmarks.py
 uv run python tools/lib_benchmarks.py --lib math
 ```
 
-To run one benchmark directly, use `-P` so the sibling `benchmarks/xml.py`
-cannot shadow the standard-library `xml` package:
+Run one benchmark directly with `-P` so `benchmarks/xml.py` cannot shadow the
+standard-library `xml` package:
 
 ```bash
 uv run python -P benchmarks/math.py
@@ -115,17 +113,15 @@ The 12 benchmark scripts are `cfb.py`, `hyphenation.py`, `math.py`, `msdoc.py`,
 `odttf.py`, `ooxml.py`, `ooxml_crypto.py`, `opc.py`, `table_formula.py`,
 `textprep.py`, `unicode_text.py`, and `xml.py`.
 
-The formula parser specification lives in
-[docs/table_formula_spec.md](docs/table_formula_spec.md), and data/golden
-provenance is recorded in [docs/provenance.md](docs/provenance.md).
-Third-party data and license notices are in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Formula parser specification: [docs/table_formula_spec.md](docs/table_formula_spec.md)
+- Data and golden provenance: [docs/provenance.md](docs/provenance.md)
+- Third-party data and license notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Support
-channels are listed in [SUPPORT.md](SUPPORT.md), security reports follow
-[SECURITY.md](SECURITY.md), and participation is governed by
+channels are in [SUPPORT.md](SUPPORT.md); security reports follow
+[SECURITY.md](SECURITY.md); participation is governed by
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License

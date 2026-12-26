@@ -20,6 +20,15 @@ from typing import Any
 # package; the WordprocessingML names remain available through ``__getattr__``
 # for backwards-compatible ``from unified_libs.ooxml import <wml name>`` use.
 _ROOT_MODULE_EXPORTS: dict[str, tuple[str, ...]] = {
+    "charts": (
+        "DEFAULT_CHART_PALETTE",
+        "ChartAxis",
+        "ChartKind",
+        "ChartSeries",
+        "ChartSpec",
+        "LegendPosition",
+        "parse_chart_xml",
+    ),
     "export_units": (
         "multiplier_to_line",
         "px_to_eighth_points",

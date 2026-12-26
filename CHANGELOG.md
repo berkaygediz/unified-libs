@@ -22,6 +22,9 @@ use [Semantic Versioning](https://semver.org/).
 - `textprep`: Word 2024 line-break exceptions (`PrepareOptions.word_line_break_exceptions`
   and `prepare_rich_inline(..., word_line_break_exceptions=...)`) and
   `textprep.arabic` cross-run ZWJ bridging helpers.
+- `xml`: raised `MAX_ELEMENT_COUNT` to `5_000_000` for large legitimate OOXML
+  documents while keeping `MAX_ELEMENT_DEPTH = 256` and added an optional
+  `max_elements` override to `parse_strict` and `parse_with_expat`.
 
 ## [2.1.1] - 2026-12-25
 

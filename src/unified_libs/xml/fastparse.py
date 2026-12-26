@@ -40,19 +40,20 @@ _WRAPPER: Final[str] = "unified-fastparse-root"
 class _Builder:
     """Collect expat events into :class:`XmlNode` trees."""
 
-    __slots__ = ("roots", "stack", "count")
+    __slots__ = ("roots", "stack", "count", "max_elements")
 
-    def __init__(self) -> None:
+    def __init__(self, *, max_elements: int = MAX_ELEMENT_COUNT) -> None:
         self.roots: list[XmlNode | str] = []
         self.stack: list[tuple[str, dict[str, str], list[XmlNode | str]]] = []
         self.count = 0
+        self.max_elements = max_elements
 
     def start(self, name: str, attrs: list[str]) -> None:
         if self.stack:
             if len(self.stack) > MAX_ELEMENT_DEPTH:
                 raise _NotSupported
             self.count += 1
-            if self.count > MAX_ELEMENT_COUNT:
+            if self.count > self.max_elements:
                 raise _NotSupported
         attributes = {attrs[i]: attrs[i + 1] for i in range(0, len(attrs), 2)}
         self.stack.append((name, attributes, []))
@@ -94,12 +95,15 @@ def _handlers(parser: Any, builder: _Builder) -> None:
     parser.CharacterDataHandler = builder.text
 
 
-def parse_with_expat(text: str) -> list[XmlNode | str] | None:
+def parse_with_expat(text: str, *, max_elements: int | None = None) -> list[XmlNode | str] | None:
     """Parse ``text`` into its top-level nodes, or return ``None``.
 
     ``None`` means this parser cannot answer within its envelope and the caller
     should use the owned strict reader instead.
     """
+    limit = MAX_ELEMENT_COUNT if max_elements is None else max_elements
+    if limit < 1:
+        raise ValueError("max_elements must be >= 1")
     start = len(_BOM) if text.startswith(_BOM) else 0
     if _is_declaration_start(text, start):
         try:
@@ -110,7 +114,7 @@ def parse_with_expat(text: str) -> list[XmlNode | str] | None:
     for marker in _UNSUPPORTED_MARKUP:
         if marker in body:
             return None
-    builder = _Builder()
+    builder = _Builder(max_elements=limit)
     parser = expat.ParserCreate()
     _handlers(parser, builder)
     try:

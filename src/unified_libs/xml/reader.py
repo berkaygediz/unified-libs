@@ -75,11 +75,12 @@ def _is_declaration_start(text: str, i: int) -> bool:
 
 
 class _Reader:
-    def __init__(self, text: str) -> None:
+    def __init__(self, text: str, *, max_elements: int = MAX_ELEMENT_COUNT) -> None:
         self.s = text
         self.n = len(text)
         self.i = 0
         self.elements = 0
+        self.max_elements = max_elements
 
     def _fail(self, message: str) -> NoReturn:
         raise XmlError(message)
@@ -309,7 +310,7 @@ class _Reader:
         if depth > MAX_ELEMENT_DEPTH:
             self._fail("maximum element nesting depth exceeded")
         self.elements += 1
-        if self.elements > MAX_ELEMENT_COUNT:
+        if self.elements > self.max_elements:
             self._fail("maximum element count exceeded")
         self.expect("<")
         name = self._read_name()
@@ -361,7 +362,7 @@ def _parse_declaration(text: str, start: int) -> tuple[XmlNode, int]:
     return node, end + 2
 
 
-def parse_strict(text: str) -> list[XmlNode | str]:
+def parse_strict(text: str, *, max_elements: int | None = None) -> list[XmlNode | str]:
     """Parse ``text`` as a strict XML 1.0 fragment.
 
     Returns the top-level nodes and text strings in document order. A leading
@@ -370,13 +371,19 @@ def parse_strict(text: str) -> list[XmlNode | str]:
     ``xml`` followed by whitespace or ``?>``; anywhere else the document is
     rejected. Comments are dropped. CDATA is preserved verbatim (entities are
     not decoded inside it). DOCTYPE is rejected with :class:`XmlError`.
+
+    ``max_elements`` overrides :data:`MAX_ELEMENT_COUNT` for callers needing a
+    tighter or custom per-document element ceiling (must be >= 1).
     """
+    limit = MAX_ELEMENT_COUNT if max_elements is None else max_elements
+    if limit < 1:
+        raise ValueError("max_elements must be >= 1")
     i = 1 if text.startswith(_BOM) else 0
     out: list[XmlNode | str] = []
     if _is_declaration_start(text, i):
         decl, i = _parse_declaration(text, i)
         out.append(decl)
-    reader = _Reader(text)
+    reader = _Reader(text, max_elements=limit)
     reader.i = i
     out.extend(reader.parse_fragment())
     return out

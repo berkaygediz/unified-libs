@@ -11,4 +11,4 @@ __all__ = ["MAX_ELEMENT_COUNT", "MAX_ELEMENT_DEPTH"]
 MAX_ELEMENT_DEPTH = 256
 
 #: Maximum number of elements accepted in one parsed document or fragment.
-MAX_ELEMENT_COUNT = 100_000
+MAX_ELEMENT_COUNT = 5_000_000

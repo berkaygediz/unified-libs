@@ -72,14 +72,19 @@ def test_parse_strict_rejects_deep_nesting_with_xml_error_not_recursion_error() 
 
 
 def test_parse_strict_rejects_excessive_element_count() -> None:
-    source = "<a/>" * (MAX_ELEMENT_COUNT + 1)
-    with pytest.raises(XmlError):
-        parse_strict(source)
+    assert MAX_ELEMENT_COUNT == 5_000_000
+    assert len(parse_strict("<a/>" * 50, max_elements=50)) == 50
+    with pytest.raises(XmlError, match="maximum element count exceeded"):
+        parse_strict("<a/>" * 51, max_elements=50)
+    with pytest.raises(ValueError, match="max_elements"):
+        parse_strict("<a/>", max_elements=0)
 
 
 def test_fastparse_declines_deep_trees_and_excessive_element_counts() -> None:
     assert parse_with_expat("<a>" * 1200 + "</a>" * 1200) is None
-    assert parse_with_expat("<a/>" * (MAX_ELEMENT_COUNT + 1)) is None
+    assert parse_with_expat("<a/>" * 50, max_elements=50) is not None
+    assert parse_with_expat("<a/>" * 51, max_elements=50) is None
+    assert parse_with_expat("<a/>" * 120_000) is not None
 
 
 def test_fastparse_declines_invalid_declarations_instead_of_skipping_them() -> None:

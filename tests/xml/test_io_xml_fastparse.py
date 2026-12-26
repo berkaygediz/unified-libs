@@ -119,8 +119,10 @@ def test_declaration_followed_by_whitespace_or_close_is_skipped() -> None:
 
 
 def test_declines_deep_trees_and_excessive_counts() -> None:
+    assert MAX_ELEMENT_COUNT == 5_000_000
     assert parse_with_expat("<a>" * 1200 + "</a>" * 1200) is None
-    assert parse_with_expat("<a/>" * (MAX_ELEMENT_COUNT + 1)) is None
+    assert parse_with_expat("<a/>" * 50, max_elements=50) is not None
+    assert parse_with_expat("<a/>" * 51, max_elements=50) is None
 
 
 def test_declines_invalid_declarations_before_they_can_be_skipped() -> None:

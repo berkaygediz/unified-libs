@@ -110,6 +110,9 @@ class PrepareOptions:
     #: left by one space. The default keeps golden prepare cases exact; the
     #: canvas engine opts in for pixel parity with the render goldens.
     hang_preserved_space_paint: bool = False
+    #: Opt into Word 2024 line-break exceptions (break after '/', glue '-'
+    #: before digits, and keep spaced guillemets attached to their words).
+    word_line_break_exceptions: bool = False
 
 
 @dataclass(frozen=True, slots=True, weakref_slot=True)
@@ -743,12 +746,14 @@ def _prepare_internal(
         letter_spacing: float = 0
         overflow_grapheme_breaks = False
         hang_preserved_space_paint = False
+        word_line_break_exceptions = False
     else:
         white_space = options.white_space if options.white_space is not None else "normal"
         word_break = options.word_break if options.word_break is not None else "normal"
         letter_spacing = options.letter_spacing if options.letter_spacing is not None else 0
         overflow_grapheme_breaks = options.overflow_grapheme_breaks
         hang_preserved_space_paint = options.hang_preserved_space_paint
+        word_line_break_exceptions = options.word_line_break_exceptions
 
     # passes get_engine_profile straight into analyze_text; Python's
     # analyze_text wants the two-field AnalysisProfile (module docstring).
@@ -756,6 +761,7 @@ def _prepare_internal(
     profile = AnalysisProfile(
         carry_cjk_after_closing_quote=engine_profile.carry_cjk_after_closing_quote,
         break_keep_all_after_punctuation=engine_profile.break_keep_all_after_punctuation,
+        word_line_break_exceptions=word_line_break_exceptions,
     )
     # Host cache scope (registry state, locale, fallback families) is supplied
     # through a callback; the standalone library never imports app modules.

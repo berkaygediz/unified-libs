@@ -13,6 +13,7 @@ import base64
 import hashlib
 import hmac
 import io
+import secrets
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
@@ -30,6 +31,7 @@ __all__ = [
     "OdtEncryptedEntry",
     "OdtEncryptionInfo",
     "decrypt_odt",
+    "encrypt_odt",
     "inspect_odt_encryption",
     "is_encrypted_odt",
 ]
@@ -327,4 +329,136 @@ def decrypt_odt(
                 else:
                     compress = zipfile.ZIP_STORED if name == "mimetype" else zipfile.ZIP_DEFLATED
                     dst_zip.writestr(name, raw, compress_type=compress)
+        return out_buf.getvalue()
+
+
+_ODT_SKIP_ENCRYPT_PREFIXES: Final = ("META-INF/", "Thumbnails/")
+_ODT_SKIP_ENCRYPT_EXACT: Final = frozenset({"mimetype", "META-INF/manifest.xml"})
+
+
+def _should_encrypt_odt_member(name: str) -> bool:
+    if name in _ODT_SKIP_ENCRYPT_EXACT or name.endswith("/"):
+        return False
+    return not any(name.startswith(prefix) for prefix in _ODT_SKIP_ENCRYPT_PREFIXES)
+
+
+def encrypt_odt(
+    data: bytes,
+    password: str,
+    *,
+    iterations: int = 100_000,
+    cipher: AesCipher | None = None,
+) -> bytes:
+    """Encrypt an OpenDocument ZIP package with ODF 1.2/1.3 PBKDF2 + AES-256-CBC."""
+    if iterations < 1 or iterations > _MAX_ITERATIONS:
+        raise ValueError(f"iterations must be between 1 and {_MAX_ITERATIONS}.")
+    active_cipher = cipher or default_aes_cipher()
+    try:
+        src_zip = zipfile.ZipFile(io.BytesIO(data))
+    except (OSError, zipfile.BadZipFile) as exc:
+        raise EncryptionIntegrityError("ODT input is not a valid ZIP archive.") from exc
+
+    with src_zip:
+        names = src_zip.namelist()
+        if _MANIFEST_PATH not in names:
+            raise EncryptionIntegrityError("ODT package is missing META-INF/manifest.xml.")
+        manifest_root = _parse_manifest_xml(src_zip.read(_MANIFEST_PATH))
+        if _parse_odt_encryption_from_manifest(manifest_root) is not None:
+            raise EncryptionIntegrityError("ODT package is already encrypted.")
+
+        ET.register_namespace("manifest", _MANIFEST_NS)
+        entry_nodes: dict[str, ET.Element] = {}
+        for fe in _m_findall(manifest_root, "file-entry"):
+            fp = _m_attr(fe, "full-path")
+            if fp:
+                entry_nodes[fp] = fe
+
+        start_key = hashlib.sha256(password.encode("utf-8")).digest()
+        encrypted_members: dict[str, bytes] = {}
+        for name in names:
+            if not _should_encrypt_odt_member(name):
+                continue
+            plain = src_zip.read(name)
+            salt = secrets.token_bytes(16)
+            iv = secrets.token_bytes(16)
+            derived_key = hashlib.pbkdf2_hmac("sha1", start_key, salt, iterations, dklen=32)
+
+            compressor = zlib.compressobj(level=6, method=zlib.DEFLATED, wbits=-15)
+            compressed = compressor.compress(plain) + compressor.flush()
+            pad_len = 16 - (len(compressed) % 16)
+            padded = compressed + secrets.token_bytes(pad_len - 1) + bytes([pad_len])
+            encrypted_members[name] = active_cipher.encrypt_cbc(derived_key, iv, padded)
+            checksum = hashlib.sha256(compressed[:1024]).digest()
+
+            fe = entry_nodes.get(name)
+            if fe is None:
+                fe = ET.SubElement(
+                    manifest_root,
+                    f"{{{_MANIFEST_NS}}}file-entry",
+                    {
+                        f"{{{_MANIFEST_NS}}}full-path": name,
+                        f"{{{_MANIFEST_NS}}}media-type": (
+                            "text/xml" if name.endswith(".xml") else "application/octet-stream"
+                        ),
+                    },
+                )
+                entry_nodes[name] = fe
+            fe.set(f"{{{_MANIFEST_NS}}}size", str(len(plain)))
+            enc_el = ET.SubElement(
+                fe,
+                f"{{{_MANIFEST_NS}}}encryption-data",
+                {
+                    f"{{{_MANIFEST_NS}}}checksum-type": (
+                        "urn:oasis:names:tc:opendocument:xmlns:manifest:1.0#sha256-1k"
+                    ),
+                    f"{{{_MANIFEST_NS}}}checksum": base64.b64encode(checksum).decode("ascii"),
+                },
+            )
+            ET.SubElement(
+                enc_el,
+                f"{{{_MANIFEST_NS}}}algorithm",
+                {
+                    f"{{{_MANIFEST_NS}}}algorithm-name": _ALG_AES256_CBC,
+                    f"{{{_MANIFEST_NS}}}initialisation-vector": base64.b64encode(iv).decode(
+                        "ascii"
+                    ),
+                },
+            )
+            ET.SubElement(
+                enc_el,
+                f"{{{_MANIFEST_NS}}}key-derivation",
+                {
+                    f"{{{_MANIFEST_NS}}}key-derivation-name": _KDF_PBKDF2,
+                    f"{{{_MANIFEST_NS}}}key-size": "32",
+                    f"{{{_MANIFEST_NS}}}iteration-count": str(iterations),
+                    f"{{{_MANIFEST_NS}}}salt": base64.b64encode(salt).decode("ascii"),
+                },
+            )
+            ET.SubElement(
+                enc_el,
+                f"{{{_MANIFEST_NS}}}start-key-generation",
+                {
+                    f"{{{_MANIFEST_NS}}}start-key-generation-name": (
+                        "http://www.w3.org/2000/09/xmldsig#sha256"
+                    ),
+                    f"{{{_MANIFEST_NS}}}key-size": "32",
+                },
+            )
+
+        manifest_out = ET.tostring(manifest_root, encoding="utf-8", xml_declaration=True)
+        out_buf = io.BytesIO()
+        ordered = (
+            ["mimetype", *(n for n in names if n != "mimetype")] if "mimetype" in names else names
+        )
+        with zipfile.ZipFile(out_buf, "w") as dst_zip:
+            for name in ordered:
+                if name == _MANIFEST_PATH:
+                    dst_zip.writestr(name, manifest_out, compress_type=zipfile.ZIP_DEFLATED)
+                elif name in encrypted_members:
+                    dst_zip.writestr(
+                        name, encrypted_members[name], compress_type=zipfile.ZIP_STORED
+                    )
+                else:
+                    compress = zipfile.ZIP_STORED if name == "mimetype" else zipfile.ZIP_DEFLATED
+                    dst_zip.writestr(name, src_zip.read(name), compress_type=compress)
         return out_buf.getvalue()

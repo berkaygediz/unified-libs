@@ -28,6 +28,7 @@ from unified_libs.ooxml_crypto import (
     blowfish_cfb_encrypt,
     decrypt_odt,
     decrypt_ooxml,
+    encrypt_odt,
     encrypt_ooxml_agile,
     inspect_odt_encryption,
     is_encrypted_odt,
@@ -407,3 +408,38 @@ def test_odt_unsupported_kdf_raises() -> None:
     assert is_encrypted_odt(argon_odt) is True
     with pytest.raises(UnsupportedEncryptionError):
         decrypt_odt(argon_odt, "pw")
+
+
+def test_odt_encrypt_and_decrypt_roundtrip() -> None:
+    buf = io.BytesIO()
+    content = (
+        b'<office:document-content '
+        b'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"/>'
+    )
+    manifest = (
+        b'<?xml version="1.0" encoding="UTF-8"?>'
+        b'<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" '
+        b'manifest:version="1.3">'
+        b'<manifest:file-entry manifest:full-path="/" '
+        b'manifest:media-type="application/vnd.oasis.opendocument.text"/>'
+        b'<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>'
+        b"</manifest:manifest>"
+    )
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr(
+            "mimetype",
+            b"application/vnd.oasis.opendocument.text",
+            compress_type=zipfile.ZIP_STORED,
+        )
+        zf.writestr("content.xml", content, compress_type=zipfile.ZIP_DEFLATED)
+        zf.writestr("META-INF/manifest.xml", manifest, compress_type=zipfile.ZIP_DEFLATED)
+    plain_odt = buf.getvalue()
+
+    encrypted = encrypt_odt(plain_odt, "OdtEnc-2026!", iterations=512)
+    assert is_encrypted_odt(encrypted) is True
+    decrypted = decrypt_odt(encrypted, "OdtEnc-2026!")
+    assert is_encrypted_odt(decrypted) is False
+    with zipfile.ZipFile(io.BytesIO(decrypted)) as zf:
+        assert zf.read("content.xml") == content
+    with pytest.raises(InvalidPasswordError):
+        decrypt_odt(encrypted, "wrong")

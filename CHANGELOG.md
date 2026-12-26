@@ -4,6 +4,25 @@ All notable changes to unified-libs are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases
 use [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-26
+
+### Added
+
+- `ooxml_crypto`: pure-Python AES-128/192/256 (CBC/ECB), Blowfish CFB, and a
+  pluggable `AesCipher` protocol for MS-OFFCRYPTO Agile/Standard OOXML and
+  ODF 1.2/1.3 encryption and decryption (`encrypt_ooxml_agile`, `decrypt_ooxml`,
+  `encrypt_odt`, `decrypt_odt`, `is_encrypted_odt`).
+- `hyphenation`: pure-stdlib multilingual hyphenation (`hyphenate_word`,
+  `hyphenation_points`, `supported_languages`, `normalize_language`) covering
+  Turkish TDK syllable rules and major European/Cyrillic languages alongside
+  English Moby Hyphenator II.
+- `ooxml.symbol_fonts`: complete Unicode mapping tables for legacy symbol fonts
+  (`Symbol`, `Wingdings`, `Wingdings 2`, `Wingdings 3`, `Webdings`) covering
+  both PUA (`U+F020..U+F0FF`) and 8-bit encodings.
+- `textprep`: Word 2024 line-break exceptions (`PrepareOptions.word_line_break_exceptions`
+  and `prepare_rich_inline(..., word_line_break_exceptions=...)`) and
+  `textprep.arabic` cross-run ZWJ bridging helpers.
+
 ## [2.1.1] - 2026-12-25
 
 ### Changed

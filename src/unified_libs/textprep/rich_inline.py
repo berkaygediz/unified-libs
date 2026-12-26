@@ -246,6 +246,8 @@ def _ends_inside_first_segment(segment_index: int, grapheme_index: int) -> bool:
 def prepare_rich_inline(
     items: Sequence[RichInlineItem],
     white_space: WhiteSpaceMode | None = None,
+    *,
+    word_line_break_exceptions: bool = False,
 ) -> PreparedRichInline:
     prepared_items: list[PreparedRichInlineItem] = []
     items_by_source_item_index: list[PreparedRichInlineItem | None] = [None] * len(items)
@@ -309,6 +311,7 @@ def prepare_rich_inline(
                 # Engine path opts in: trailing preserved-space hangs (0
                 # paint advance) like Word, matching the blessed renders.
                 hang_preserved_space_paint=True,
+                word_line_break_exceptions=word_line_break_exceptions,
             ),
         )
         whole_line = _prepare_whole_item_line(prepared)

@@ -50,6 +50,7 @@ from ._odt import (
     OdtEncryptedEntry,
     OdtEncryptionInfo,
     decrypt_odt,
+    encrypt_odt,
     inspect_odt_encryption,
     is_encrypted_odt,
 )
@@ -80,6 +81,7 @@ __all__ = [
     "decrypt_odt",
     "decrypt_ooxml",
     "default_aes_cipher",
+    "encrypt_odt",
     "encrypt_ooxml_agile",
     "inspect_odt_encryption",
     "inspect_ooxml_encryption",

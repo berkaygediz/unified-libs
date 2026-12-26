@@ -172,6 +172,11 @@ def decode_run_props(r_pr: XmlNode) -> IRRunProps:
     kern = num_attr(bag.get("w:kern"), "w:val")
     if kern is not None:
         props["kerning_half_points"] = kern
+    lig_el = bag.get("w14:ligatures")
+    if lig_el is not None:
+        lig_val = attr(lig_el, "w14:val") or attr(lig_el, "w:val")
+        if lig_val:
+            props["ligatures"] = lig_val
     w = bag.get("w:w")
     if w is not None:
         # w:w/@w:val is a percentage; older producers append "%". Parse the number out.

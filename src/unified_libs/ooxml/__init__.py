@@ -56,6 +56,12 @@ _ROOT_MODULE_EXPORTS: dict[str, tuple[str, ...]] = {
         "ShapePath",
         "ShapePathSegment",
     ),
+    "symbol_fonts": (
+        "SYMBOL_FONT_NAMES",
+        "decode_symbol_codepoint",
+        "decode_symbol_text",
+        "is_symbol_font",
+    ),
     "theme": (
         "EMPTY_THEME",
         "Theme",

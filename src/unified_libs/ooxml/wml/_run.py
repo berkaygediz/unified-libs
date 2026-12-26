@@ -99,6 +99,8 @@ class IRRunProps:
     position_half_points: float | None = None
     # w:kern/@w:val - kerning min font size in half-points.
     kerning_half_points: float | None = None
+    # w14:ligatures/@w14:val - OpenType ligature mode ("none", "standard", "all", …).
+    ligatures: str | None = None
     # w:w/@w:val - character width scaling as a percentage (1..600).
     width_scale_pct: float | None = None
     # w:em/@w:val - emphasis-mark style ("dot", "comma", "circle", "underDot", "none").

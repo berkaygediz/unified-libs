@@ -96,6 +96,7 @@ class AnalysisProfile:
 
     carry_cjk_after_closing_quote: bool
     break_keep_all_after_punctuation: bool
+    word_line_break_exceptions: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -1840,6 +1841,137 @@ def analyze_text(
     return result
 
 
+def _split_after_slash_segments(segmentation: MergedSegmentation) -> MergedSegmentation:
+    """Allow line breaks after ``/`` in prose paths while keeping URLs and fractions intact."""
+    texts: list[str] = []
+    is_word_like: list[bool] = []
+    kinds: list[SegmentBreakKind] = []
+    starts: list[int] = []
+    changed = False
+
+    for i in range(segmentation.len):
+        text = segmentation.texts[i]
+        kind = segmentation.kinds[i]
+        if (
+            kind == "text"
+            and "/" in text
+            and "://" not in text
+            and not is_numeric_run_segment(text)
+        ):
+            parts = text.split("/")
+            if len(parts) > 2 or (len(parts) == 2 and parts[0] != "" and parts[1] != ""):
+                offset = 0
+                for j, part in enumerate(parts):
+                    piece = f"{part}/" if j < len(parts) - 1 else part
+                    if not piece:
+                        continue
+                    texts.append(piece)
+                    is_word_like.append(segmentation.is_word_like[i])
+                    kinds.append("text")
+                    starts.append(segmentation.starts[i] + offset)
+                    offset += u16_len(piece)
+                changed = True
+                continue
+        texts.append(text)
+        is_word_like.append(segmentation.is_word_like[i])
+        kinds.append(kind)
+        starts.append(segmentation.starts[i])
+
+    return _merged(texts, is_word_like, kinds, starts) if changed else segmentation
+
+
+def _glue_hyphen_before_digit(segmentation: MergedSegmentation) -> MergedSegmentation:
+    """Keep a hyphen attached to a following digit (e.g. ``-123`` or ``-42``)."""
+    texts: list[str] = []
+    is_word_like: list[bool] = []
+    kinds: list[SegmentBreakKind] = []
+    starts: list[int] = []
+    limit = segmentation.len
+    changed = False
+    i = 0
+    while i < limit:
+        text = segmentation.texts[i]
+        kind = segmentation.kinds[i]
+        if (
+            kind == "text"
+            and text == "-"
+            and i + 1 < limit
+            and segmentation.kinds[i + 1] == "text"
+            and segmentation.texts[i + 1]
+            and _is_decimal_digit(segmentation.texts[i + 1][0])
+        ):
+            texts.append(text + segmentation.texts[i + 1])
+            is_word_like.append(True)
+            kinds.append("text")
+            starts.append(segmentation.starts[i])
+            changed = True
+            i += 2
+            continue
+        texts.append(text)
+        is_word_like.append(segmentation.is_word_like[i])
+        kinds.append(kind)
+        starts.append(segmentation.starts[i])
+        i += 1
+    return _merged(texts, is_word_like, kinds, starts) if changed else segmentation
+
+
+def _glue_guillemet_spaces(segmentation: MergedSegmentation) -> MergedSegmentation:
+    """Prevent orphan ``«`` at line end or orphan ``»`` at line start across spaces."""
+    texts: list[str] = []
+    is_word_like: list[bool] = []
+    kinds: list[SegmentBreakKind] = []
+    starts: list[int] = []
+    limit = segmentation.len
+    changed = False
+    i = 0
+    while i < limit:
+        text = segmentation.texts[i]
+        kind = segmentation.kinds[i]
+        # Opening guillemet followed by space and a word: « + space + word -> « word
+        if (
+            kind == "text"
+            and text.endswith("\u00AB")
+            and i + 2 < limit
+            and segmentation.kinds[i + 1] in ("space", "preserved-space")
+            and segmentation.kinds[i + 2] == "text"
+        ):
+            texts.append(text + segmentation.texts[i + 1] + segmentation.texts[i + 2])
+            is_word_like.append(segmentation.is_word_like[i + 2])
+            kinds.append("text")
+            starts.append(segmentation.starts[i])
+            changed = True
+            i += 3
+            continue
+        # Word followed by space and closing guillemet: word + space + » -> word »
+        if (
+            kind == "text"
+            and i + 2 < limit
+            and segmentation.kinds[i + 1] in ("space", "preserved-space")
+            and segmentation.kinds[i + 2] == "text"
+            and segmentation.texts[i + 2].startswith("\u00BB")
+        ):
+            texts.append(text + segmentation.texts[i + 1] + segmentation.texts[i + 2])
+            is_word_like.append(segmentation.is_word_like[i])
+            kinds.append("text")
+            starts.append(segmentation.starts[i])
+            changed = True
+            i += 3
+            continue
+        texts.append(text)
+        is_word_like.append(segmentation.is_word_like[i])
+        kinds.append(kind)
+        starts.append(segmentation.starts[i])
+        i += 1
+    return _merged(texts, is_word_like, kinds, starts) if changed else segmentation
+
+
+def _apply_word_line_break_exceptions(segmentation: MergedSegmentation) -> MergedSegmentation:
+    seg = _split_after_slash_segments(segmentation)
+    seg = _glue_hyphen_before_digit(seg)
+    seg = _glue_guillemet_spaces(seg)
+    return seg
+
+
 def _compute_text_analysis(
     text: str,
     profile: AnalysisProfile,
@@ -1864,6 +1996,8 @@ def _compute_text_analysis(
         )
 
     merged_segmentation = _build_merged_segmentation(normalized, profile, white_space_profile)
+    if profile.word_line_break_exceptions:
+        merged_segmentation = _apply_word_line_break_exceptions(merged_segmentation)
     segmentation = (
         _merge_keep_all_text_segments(
             normalized, merged_segmentation, profile.break_keep_all_after_punctuation

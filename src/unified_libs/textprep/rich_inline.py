@@ -350,6 +350,9 @@ def _step_rich_inline_line(
     max_width: float,
     cursor: RichInlineCursor,
     collect_fragment: _RichInlineFragmentCollector | None = None,
+    *,
+    hyphenation_zone: float | None = None,
+    allow_soft_hyphen: bool = True,
 ) -> float | None:
     """Fills ONE line starting at ``cursor``,
     collecting fragments when a collector is given. Returns the line width,
@@ -444,7 +447,19 @@ def _step_rich_inline_line(
 
         available_width = max(1, remaining_width - reserved_width)
         line_end: LineBreakCursor = LineBreakCursor(cursor.segment_index, cursor.grapheme_index)
-        line_width_for_item = step_prepared_line_geometry(item.prepared, line_end, available_width)
+        item_allow_hyphen = allow_soft_hyphen and not (
+            line_width > 0
+            and hyphenation_zone is not None
+            and hyphenation_zone > 0
+            and remaining_width <= hyphenation_zone
+        )
+        line_width_for_item = step_prepared_line_geometry(
+            item.prepared,
+            line_end,
+            available_width,
+            hyphenation_zone=hyphenation_zone,
+            allow_soft_hyphen=item_allow_hyphen,
+        )
         if line_width_for_item is None:
             item_index += 1
             cursor.segment_index = 0
@@ -548,6 +563,9 @@ def layout_next_rich_inline_line_range(
     prepared: PreparedRichInline,
     max_width: float,
     start: RichInlineCursor = _RICH_INLINE_START_CURSOR,
+    *,
+    hyphenation_zone: float | None = None,
+    allow_soft_hyphen: bool = True,
 ) -> RichInlineLineRange | None:
     """
     Lays out the next line from ``start`` (a FRESH cursor is mutated -
@@ -579,7 +597,14 @@ def layout_next_rich_inline_line_range(
             )
         )
 
-    width = _step_rich_inline_line(prepared, max_width, end, collect)
+    width = _step_rich_inline_line(
+        prepared,
+        max_width,
+        end,
+        collect,
+        hyphenation_zone=hyphenation_zone,
+        allow_soft_hyphen=allow_soft_hyphen,
+    )
     if width is None:
         return None
 

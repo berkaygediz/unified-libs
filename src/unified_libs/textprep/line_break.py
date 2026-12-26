@@ -575,6 +575,9 @@ def walk_prepared_lines_raw(
     pending_break_fit_width = 0.0
     pending_break_paint_width = 0.0
     pending_break_kind: SegmentBreakKind | None = None
+    non_hyphen_break_segment_index = -1
+    non_hyphen_break_fit_width = 0.0
+    non_hyphen_break_paint_width = 0.0
 
     def clear_pending_break() -> None:
         nonlocal pending_break_segment_index, pending_break_fit_width
@@ -663,6 +666,8 @@ def walk_prepared_lines_raw(
     ) -> None:
         nonlocal pending_break_segment_index, pending_break_fit_width
         nonlocal pending_break_paint_width, pending_break_kind
+        nonlocal non_hyphen_break_segment_index, non_hyphen_break_fit_width
+        nonlocal non_hyphen_break_paint_width
         if not break_after:
             return
         fit_advance = _get_break_opportunity_fit_contribution(
@@ -675,6 +680,10 @@ def walk_prepared_lines_raw(
         pending_break_fit_width = line_w - advance + fit_advance
         pending_break_paint_width = line_w - advance + paint_advance
         pending_break_kind = kind
+        if kind != "soft-hyphen":
+            non_hyphen_break_segment_index = pending_break_segment_index
+            non_hyphen_break_fit_width = pending_break_fit_width
+            non_hyphen_break_paint_width = pending_break_paint_width
 
     def append_breakable_segment_from(segment_index: int, start_grapheme_index: int) -> None:
         nonlocal line_w, has_content, line_end_segment_index, line_end_grapheme_index
@@ -867,6 +876,9 @@ def _step_prepared_chunk_line_geometry(
     cursor: LineBreakCursor,
     chunk_index: int,
     max_width: float,
+    *,
+    hyphenation_zone: float | None = None,
+    allow_soft_hyphen: bool = True,
 ) -> float | None:
     chunk = prepared.chunks[chunk_index]
     if chunk.start_segment_index == chunk.end_segment_index:
@@ -891,6 +903,9 @@ def _step_prepared_chunk_line_geometry(
     pending_break_fit_width = 0.0
     pending_break_paint_width = 0.0
     pending_break_kind: SegmentBreakKind | None = None
+    non_hyphen_break_segment_index = -1
+    non_hyphen_break_fit_width = 0.0
+    non_hyphen_break_paint_width = 0.0
 
     def get_current_line_paint_width() -> float:
         if (
@@ -956,6 +971,8 @@ def _step_prepared_chunk_line_geometry(
     ) -> None:
         nonlocal pending_break_segment_index, pending_break_fit_width
         nonlocal pending_break_paint_width, pending_break_kind
+        nonlocal non_hyphen_break_segment_index, non_hyphen_break_fit_width
+        nonlocal non_hyphen_break_paint_width
         if not break_after:
             return
         fit_advance = _get_break_opportunity_fit_contribution(
@@ -968,6 +985,10 @@ def _step_prepared_chunk_line_geometry(
         pending_break_fit_width = line_w - advance + fit_advance
         pending_break_paint_width = line_w - advance + paint_advance
         pending_break_kind = kind
+        if kind != "soft-hyphen":
+            non_hyphen_break_segment_index = pending_break_segment_index
+            non_hyphen_break_fit_width = pending_break_fit_width
+            non_hyphen_break_paint_width = pending_break_paint_width
 
     def append_breakable_segment_from(
         segment_index: int, start_grapheme_index: int
@@ -1004,6 +1025,16 @@ def _step_prepared_chunk_line_geometry(
             return None
 
         if pending_break_fit_width <= fit_limit:
+            if (
+                hyphenation_zone is not None
+                and hyphenation_zone > 0
+                and non_hyphen_break_segment_index >= 0
+                and non_hyphen_break_fit_width <= fit_limit
+                and (max_width - non_hyphen_break_paint_width) <= hyphenation_zone
+            ):
+                return finish_line(
+                    non_hyphen_break_segment_index, 0, non_hyphen_break_paint_width
+                )
             return finish_line(pending_break_segment_index, 0, pending_break_paint_width)
 
         return None
@@ -1027,10 +1058,14 @@ def _step_prepared_chunk_line_geometry(
             if has_content:
                 line_end_segment_index = i + 1
                 line_end_grapheme_index = 0
-                pending_break_segment_index = i + 1
-                pending_break_fit_width = line_w + discretionary_hyphen_width
-                pending_break_paint_width = line_w + discretionary_hyphen_width
-                pending_break_kind = kind
+                if allow_soft_hyphen and (
+                    line_w + discretionary_hyphen_width <= fit_limit
+                    or pending_break_segment_index < 0
+                ):
+                    pending_break_segment_index = i + 1
+                    pending_break_fit_width = line_w + discretionary_hyphen_width
+                    pending_break_paint_width = line_w + discretionary_hyphen_width
+                    pending_break_kind = kind
             continue
 
         if not has_content:
@@ -1059,11 +1094,22 @@ def _step_prepared_chunk_line_geometry(
             )
 
             if (
+                not allow_soft_hyphen
+                and non_hyphen_break_segment_index >= 0
+                and non_hyphen_break_fit_width <= fit_limit
+            ):
+                return finish_line(
+                    non_hyphen_break_segment_index, 0, non_hyphen_break_paint_width
+                )
+
+            if (
                 pending_break_kind == "soft-hyphen"
                 and engine_profile.prefer_early_soft_hyphen_break
                 and pending_break_fit_width <= fit_limit
             ):
-                return finish_line(pending_break_segment_index, 0, pending_break_paint_width)
+                soft_early = maybe_finish_at_soft_hyphen()
+                if soft_early is not None:
+                    return soft_early
 
             soft_break_line = maybe_finish_at_soft_hyphen()
             if soft_break_line is not None:
@@ -1081,6 +1127,16 @@ def _step_prepared_chunk_line_geometry(
                         and line_end_grapheme_index > 0
                     )
                 ):
+                    if (
+                        hyphenation_zone is not None
+                        and hyphenation_zone > 0
+                        and non_hyphen_break_segment_index >= 0
+                        and non_hyphen_break_fit_width <= fit_limit
+                        and (max_width - non_hyphen_break_paint_width) <= hyphenation_zone
+                    ):
+                        return finish_line(
+                            non_hyphen_break_segment_index, 0, non_hyphen_break_paint_width
+                        )
                     return finish_line()
                 return finish_line(pending_break_segment_index, 0, pending_break_paint_width)
 
@@ -1212,6 +1268,9 @@ def step_prepared_line_geometry_from_chunk(
     cursor: LineBreakCursor,
     chunk_index: int,
     max_width: float,
+    *,
+    hyphenation_zone: float | None = None,
+    allow_soft_hyphen: bool = True,
 ) -> float | None:
     """
     Advances ``cursor`` to the end of the next line starting at/after its
@@ -1220,18 +1279,35 @@ def step_prepared_line_geometry_from_chunk(
     if prepared.simple_line_walk_fast_path:
         return _step_prepared_simple_line_geometry(prepared, cursor, max_width)
 
-    return _step_prepared_chunk_line_geometry(prepared, cursor, chunk_index, max_width)
+    return _step_prepared_chunk_line_geometry(
+        prepared,
+        cursor,
+        chunk_index,
+        max_width,
+        hyphenation_zone=hyphenation_zone,
+        allow_soft_hyphen=allow_soft_hyphen,
+    )
 
 
 def step_prepared_line_geometry(
     prepared: PreparedLineBreakData,
     cursor: LineBreakCursor,
     max_width: float,
+    *,
+    hyphenation_zone: float | None = None,
+    allow_soft_hyphen: bool = True,
 ) -> float | None:
     chunk_index = normalize_prepared_line_start(prepared, cursor)
     if chunk_index < 0:
         return None
-    return step_prepared_line_geometry_from_chunk(prepared, cursor, chunk_index, max_width)
+    return step_prepared_line_geometry_from_chunk(
+        prepared,
+        cursor,
+        chunk_index,
+        max_width,
+        hyphenation_zone=hyphenation_zone,
+        allow_soft_hyphen=allow_soft_hyphen,
+    )
 
 
 def measure_prepared_line_geometry(

@@ -23,6 +23,15 @@ from .analysis import (
     normalize_whitespace_normal,
     set_analysis_locale,
 )
+from .arabic import (
+    ZWJ,
+    ArabicJoiningType,
+    arabic_joining_type,
+    arabic_run_join_flags,
+    bridge_arabic_runs,
+    joins_with_following,
+    joins_with_preceding,
+)
 from .bidi import compute_segment_levels
 from .layout_core import (
     LayoutCursor,
@@ -109,6 +118,7 @@ from .rich_inline import (
 __all__ = [
     "AnalysisChunk",
     "AnalysisProfile",
+    "ArabicJoiningType",
     "BreakableFitMode",
     "EngineProfile",
     "FontMeasurementState",
@@ -143,7 +153,11 @@ __all__ = [
     "TextMetrics",
     "WhiteSpaceMode",
     "WordBreakMode",
+    "ZWJ",
     "analyze_text",
+    "arabic_joining_type",
+    "arabic_run_join_flags",
+    "bridge_arabic_runs",
     "build_line_text_from_range",
     "can_continue_keep_all_text_run",
     "clear_analysis_caches",
@@ -166,6 +180,8 @@ __all__ = [
     "get_segment_metrics",
     "is_cjk",
     "is_numeric_run_segment",
+    "joins_with_following",
+    "joins_with_preceding",
     "kinsoku_end",
     "kinsoku_start",
     "layout",

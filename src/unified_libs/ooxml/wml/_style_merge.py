@@ -77,7 +77,7 @@ def merge_props(base: IRParaProps, add: IRParaProps) -> IRParaProps:
     overrides = _overrides(add)
     if not overrides:
         return base
-    # w:numPr is the one field that merges PARTIALLY down a basedOn chain: Word's
+    # w:numPr is the one field that merges PARTIALLY down a basedOn chain: OOXML's
     # heading styles name the number series once on the top style and the level on
     # every derived one. A child that carries only w:ilvl keeps the inherited
     # numId and overrides just the level; a child that names its own numId

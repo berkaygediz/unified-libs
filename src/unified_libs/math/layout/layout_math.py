@@ -477,7 +477,7 @@ def op_atom(text: str, ctx: MathLayoutCtx) -> MathBox:
     """Operator atom - enlarges a big operator (axis-centered) in display style.
 
     An ASCII hyphen-minus is painted as the mathematical minus so the operator
-    keeps Word's wider glyph; ``MathText`` runs stay literal.
+    keeps OOXML's wider glyph; ``MathText`` runs stay literal.
     """
     if text == "-":
         text = "\u2212"
@@ -570,9 +570,9 @@ def slide_x(b: MathBox, dx: float) -> MathBox:
 
 # --- Fractions ---------------------------------------------------------------
 
-# Cambria Math's non-display denominator shift is 1030/2048 em. Word places
+# Cambria Math's non-display denominator shift is 1030/2048 em. OOXML places
 # non-matrix denominators with that shift, while STIX's own MATH table uses
-# 0.585 em for both parts. Word compatibility wins for the bundled face;
+# 0.585 em for both parts. OOXML compatibility wins for the bundled face;
 # matrices keep their separately measured layout.
 _WORD_FRACTION_DENOMINATOR_SHIFT_EM = 1030 / 2048
 
@@ -629,7 +629,7 @@ def frac_box(
     if ctx.font.family == MATH_FONT_FAMILY and not ctx.matrix_cell:
         den_shift_down = _WORD_FRACTION_DENOMINATOR_SHIFT_EM * ctx.style.size_px
     if ctx.style.compact_fraction and ctx.font.family == MATH_FONT_FAMILY:
-        # Word keeps compact denominators on the measured shift even when
+        # OOXML keeps compact denominators on the measured shift even when
         # stacked limits make their ink box tall; the ink may extend above it.
         den_baseline = den_shift_down
     else:
@@ -829,7 +829,7 @@ def delimiter_box(
 
 # --- Under / over limits -----------------------------------------------------
 
-# Accents Word draws stretched across the base instead of as a small mark at
+# Accents OOXML draws stretched across the base instead of as a small mark at
 # the center: vector arrows, over/under bars, hats and tildes.
 _STRETCHY_ACCENTS = frozenset(
     "\u20d7\u2190\u2192\u2194\u21c4\u21c6\u0302\u0303\u00af\u02c9\u23de\u23df\u23e0"
@@ -1034,15 +1034,15 @@ def nary_box(n: MathNary, ctx: MathLayoutCtx) -> MathBox:
 
 # --- Matrices ----------------------------------------------------------------
 
-#: Measured Word plain matrix row pitch, in em. Word reports 11.8-12.2 pt
+#: Measured OOXML plain matrix row pitch, in em. OOXML reports 11.8-12.2 pt
 #: at 10 pt. A plain row keeps the normal line height without a separate grid gap.
 _MATRIX_ROW_HEIGHT_EM = 1.18
 
-#: Measured Word inter-column gap, in em (about 10.6 pt at 10 pt).
+#: Measured OOXML inter-column gap, in em (about 10.6 pt at 10 pt).
 _MATRIX_COLUMN_GAP_EM = 1.06
 
 #: Extra leading for rows that contain a stacked construct with a rule
-#: (fractions, radicals). Word adds about 2.5 pt at 10 pt for those rows.
+#: (fractions, radicals). OOXML adds about 2.5 pt at 10 pt for those rows.
 _MATRIX_RULE_LEADING_EM = 0.25
 
 

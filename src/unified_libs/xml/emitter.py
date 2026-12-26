@@ -47,7 +47,7 @@ def stringify_verbatim(node: XmlNode | str | Sequence[XmlNode | str]) -> str:
     validated after the leading ``?``); invalid names raise ``ValueError``.
     Comment nodes (tag starts with ``!``) are dropped. The traversal is
     iterative so deeply nested trees do not overflow the Python call stack. It
-    exists for tracked-change and settings subtrees that Word expects to
+    exists for tracked-change and settings subtrees that OOXML expects to
     survive a load/save cycle byte-identically.
     """
     if not node:

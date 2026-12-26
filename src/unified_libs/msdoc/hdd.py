@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Header/footer story (HDD) extraction for Word 97+ (.doc) documents."""
+"""Header/footer story (HDD) extraction for OOXML 97+ (.doc) documents."""
 
 from __future__ import annotations
 

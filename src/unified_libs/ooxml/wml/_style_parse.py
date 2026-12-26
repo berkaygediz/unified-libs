@@ -44,7 +44,7 @@ class StyleDef:
     next_style: str | None = None
     # w:link - linked twin styleId for the paragraph/character pair view.
     linked_style: str | None = None
-    # w:qFormat - the style belongs in Word's Quick Styles gallery. Present
+    # w:qFormat - the style belongs in OOXML's Quick Styles gallery. Present
     # (True) only when the file writes the marker; absent otherwise.
     quick: bool | None = None
     # Table styles only: w:tblPr/w:tblBorders.
@@ -92,7 +92,7 @@ class StylesData:
     # re-emitted byte-for-byte by the writer. None for producers without it.
     doc_defaults_xml: str | None = None
     # Verbatim serialized <w:latentStyles> element from the source document;
-    # Word fills it on every load/save, and it is never interpreted - so it is
+    # OOXML fills it on every load/save, and it is never interpreted - so it is
     # kept as bytes, not as data. None for producers without it.
     latent_styles_xml: str | None = None
 

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Text box stories and shape anchors for Word 97+ (.doc) documents."""
+"""Text box stories and shape anchors for OOXML 97+ (.doc) documents."""
 
 from __future__ import annotations
 
@@ -107,7 +107,7 @@ def read_txbx_boxes(
 
     ``story_base`` is the story's first CP (main boxes start after the
     mcr/atn/edn stories; header boxes after ``ccpTxbx``). The last range
-    is Word's ignored range - dropped (MS-DOC Textboxes).
+    is OOXML's ignored range - dropped (MS-DOC Textboxes).
     """
     pair = fib.pair(pair_index)
     if pair is None:
@@ -121,7 +121,7 @@ def read_txbx_boxes(
     cps = struct.unpack_from(f"<{n + 1}I", table_stream, fc)
     box_off = fc + (n + 1) * 4
     out: list[TxbxBox] = []
-    for i in range(n - 1):  # the last range's text is ignored by Word
+    for i in range(n - 1):  # the last range's text is ignored by OOXML
         box = table_stream[box_off + i * 22 : box_off + (i + 1) * 22]
         lid = struct.unpack_from("<i", box, 14)[0]
         out.append(

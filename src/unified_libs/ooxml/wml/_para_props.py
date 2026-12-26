@@ -96,7 +96,7 @@ def decode_para_props(p_pr: XmlNode, warnings: Any) -> IRParaProps:
         if after is not None:
             props["space_after_twips"] = after
         # Auto-spacing: when on, the explicit before/after is ignored and
-        # Word computes the space itself. Kept as a flag; downstream bakes a
+        # OOXML computes the space itself. Kept as a flag; downstream bakes a
         # concrete pixel value. These are ATTRIBUTES of w:spacing (like
         # w:before), not child on/off elements.
         before_auto = attr(spacing, "w:beforeAutospacing")
@@ -200,7 +200,7 @@ def decode_para_props(p_pr: XmlNode, warnings: Any) -> IRParaProps:
         level = bounded_int(
             attr(ilvl_el, "w:val") if ilvl_el is not None else None, 0, 8
         )
-        # numId 0 = Word's "remove numbering" sentinel (overrides an inherited list).
+        # numId 0 = OOXML's "remove numbering" sentinel (overrides an inherited list).
         if num_id == "0":
             props["list"] = None
         elif num_id is not None:
@@ -238,7 +238,7 @@ def decode_para_props(p_pr: XmlNode, warnings: Any) -> IRParaProps:
                 val="single" if edge_val is None else edge_val,
                 size_eighth_pt=num_attr(e, "w:sz"),
                 color=hex_color(attr(e, "w:color")),
-                # w:space is the clearance Word keeps between the rule and the
+                # w:space is the clearance OOXML keeps between the rule and the
                 # text, in points. Ignoring it inflates every bordered
                 # paragraph's height by the gap drawn without the offset.
                 space_pt=num_attr(e, "w:space"),

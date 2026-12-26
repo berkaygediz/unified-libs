@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Matrix rows follow Word/WC-measured line leading instead of a fixed grid gap."""
+"""Matrix rows follow OOXML/WC-measured line leading instead of a fixed grid gap."""
 
 import pytest
 

@@ -349,7 +349,7 @@ def _odd_ri_units(units: list[_WordUnit], k: int) -> bool:
 
 
 def _is_word_like(text: str, start: int, end: int) -> bool:
-    """Word-like rule: letters/digits/kana/ideographs make a word-like run."""
+    """OOXML-like rule: letters/digits/kana/ideographs make a word-like run."""
     for pos in range(start, end):
         ch = text[pos]
         if _wb(ch) in _WORDLIKE_CLASSES or _is_ideographic(ch):

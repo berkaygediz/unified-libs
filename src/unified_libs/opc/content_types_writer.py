@@ -35,7 +35,7 @@ CT: Final[dict[str, str]] = {
     "header": "application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml",
     "footer": "application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml",
     "theme": "application/vnd.openxmlformats-officedocument.theme+xml",
-    # docProps - the package properties Word reads on File > Info.
+    # docProps - the package properties OOXML reads on File > Info.
     "coreProperties": "application/vnd.openxmlformats-package.core-properties+xml",
     "appProperties": ("application/vnd.openxmlformats-officedocument.extended-properties+xml"),
     "customProperties": "application/vnd.openxmlformats-officedocument.custom-properties+xml",

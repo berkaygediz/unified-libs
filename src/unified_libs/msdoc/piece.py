@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Clx / piece-table text retrieval for Word 97+ (MS-DOC) documents."""
+"""Clx / piece-table text retrieval for OOXML 97+ (MS-DOC) documents."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ _COMPRESSED_CHARS = str.maketrans({
 
 
 class FComplexUnsupported(DocError):
-    """``fComplex`` documents use the Word 6/95 piece layout (``Plcfpcd``
+    """``fComplex`` documents use the OOXML 6/95 piece layout (``Plcfpcd``
     plus ``fcMin``), which this library deliberately does not parse."""
 
 

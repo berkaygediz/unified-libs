@@ -30,7 +30,7 @@ class IRRunProps:
     style_id: str | None = None
     # w:rPr/w:rPrChange - the format revision this run carries, kept VERBATIM
     # (serialized with entity encoding) rather than decoded: it holds the
-    # PREVIOUS rPr, which Word writes with only the properties it changed, so
+    # PREVIOUS rPr, which OOXML writes with only the properties it changed, so
     # decoding it would mean inventing the rest. Round-trip-only, like
     # suppress_auto_hyphens on the paragraph side.
     run_change_xml: str | None = None
@@ -49,7 +49,7 @@ class IRRunProps:
     color: str | None = None
     # w:sz - half-points.
     size_half_points: float | None = None
-    # w:szCs - complex-script half-points; absent on the source = Word uses w:sz.
+    # w:szCs - complex-script half-points; absent on the source = OOXML uses w:sz.
     sz_cs_half_points: float | None = None
     # w:bCs w:iCs - complex-script bold/italic.
     b_cs: bool | None = None
@@ -83,7 +83,7 @@ class IRRunProps:
     highlight: str | None | MissingType = MISSING
     # w:vertAlign w:val - "superscript" | "subscript" | "baseline".
     vert_align: str | None = None
-    # w:vanish - hidden text (Word shows it only with ¶ marks on).
+    # w:vanish - hidden text (OOXML shows it only with ¶ marks on).
     vanish: bool | None = None
     no_proof: bool | None = None
     web_hidden: bool | None = None
@@ -114,7 +114,7 @@ class IRRunProps:
     # w:imprint - imprinted/engraved text effect.
     imprint: bool | None = None
     # w:snapToGrid - snap glyph advances to the document grid
-    # (Word default ON; explicit "0" = off).
+    # (OOXML default ON; explicit "0" = off).
     snap_to_grid: bool | None = None
     # w:lang - proofing language (@w:val/@w:eastAsia/@w:bidi); at least one attr present.
     lang: IRLang | None = None
@@ -125,7 +125,7 @@ class IRRunProps:
     run_border: IRRawBorder | None = None
     # w:fitText/@w:val - fit-text target width in twips.
     fit_text_twips: float | None = None
-    # w:sym - a symbol-font glyph: the font name + the hex code point Word stores.
+    # w:sym - a symbol-font glyph: the font name + the hex code point OOXML stores.
     symbol: IRSymbol | None = None
     # Hyperlink membership (set on runs inside a w:hyperlink). Resolved
     # downstream to a URL: relId via the part's rels (external target), or

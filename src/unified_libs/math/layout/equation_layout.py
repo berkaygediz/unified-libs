@@ -136,7 +136,7 @@ def equation_box(
 def scale_box(box: MathBox, factor: float) -> MathBox:
     """Uniformly scale a typeset box (engine-only helper).
 
-    Word shrinks an over-wide inline object down to the text column (the rule
+    OOXML shrinks an over-wide inline object down to the text column (the rule
     its inline pictures follow); painting the formula at natural size would
     push its tail into the margin, and our painter has no content-box clip, so
     the BOX itself scales instead. Every geometry field - glyphs, rules,

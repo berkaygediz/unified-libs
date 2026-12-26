@@ -102,7 +102,7 @@ class PrepareOptions:
     #: Let non-word-like multi-code-unit segments (dot/ellipsis fills,
     #: "####" rules) earn per-grapheme breakable advances the way word-like
     #: runs do. The default keeps golden prepare cases exact; the canvas engine
-    #: opts in because Word wraps any over-long unbroken run at a character
+    #: opts in because OOXML wraps any over-long unbroken run at a character
     #: boundary.
     overflow_grapheme_breaks: bool = False
     #: A preserved space contributes zero line-end paint advance as well as
@@ -110,7 +110,7 @@ class PrepareOptions:
     #: left by one space. The default keeps golden prepare cases exact; the
     #: canvas engine opts in for pixel parity with the render goldens.
     hang_preserved_space_paint: bool = False
-    #: Opt into Word 2024 line-break exceptions (break after '/', glue '-'
+    #: Opt into OOXML line-break exceptions (break after '/', glue '-'
     #: before digits, and keep spaced guillemets attached to their words).
     word_line_break_exceptions: bool = False
 
@@ -460,7 +460,7 @@ def _measure_analysis(
             else width
         )
 
-        # Word wraps an over-long unbroken run at a character boundary when
+        # OOXML wraps an over-long unbroken run at a character boundary when
         # it alone exceeds the line; dot and ellipsis fills in forms are the
         # classic case. The default grants breakable advances only to
         # word-like runs, leaving punctuation atomic and potentially wider

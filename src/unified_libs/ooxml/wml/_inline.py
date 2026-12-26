@@ -107,7 +107,7 @@ class IRInlineImage:
     anchor_align: Literal["left", "right", "center"] | None = None
     # wp:positionV/wp:align (or VML mso-position-vertical:center) when present.
     anchor_valign: Literal["top", "center", "bottom"] | None = None
-    # wp14:anchorId / wp14:editId on the wp:inline|wp:anchor container - Word's
+    # wp14:anchorId / wp14:editId on the wp:inline|wp:anchor container - OOXML's
     # persistent drawing ids, preserved verbatim.
     anchor_id: str | None = None
     edit_id: str | None = None

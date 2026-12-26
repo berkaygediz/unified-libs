@@ -119,7 +119,7 @@ class IRWatermark:
 
     # v:textpath@string - the watermark's text (never blank when detected).
     text: str
-    # v:textpath style font-family, or Word's default body font.
+    # v:textpath style font-family, or OOXML's default body font.
     font: str = "Calibri"
     # The shape's fillcolor, normalized to ``#RRGGBB``.
     color_hex: str = "#C0C0C0"

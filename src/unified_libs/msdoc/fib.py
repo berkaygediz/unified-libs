@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""File Information Block retrieval for Word 97+ (``.doc``) documents.
+"""File Information Block retrieval for OOXML 97+ (``.doc``) documents.
 
 The FIB is the fixed header at the start of the ``WordDocument`` stream
 (MS-DOC 2.4 FibBase and 2.5 variable sections). :func:`parse_fib` extracts the
@@ -117,12 +117,12 @@ class Fib:
 
 def parse_fib(word_document: bytes) -> Fib:
     """Parse the FIB at offset 0 of ``word_document`` (raises
-    :class:`DocError` on anything that is not a Word 97+ FIB)."""
+    :class:`DocError` on anything that is not a OOXML 97+ FIB)."""
     if len(word_document) < 0x22:
         raise DocError("WordDocument stream too short for an FIB.")
     w_ident, n_fib = struct.unpack_from("<HH", word_document, 0)
     if w_ident != _WIDENT_WORD97:
-        raise DocError(f"Not a Word 97+ document (wIdent=0x{w_ident:04X}).")
+        raise DocError(f"Not a supported legacy binary document (wIdent=0x{w_ident:04X}).")
     if n_fib < 193:
         raise DocError(f"Pre-Word 97 FIB (nFib={n_fib}) is not supported.")
     lid = struct.unpack_from("<H", word_document, 0x06)[0]  # FibBase.lid (0x08 = pnNext!)

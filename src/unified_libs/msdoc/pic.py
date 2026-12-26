@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Raster picture payloads from the Word ``Data`` stream."""
+"""Raster picture payloads from the OOXML ``Data`` stream."""
 
 from __future__ import annotations
 

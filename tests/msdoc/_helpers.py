@@ -62,7 +62,7 @@ def build_fib_bytes(
     longs: list[int] | None = None,
     pairs: dict[int, tuple[int, int]] | None = None,
 ) -> bytes:
-    """Serialize a minimal Word 97 FIB into WordDocument stream bytes."""
+    """Serialize a minimal OOXML 97 FIB into WordDocument stream bytes."""
     values = list(longs) if longs is not None else [0] * 11
     out = bytearray(0x22 + csw * 2)
     struct.pack_into("<HH", out, 0, w_ident, n_fib)

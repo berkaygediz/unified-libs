@@ -83,7 +83,7 @@ def decode_shd_fill(shd: XmlNode | None) -> str | None | MissingType:
     Returns a fill colour string when the element carries a real fill (or a
     pattern with a concrete foreground colour), ``None`` when the element is
     present but resolves to no fill (``w:val="clear"/"nil"`` with
-    ``w:fill="auto"`` - Word's "Shading → No Color", an explicit override that
+    ``w:fill="auto"`` - OOXML's "Shading → No Color", an explicit override that
     clears an inherited style fill), and :data:`MISSING` when the element is
     absent (inherit from the cascade). Cell and table callers use a truthiness
     check and treat ``None`` as "no shading here"; the paragraph path keeps
@@ -95,10 +95,10 @@ def decode_shd_fill(shd: XmlNode | None) -> str | None | MissingType:
     fill = attr(shd, "w:fill")
     val = attr(shd, "w:val")
     color = attr(shd, "w:color")
-    # Percent patterns (w:val="pct5" … "pct95"): Word paints N% FOREGROUND dots
+    # Percent patterns (w:val="pct5" … "pct95"): OOXML paints N% FOREGROUND dots
     # over the background fill, so the VISIBLE color is the blend - pct5 on
     # white renders as #f2f2f2, not the raw solid fill (#ffffff) and not "no
-    # fill". Default fg = black, default bg = white (Word's automatics).
+    # fill". Default fg = black, default bg = white (OOXML's automatics).
     pct_match = _PCT_RE.fullmatch(val) if val else None
     if pct_match is not None:
         pct = int(pct_match.group(1))

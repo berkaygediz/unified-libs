@@ -47,7 +47,7 @@ Scr = Literal["double-struck", "script", "fraktur", "sans-serif", "monospace"]
 def mathml_to_omml(eq: MathEquation) -> str:
     """
     Inline math → ``m:oMath``; display math → ``m:oMathPara`` wrapping it
-    (Word's block-equation container).
+    (OOXML's block-equation container).
     """
     o_math = el("m:oMath", None, "".join(_node_xml(node) for node in eq.root.children))
     return el("m:oMathPara", None, o_math) if eq.display else o_math

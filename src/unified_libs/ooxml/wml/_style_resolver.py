@@ -106,7 +106,7 @@ def _is_heading_label(s: str | None) -> bool:
     "heading" as a whole word, or immediately before a level digit - matches
     "Heading 1" / "Heading1" (name or styleId) and named variants like "TOC
     Heading Custom" (the TOC's own title style), but NOT "toc 1" (the entry
-    style) or "Subheading". Word's built-in headings use either name or id;
+    style) or "Subheading". OOXML's built-in headings use either name or id;
     generated docs keep the human name on an opaque numeric id.
     """
     if s is None:
@@ -266,7 +266,7 @@ class _StyleResolver:
             merge_props(data.doc_defaults_para, table),
             chain,
         )
-        # Word's wholeTable paragraph indent/alignment replaces the Normal
+        # OOXML's wholeTable paragraph indent/alignment replaces the Normal
         # paragraph defaults in cells. Keep the established line-spacing
         # precedence (paragraph style over table style), then let direct pPr
         # override both layers.

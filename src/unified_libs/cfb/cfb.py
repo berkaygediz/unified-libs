@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""A.doc file is an OLE2 Compound File (CFB): a sector-based container that holds the Word
-97-2003 streams (``WordDocument``, ``0Table``/``1Table`` property streams...). This module is
-the CONTAINER half only - header, DIFAT chains, FAT, the mini-stream world (streams below the
-mini cutoff live inside the root entry's own stream via MiniFAT) and the directory - all over
-an in-memory buffer. No Qt, no filesystem I/O."""
+"""A .doc file is an OLE2 Compound File (CFB): a sector-based container holding
+the legacy binary document streams (``WordDocument``, ``0Table``/``1Table``
+property streams...). This module is the CONTAINER half only - header, DIFAT
+chains, FAT, the mini-stream world (streams below the mini cutoff live inside
+the root entry's own stream via MiniFAT) and the directory - all over an
+in-memory buffer. No Qt, no filesystem I/O."""
 
 from __future__ import annotations
 

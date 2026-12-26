@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""unified-libs Word 97-2003 binary (.doc) parser primitives."""
+"""unified-libs legacy binary document binary (.doc) parser primitives."""
 
 from __future__ import annotations
 

@@ -55,7 +55,7 @@ class Theme:
 EMPTY_THEME = Theme()
 
 # w:themeColor names -> clrScheme element names. text/background map onto dk/lt
-# (the standard clrMap; we assume Word's default mapping).
+# (the standard clrMap; we assume OOXML's default mapping).
 _THEME_COLOR_ALIASES = {
     "dark1": "dk1",
     "light1": "lt1",

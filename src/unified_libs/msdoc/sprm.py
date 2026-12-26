@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Sprm / grpprl (Prl list) decoding for Word 97+ (MS-DOC) documents."""
+"""Sprm / grpprl (Prl list) decoding for OOXML 97+ (MS-DOC) documents."""
 
 from __future__ import annotations
 
@@ -97,7 +97,7 @@ SPRM_CPICLOCATION = 0x6A03
 
 # --- Paragraph properties (MS-DOC 2.6.2) --------------------------------
 #: 1 byte: logical justification (jc 0 left, 1 center, 2 right, 3 justify);
-#: the Word 97+ code (ispmd 0x61). ``sprmPJc80`` (ispmd 0x03) is the older
+#: the OOXML 97+ code (ispmd 0x61). ``sprmPJc80`` (ispmd 0x03) is the older
 #: sibling - both are accepted via :data:`SPRM_PJC80`.
 SPRM_PJC = 0x2461
 #: 1 byte: sprmPJc80 (ispmd 0x03) - same operand as :data:`SPRM_PJC`; the

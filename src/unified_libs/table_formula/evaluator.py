@@ -329,7 +329,7 @@ def _split_picture_pattern(section: str) -> tuple[str, str, str] | None:
 
 
 def format_picture(value: float, picture: str) -> str:
-    """Format ``value`` with a Word-style semicolon-section numeric picture."""
+    """Format ``value`` with a OOXML-style semicolon-section numeric picture."""
     section, magnitude, add_minus = _select_picture_section(picture, value)
     split = _split_picture_pattern(section)
     if split is None:

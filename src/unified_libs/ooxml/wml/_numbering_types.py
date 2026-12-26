@@ -29,7 +29,7 @@ class IRListLevel:
     marker_run_props: IRRunProps | None = None
     # w:lvlRestart w:val - this level restarts counting after level N.
     restart: int | None = None
-    # w:isLgl - Word's "legal view": render this field during a legal-number display.
+    # w:isLgl - OOXML's "legal view": render this field during a legal-number display.
     is_legal: bool = False
     # w:lvlJc w:val - marker justification ("start" / "center" / "end").
     jc: str | None = None

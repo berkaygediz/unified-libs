@@ -80,7 +80,7 @@ def sniff_image_type(data: bytes) -> tuple[str, str]:
         return "tiff", "image/tiff"
     if len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
         return "webp", "image/webp"
-    # SVG is a legal OOXML media part type (Word 2016+).
+    # SVG is a legal OOXML media part type (OOXML+).
     if _looks_like_svg(data):
         return "svg", "image/svg+xml"
     return "png", "image/png"  # best-effort default

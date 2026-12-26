@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Section geometry (Sepx) extraction for Word 97+ (.doc) documents."""
+"""Section geometry (Sepx) extraction for OOXML 97+ (.doc) documents."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ __all__ = [
 ]
 
 #: Section SPRM -> geometry field. Every operand is 2 bytes LE; 0x9023 /
-#: 0x9024 (YAS) are signed - Word uses a negative value to mean "fixed
+#: 0x9024 (YAS) are signed - OOXML uses a negative value to mean "fixed
 #: margin", so the absolute value is taken at read time.
 _SPRMS: dict[int, str] = {
     0xB01F: "page_width_twips",  # sprmSXaPage

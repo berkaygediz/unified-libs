@@ -3,7 +3,7 @@
 
 """Unicode mapping tables for legacy proprietary symbol fonts.
 
-Maps Microsoft/Adobe symbol-encoded code points (both 8-bit ``0x20..0xFF`` and
+Maps vendor/Adobe symbol-encoded code points (both 8-bit ``0x20..0xFF`` and
 Windows Private Use Area ``U+F020..U+F0FF``) from ``Symbol``, ``Wingdings``,
 ``Wingdings 2``, ``Wingdings 3``, and ``Webdings`` to standard Unicode
 equivalents so documents render legible glyphs on platforms without proprietary
@@ -217,7 +217,7 @@ _SYMBOL_MAP: Final[dict[int, str]] = {
 }
 
 # ---------------------------------------------------------------------------
-# Microsoft Wingdings (0x20..0xFF) -> Unicode
+# vendor Wingdings (0x20..0xFF) -> Unicode
 
 _WINGDINGS_MAP: Final[dict[int, str]] = {
     0x20: " ",
@@ -417,7 +417,7 @@ _WINGDINGS_MAP: Final[dict[int, str]] = {
 }
 
 # ---------------------------------------------------------------------------
-# Microsoft Wingdings 2 (0x20..0xFF) -> Unicode
+# vendor Wingdings 2 (0x20..0xFF) -> Unicode
 
 _WINGDINGS_2_MAP: Final[dict[int, str]] = {
     0x20: " ",
@@ -491,7 +491,7 @@ _WINGDINGS_2_MAP: Final[dict[int, str]] = {
 }
 
 # ---------------------------------------------------------------------------
-# Microsoft Wingdings 3 (0x20..0xFF) -> Unicode
+# vendor Wingdings 3 (0x20..0xFF) -> Unicode
 
 _WINGDINGS_3_MAP: Final[dict[int, str]] = {
     0x20: " ",
@@ -565,7 +565,7 @@ _WINGDINGS_3_MAP: Final[dict[int, str]] = {
 }
 
 # ---------------------------------------------------------------------------
-# Microsoft Webdings (0x20..0xFF) -> Unicode
+# vendor Webdings (0x20..0xFF) -> Unicode
 
 _WEBDINGS_MAP: Final[dict[int, str]] = {
     0x20: " ",

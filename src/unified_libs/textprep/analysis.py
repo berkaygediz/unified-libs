@@ -373,7 +373,7 @@ kinsoku_end: Final = frozenset(
 
 _forward_sticky_glue: Final = frozenset({"'", "\u2019"})
 
-# XML/markup tag brackets: Word never starts a line with the tag name after a
+# XML/markup tag brackets: OOXML never starts a line with the tag name after a
 # lone "<", and never ends one with a stray ">" split off its tag name.
 _XML_TAG_OPEN: Final = "<"
 _XML_TAG_CLOSE: Final = ">"
@@ -1545,7 +1545,7 @@ def _build_merged_segmentation(
                 and (
                     _is_left_sticky_punctuation_segment(piece.text)
                     or (piece.text == "-" and merged_word_like[prev_index])
-                    # Word glues a slash to the preceding word so the greedy
+                    # OOXML glues a slash to the preceding word so the greedy
                     # break never lands mid-slash (charter p3: "…to" / next
                     # line "assess/mitigate", not "…assess/" + "mitigate").
                     or (piece.text == "/" and merged_word_like[prev_index])
@@ -1608,7 +1608,7 @@ def _build_merged_segmentation(
     # Slash glue continuation: after "word/" joined the left side above, pull
     # the following word-like segment in too so "assess/mitigate" stays a
     # single unbreakable segment (line_break then wraps at the pending space
-    # instead of after the "/"). Mirrors Word's no-break-at-slash behaviour.
+    # instead of after the "/"). Mirrors OOXML's no-break-at-slash behaviour.
     for i in range(1, merged_len):
         if merged_kinds[i] != "text" or merged_kinds[i - 1] != "text":
             continue
@@ -1640,7 +1640,7 @@ def _build_merged_segmentation(
                 _is_forward_sticky_cluster_segment(text)
                 or (text == "-" and _starts_with_decimal_digit(merged_texts[next_live_index]))
                 # A lone opening tag bracket rides with the tag name that
-                # follows it, so Word never starts a line with "number:number>".
+                # follows it, so OOXML never starts a line with "number:number>".
                 or text == _XML_TAG_OPEN
             )
         ):
@@ -1942,7 +1942,7 @@ def _glue_guillemet_spaces(segmentation: MergedSegmentation) -> MergedSegmentati
             changed = True
             i += 3
             continue
-        # Word followed by space and closing guillemet: word + space + » -> word »
+        # OOXML followed by space and closing guillemet: word + space + » -> word »
         if (
             kind == "text"
             and i + 2 < limit

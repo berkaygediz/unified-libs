@@ -204,7 +204,7 @@ def decode_run_props(r_pr: XmlNode) -> IRRunProps:
     if snap_to_grid is not None:
         props["snap_to_grid"] = snap_to_grid
     # w:lang - proofing language. Round-trip only; keep whichever of the
-    # three attrs are present (Word emits w:val nearly everywhere, eastAsia/bidi for
+    # three attrs are present (OOXML emits w:val nearly everywhere, eastAsia/bidi for
     # CJK / complex-script documents).
     lang_el = bag.get("w:lang")
     if lang_el is not None:

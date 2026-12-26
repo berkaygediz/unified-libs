@@ -63,7 +63,7 @@ class IRSection:
     # w:pgMar/@w:header and @w:footer - band distances from the page edges (twips).
     header_dist_twips: float | None = None
     footer_dist_twips: float | None = None
-    # w:pgMar/@w:gutter - the binding margin (twips) Word adds to the inside edge.
+    # w:pgMar/@w:gutter - the binding margin (twips) OOXML adds to the inside edge.
     gutter_twips: float | None = None
     # w:headerReference / w:footerReference by type - r:id into the document
     # part's rels; the referenced parts are parsed separately. Variants are
@@ -81,7 +81,7 @@ class IRSection:
     # turn the text area, headers and footers stay horizontal.
     text_direction: str | None = None
     # w:vAlign - the section's vertical alignment (verbatim OOXML: "center",
-    # "both" = Word's "Justified", "bottom"). Absent (None) = "top".
+    # "both" = OOXML's "Justified", "bottom"). Absent (None) = "top".
     valign: str | None = None
     # w:cols - newspaper columns (only count > 1 is meaningful). sep = a
     # separator line; cols = explicit per-column widths (w:equalWidth="0").

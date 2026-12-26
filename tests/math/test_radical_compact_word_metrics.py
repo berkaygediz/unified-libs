@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Compact radical fractions follow Word's child baselines and surd size."""
+"""Compact radical fractions follow OOXML's child baselines and surd size."""
 
 import pytest
 
@@ -133,5 +133,5 @@ def test_radical_compact_fraction_keeps_nary_denominator_on_word_shift() -> None
     assert len(roots) == 2
     # The radicand's identifier is math italic now; STIX's italic x has a
     # slightly deeper ink tail than the upright glyph this measurement was
-    # originally taken with, so the Word gap moves from 11.56 to 11.62pt.
+    # originally taken with, so the OOXML gap moves from 11.56 to 11.62pt.
     assert (roots[1] - roots[0]) * 0.75 == pytest.approx(11.56, abs=0.07)

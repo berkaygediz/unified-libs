@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""SttbfFfn (font name table) reader for Word 97+ documents."""
+"""SttbfFfn (font name table) reader for OOXML 97+ documents."""
 
 from __future__ import annotations
 

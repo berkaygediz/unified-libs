@@ -305,11 +305,11 @@ def prepare_rich_inline(
             PrepareOptions(
                 white_space=white_space,
                 letter_spacing=letter_spacing if letter_spacing != 0 else None,
-                # Word wraps over-long punctuation runs (dot fills); the
+                # OOXML wraps over-long punctuation runs (dot fills); the
                 # vendored word-like gate would leave them atomic.
                 overflow_grapheme_breaks=True,
                 # Engine path opts in: trailing preserved-space hangs (0
-                # paint advance) like Word, matching the blessed renders.
+                # paint advance) like OOXML, matching the blessed renders.
                 hang_preserved_space_paint=True,
                 word_line_break_exceptions=word_line_break_exceptions,
             ),
@@ -491,8 +491,8 @@ def _step_rich_inline_line(
         # walker already treats ``line_fit_epsilon`` as fit (its ``fit_limit`` is
         # ``max_width + eps``), so the same tolerance applies here: a
         # contribution that exceeds the strict remaining width by at most that
-        # epsilon still belongs on this line, matching Word's greedy wrap.
-        # Word-compat clone tolerances are deliberately absent: Word wraps the
+        # epsilon still belongs on this line, matching OOXML's greedy wrap.
+        # OOXML-compat clone tolerances are deliberately absent: OOXML wraps the
         # charter "Probability" paragraph strictly at the content edge ("…in the"
         # / "duration of the…"), which only a strict fit reproduces.
         if (

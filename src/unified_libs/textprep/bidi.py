@@ -56,7 +56,7 @@ def _compute_bidi_levels(text: str, base_level: int | None) -> list[int] | None:
         return None
 
     # An explicit base level wins over first-strong detection, mirroring
-    # Word's w:bidi behavior. Otherwise the first strong character decides
+    # OOXML's w:bidi behavior. Otherwise the first strong character decides
     # (the common UBA P2/P3 paragraph rule). Rich-path bidi metadata is only
     # an approximation.
     if base_level in (0, 1):

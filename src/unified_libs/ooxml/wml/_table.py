@@ -46,7 +46,7 @@ class IRCellMargin:
     """Cell margins in twips, per side.
 
     Any side may be absent (inherits the next level of the cascade: cell →
-    table → Word default). Decoded from w:tcMar / w:tblCellMar.
+    table → OOXML default). Decoded from w:tcMar / w:tblCellMar.
     """
 
     top: float | None = None
@@ -149,9 +149,9 @@ class IRTableFloat:
     """``w:tblpPr`` table floating position relative to the anchor frame.
 
     Presence makes the table float. Sizes in twips (dxa); absent fields
-    inherit Word's float defaults (column anchor, text vertical anchor).
-    horz_anchor may carry the non-conforming token "column" (ODF producers and
-    Word both emit it); it round-trips verbatim.
+    inherit OOXML's float defaults (column anchor, text vertical anchor).
+    horz_anchor may carry the non-conforming token "column" (ODF and
+    OOXML both emit it); it round-trips verbatim.
     """
 
     horz_anchor: Literal["margin", "page", "column"] | None = None

@@ -101,7 +101,7 @@ class RevisionMarker:
     author: str = ""
     date: str | None = None
     # ``w:moveFromRangeStart``/``w:moveToRangeStart`` id of the range this move
-    # sits inside. Word writes the range
+    # sits inside. OOXML writes the range
     # markers as SIBLINGS of the move element and pairs them on their own id;
     # several moves may share one range, so the id is carried, not the pair.
     range_id: str | None = None
@@ -116,8 +116,8 @@ class IRParaProps:
     align: Literal["left", "center", "right", "justify"] | None = None
     space_before_twips: float | None = None
     space_after_twips: float | None = None
-    # w:spacing/@w:beforeAutospacing / @w:afterAutospacing - Word's
-    # "automatic" paragraph spacing; when set, Word ignores the explicit
+    # w:spacing/@w:beforeAutospacing / @w:afterAutospacing - OOXML's
+    # "automatic" paragraph spacing; when set, OOXML ignores the explicit
     # w:before/@w:after and computes the spacing itself.
     space_before_auto: bool | None = None
     space_after_auto: bool | None = None
@@ -145,7 +145,7 @@ class IRParaProps:
     tab_stops: tuple[IRTabStop, ...] | None = None
     # w:pPr/w:pPrChange - the format revision this paragraph carries, kept
     # VERBATIM (serialized with entity encoding) rather than decoded: it holds
-    # the PREVIOUS pPr, which Word writes with only the properties it changed,
+    # the PREVIOUS pPr, which OOXML writes with only the properties it changed,
     # so decoding it into IRParaProps would mean inventing the rest. This is a
     # round-trip-only field like suppress_auto_hyphens - it changes nothing
     # about layout, but dropping it silently erased a reviewer's formatting
@@ -175,7 +175,7 @@ class IRParaProps:
     # The ending section's page size (twips), when its w:sectPr declares pgSz.
     # A "page" break only forces a new page when this differs from the document's
     # page size - geometry-preserving breaks flow instead of leaving half-empty
-    # pages, matching Word.
+    # pages, matching OOXML.
     section_pg_size: IRSectionPgSize | None = None
     # The ending section's margins (twips) - for a SectionPatch when geometry differs.
     section_margin_twips: TwipsBox | None = None
@@ -218,7 +218,7 @@ class IRParaProps:
     section_header_refs: BandRefs | None = None
     section_footer_refs: BandRefs | None = None
     section_title_pg: bool | None = None
-    # w:pPr/w:rPr - the paragraph MARK's run formatting. Word styles empty
+    # w:pPr/w:rPr - the paragraph MARK's run formatting. OOXML styles empty
     # paragraphs (and the ¶ itself) with this; used for empty-run styling.
     mark_run_props: IRRunProps | None = None
     # w:bidi - paragraph base direction is RTL.
@@ -231,12 +231,12 @@ class IRParaProps:
     # Mirrors IRTableCell/IRTable.borders_specified.
     borders_specified: bool | None = None
     # string when the element carries a real fill, None when the element is
-    # PRESENT but empty (Word's "Shading → No Color": an explicit override that
+    # PRESENT but empty (OOXML's "Shading → No Color": an explicit override that
     # CLEARS shading inherited from a named style), and MISSING when there's no
     # w:shd at all (inherit from the cascade). The None flows through
     # merge_props and so overrides an inherited fill, unlike an absent prop.
     shd: str | None | MissingType = MISSING
-    # w:widowControl - widow/orphan control (Word default ON; explicit "0" = off).
+    # w:widowControl - widow/orphan control (OOXML default ON; explicit "0" = off).
     widow_control: bool | None = None
     # w:suppressLineNumbers - exclude this paragraph from line numbering.
     suppress_line_numbers: bool | None = None
@@ -246,21 +246,21 @@ class IRParaProps:
     mirror_indents: bool | None = None
     # w:adjustRightInd - auto-adjust the right indent to the document grid.
     adjust_right_ind: bool | None = None
-    # w:snapToGrid - snap glyphs to the document grid (Word default ON; explicit "0" = off).
+    # w:snapToGrid - snap glyphs to the document grid (OOXML default ON; explicit "0" = off).
     snap_to_grid: bool | None = None
     # w:suppressAutoHyphens - disable automatic hyphenation.
     suppress_auto_hyphens: bool | None = None
-    # w:kinsoku - East-Asian line-break (kinsoku shori) on/off toggle (Word default ON).
+    # w:kinsoku - East-Asian line-break (kinsoku shori) on/off toggle (OOXML default ON).
     kinsoku: bool | None = None
-    # w:overflowPunct - allow punctuation to hang past the margin (Word default ON).
+    # w:overflowPunct - allow punctuation to hang past the margin (OOXML default ON).
     overflow_punct: bool | None = None
-    # w:wordWrap - allow mid-word Latin breaks (Word default ON; explicit "0" = break anywhere).
+    # w:wordWrap - allow mid-word Latin breaks (OOXML default ON; explicit "0" = break anywhere).
     word_wrap: bool | None = None
     # w:topLinePunct - compress punctuation at line start (East-Asian).
     top_line_punct: bool | None = None
-    # w:autoSpaceDE - auto-space between East-Asian and Latin text (Word default ON).
+    # w:autoSpaceDE - auto-space between East-Asian and Latin text (OOXML default ON).
     auto_space_de: bool | None = None
-    # w:autoSpaceDN - auto-space between East-Asian text and numbers (Word default ON).
+    # w:autoSpaceDN - auto-space between East-Asian text and numbers (OOXML default ON).
     auto_space_dn: bool | None = None
 
 
@@ -287,7 +287,7 @@ class IRParagraph:
     # a headless renderer anchor a freshly-built TOC at this exact block instead
     # of fragile ordinal counting.
     toc_field: str | None = None
-    # w14:paraId / w14:textId - Word's persistent paragraph ids, preserved
+    # w14:paraId / w14:textId - OOXML's persistent paragraph ids, preserved
     # verbatim.
     para_id: str | None = None
     text_id: str | None = None

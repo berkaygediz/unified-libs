@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Exceptions for the legacy Word binary (``.doc``) format layer.
+"""Exceptions for the legacy OOXML binary (``.doc``) format layer.
 
 Container failures (for example from :mod:`unified_libs.cfb`) keep their own
-exception type, separate from Word-format failures from the FIB onward, so
-callers can distinguish a broken compound file from malformed Word structures.
+exception type, separate from OOXML-format failures from the FIB onward, so
+callers can distinguish a broken compound file from malformed OOXML structures.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ __all__ = ["DocError", "EncryptedDocError"]
 
 
 class DocError(Exception):
-    """Word binary-format failure (bad FIB, broken piece table, corrupt FKP)."""
+    """OOXML binary-format failure (bad FIB, broken piece table, corrupt FKP)."""
 
 
 class EncryptedDocError(DocError):

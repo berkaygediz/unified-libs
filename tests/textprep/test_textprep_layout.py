@@ -404,11 +404,11 @@ class TestOwnTypeAliases:
 
 
 class TestOwnOverflowGraphemeBreaks:
-    """The engine flag wraps Word's over-long dot fills.
+    """The engine flag wraps OOXML's over-long dot fills.
 
     The default preparation earns breakable advances only for word-like runs,
     so a form's 255x U+2026 fill stays one atomic run, segment and overflows
-    the canvas (measured on one private example file). Word wraps any over-long
+    the canvas (measured on one private example file). OOXML wraps any over-long
     unbroken run at a character boundary; the engine opts in via
     ``overflow_grapheme_breaks`` while the default prepare path stays exact.
     """

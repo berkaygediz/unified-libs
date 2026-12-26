@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""STSH (style sheet) extraction for Word 97+ (.doc) documents."""
+"""STSH (style sheet) extraction for OOXML 97+ (.doc) documents."""
 
 from __future__ import annotations
 
@@ -267,7 +267,7 @@ def read_stsh(table_stream: bytes, fib: Fib) -> tuple[StdStyle, ...]:
         if papx_body is not None:
             if len(papx_body) < 2:
                 raise DocError("UpxPapx is shorter than its istd word.")
-            # Word writes istd=0 into the numbering style's UpxPapx
+            # OOXML writes istd=0 into the numbering style's UpxPapx
             # (sti107 NoList) instead of the slot's istd; stk 1/3 follow the
             # spec rule. Only stk 1/3 are checked here.
             if stk != 4 and struct.unpack_from("<H", papx_body, 0)[0] != istd:

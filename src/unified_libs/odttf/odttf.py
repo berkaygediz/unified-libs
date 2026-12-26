@@ -3,7 +3,7 @@
 
 """Obfuscated font (.odttf) helpers for DOCX font embedding.
 
-Word protects embedded fonts by XOR-ing the first 32 bytes of the font data
+OOXML protects embedded fonts by XOR-ing the first 32 bytes of the font data
 with the 16-byte ``w:fontKey`` GUID repeated twice. The algorithm is:
 
 1. Parse the GUID's 32 hexadecimal digits (with or without the standard

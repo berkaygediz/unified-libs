@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Tests for Word 2024 line-break exceptions and Arabic cross-run joining helpers."""
+"""Tests for OOXML line-break exceptions and Arabic cross-run joining helpers."""
 
 from __future__ import annotations
 

@@ -20,9 +20,12 @@ __all__ = [
     "SGC_TABLE",
     "SPRM_CCV",
     "SPRM_CFBOLD",
+    "SPRM_CFCAPS",
     "SPRM_CFITALIC",
+    "SPRM_CFSMALLCAPS",
     "SPRM_CFSPEC",
     "SPRM_CFSTRIKE",
+    "SPRM_CFVANISH",
     "SPRM_CHIGHLIGHT",
     "SPRM_CHPS",
     "SPRM_CICO",
@@ -30,11 +33,19 @@ __all__ = [
     "SPRM_CKUL",
     "SPRM_CPICLOCATION",
     "SPRM_CRGFTC0",
+    "SPRM_CRGFTC1",
+    "SPRM_CRGFTC2",
     "SPRM_CRGFTC3",
+    "SPRM_CRGLID0",
+    "SPRM_CRGLID0_80",
     "SPRM_PCHGTABS",
+    "SPRM_PCHGTABS_PAPX",
     "SPRM_PDXALEFT",
     "SPRM_PDXALEFT1",
+    "SPRM_PDXALEFT180",
+    "SPRM_PDXALEFT80",
     "SPRM_PDXARIGHT",
+    "SPRM_PDXARIGHT80",
     "SPRM_PDYAAFTER",
     "SPRM_PDYABEFORE",
     "SPRM_PDYALINE",
@@ -44,13 +55,21 @@ __all__ = [
     "SPRM_PFPAGEBREAKBEFORE",
     "SPRM_PFTTP",
     "SPRM_PFWIDOWCONTROL",
+    "SPRM_PILFO",
+    "SPRM_PILVL",
     "SPRM_PJC",
     "SPRM_PJC80",
+    "SPRM_TCELLPADDINGDEFAULT",
     "SPRM_TDEFTABLE",
+    "SPRM_TDEFTABLESHD",
     "SPRM_TDELETE",
+    "SPRM_TDYAROWHEIGHT",
     "SPRM_TINSERT",
     "SPRM_TMERGE",
+    "SPRM_TSHD",
     "SPRM_TSPLIT",
+    "SPRM_TTABLEBORDERS",
+    "SPRM_TTABLEBORDERS80",
     "SPRM_TVERTMERGE",
     "find_prl",
     "parse_grpprl",
@@ -70,6 +89,12 @@ SPRM_CFBOLD = 0x0835
 SPRM_CFITALIC = 0x0836
 #: Toggle: strikethrough on/off.
 SPRM_CFSTRIKE = 0x0837
+#: Toggle: all-caps (sprmCFCaps).
+SPRM_CFCAPS = 0x083A
+#: Toggle: small-caps (sprmCFSmallCaps).
+SPRM_CFSMALLCAPS = 0x083B
+#: Toggle: hidden text (sprmCFVanish).
+SPRM_CFVANISH = 0x083C
 #: 1 byte: underline style (kul: 0 = none, 1 = single, ...).
 SPRM_CKUL = 0x2A3E
 #: 1 byte: automatic color index (ico 1-16 palette).
@@ -80,11 +105,19 @@ SPRM_CHPS = 0x4A43
 SPRM_CISS = 0x2A48
 #: 2 bytes: index into the font table (SttbfFfn) for the ASCII font.
 #: The four font slots share this encoding: sprmCRgFtc0 (0x4A4F) =
-#: ftcAscii, sprmCRgFtc1 (0x4A50) = ftcFE, sprmCRgFtc2 (0x4A51) = ftcCS,
+#: ftcAscii, sprmCRgFtc1 (0x4A50) = ftcFE, sprmCRgFtc2 (0x4A51) = ftcOther,
 #: sprmCRgFtc3 (0x4A52) = ftcSym.
 SPRM_CRGFTC0 = 0x4A4F
+#: 2 bytes: East Asian font table index (ftcFE).
+SPRM_CRGFTC1 = 0x4A50
+#: 2 bytes: non-ASCII Latin / extended font table index (ftcOther).
+SPRM_CRGFTC2 = 0x4A51
 #: 2 bytes: index into the font table for the SYM font slot (ftcSym).
 SPRM_CRGFTC3 = 0x4A52
+#: 2 bytes: Legacy MS-DOC Latin language identifier (LCID).
+SPRM_CRGLID0_80 = 0x486D
+#: 2 bytes: Latin language identifier (LCID, e.g. 0x041F tr-TR).
+SPRM_CRGLID0 = 0x4873
 #: Toggle: the character is a special (picture/field) char - skip it.
 SPRM_CFSPEC = 0x0855
 #: 1 byte: highlight color index (1-16, same palette as ico; 0 = none).
@@ -110,12 +143,24 @@ SPRM_PDYAAFTER = 0xA414
 #: Line spacing (ispmd 0x12): four-byte LSPD (signed twips or 240ths,
 #: followed by the multiple-spacing flag).
 SPRM_PDYALINE = 0x6412
+#: 2 bytes: legacy right indent, twips (sprmPDxaRight80).
+SPRM_PDXARIGHT80 = 0x840F
+#: 2 bytes: legacy left indent, twips (sprmPDxaLeft80).
+SPRM_PDXALEFT80 = 0x840E
+#: 2 bytes: legacy first-line indent relative to left, twips (sprmPDxaLeft180).
+SPRM_PDXALEFT180 = 0x8411
 #: 2 bytes: right indent, twips.
 SPRM_PDXARIGHT = 0x845D
 #: 2 bytes: left indent, twips.
 SPRM_PDXALEFT = 0x845E
 #: 2 bytes: first-line indent (relative to left), twips.
 SPRM_PDXALEFT1 = 0x8460
+#: 1 byte: list level index 0..8 (sprmPIlvl).
+SPRM_PILVL = 0x260A
+#: 2 bytes: 1-based index into PlfLfo (sprmPIlfo; 0 = no list).
+SPRM_PILFO = 0x460B
+#: variable: paragraph tab-stop add/delete list (sprmPChgTabsPapx).
+SPRM_PCHGTABS_PAPX = 0xC60D
 #: 1 byte: paragraph is inside a table (table depth walk).
 SPRM_PFINTABLE = 0x2416
 #: 1 byte: paragraph is a table row end-mark (carries sprmTDefTable).
@@ -133,6 +178,18 @@ SPRM_PFWIDOWCONTROL = 0x2431
 #: sprmTDefTable (sgc=5, ispmd=0x08, spra=6): row structure - a **2-byte**
 #: size prefix precedes the rest of the operand (MS-DOC 2.2.5.1 exception).
 SPRM_TDEFTABLE = 0xD608
+#: 2 bytes (signed twips): >0 atLeast, <0 exact, 0 auto (sprmTDyaRowHeight).
+SPRM_TDYAROWHEIGHT = 0x9602
+#: variable: legacy table borders (6x 4-byte Brc80, sprmTTableBorders80).
+SPRM_TTABLEBORDERS80 = 0xD605
+#: variable: legacy cell shading array (2-byte Shd80 per cell, sprmTDefTableShd80).
+SPRM_TSHD = 0xD609
+#: variable: cell shading array (10-byte Shd per cell, sprmTDefTableShd).
+SPRM_TDEFTABLESHD = 0xD612
+#: variable: modern table borders (6x 8-byte Brc, sprmTTableBorders).
+SPRM_TTABLEBORDERS = 0xD613
+#: variable: default cell padding margins (sprmTCellPaddingDefault).
+SPRM_TCELLPADDINGDEFAULT = 0xD634
 SPRM_TMERGE = 0x5624
 SPRM_TSPLIT = 0x5625
 SPRM_TVERTMERGE = 0xD62B

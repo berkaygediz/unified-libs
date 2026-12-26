@@ -4,6 +4,31 @@ All notable changes to unified-libs are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases
 use [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-27
+
+### Added
+
+- `metafile`: pure-stdlib WMF and EMF vector metafile parser (`parse_wmf`,
+  `parse_emf`, `parse_metafile`, `dib_to_bmp`) producing geometric primitives
+  (`MetaRect`, `MetaRoundRect`, `MetaEllipse`, `MetaPolyline`, `MetaPolygon`,
+  `MetaPath`, `MetaText`, `MetaImage`).
+- `ooxml.charts`: pure-stdlib DrawingML chart XML parser supporting clustered,
+  stacked, and percent-stacked bar/column, line, area, pie, doughnut, scatter,
+  and radar charts with theme colors, axes, and legends.
+- `msdoc`: list table readers (`read_plf_lst`, `read_plf_lfo`), OfficeArt BLIP
+  and inline/floating picture extractors (`extract_officeart_blip`,
+  `parse_inline_officeart_shape`, `parse_dgg_bstore`, `parse_dgg_picture_map`),
+  section title-page and page-number restart geometry (`title_pg`,
+  `page_number_start`), legacy indent/list/tab/caps/LCID/table-border/shading
+  SPRMs, and EMF/OfficeArt BLIP decoding in `msdoc.pic`.
+
+### Changed
+
+- Standardized comments, docstrings, and documentation on neutral format
+  terminology (`OOXML`, `ODF`, `MS-DOC`).
+- Registered the `metafile` package extra and `py.typed` marker across package
+  metadata and wheel smoke verification (13 stdlib-only libraries).
+
 ## [2.2.0] - 2026-12-26
 
 ### Added
@@ -19,7 +44,7 @@ use [Semantic Versioning](https://semver.org/).
 - `ooxml.symbol_fonts`: complete Unicode mapping tables for legacy symbol fonts
   (`Symbol`, `Wingdings`, `Wingdings 2`, `Wingdings 3`, `Webdings`) covering
   both PUA (`U+F020..U+F0FF`) and 8-bit encodings.
-- `textprep`: Word 2024 line-break exceptions (`PrepareOptions.word_line_break_exceptions`
+- `textprep`: document line-break exceptions (`PrepareOptions.word_line_break_exceptions`
   and `prepare_rich_inline(..., word_line_break_exceptions=...)`) and
   `textprep.arabic` cross-run ZWJ bridging helpers.
 - `xml`: raised `MAX_ELEMENT_COUNT` to `5_000_000` for large legitimate OOXML
@@ -44,7 +69,7 @@ use [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- `msdoc`: low-level Word 97-2003 binary (MS-DOC) structure parsers for FIB,
+- `msdoc`: low-level legacy binary (MS-DOC) structure parsers for FIB,
   piece tables, formatting, styles, sections, tables, text boxes, headers,
   footnotes, comments, fonts, and pictures.
 - `ooxml`: OOXML unit conversions, schema order, theme parsing, font

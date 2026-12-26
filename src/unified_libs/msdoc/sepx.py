@@ -47,6 +47,8 @@ class SectionGeometry:
     gutter_twips: int | None = None
     header_distance_twips: int | None = None
     footer_distance_twips: int | None = None
+    title_pg: bool = False
+    page_number_start: int | None = None
 
 
 def read_geometry(word_document: bytes, table_stream: bytes, fib: Fib) -> SectionGeometry:
@@ -84,7 +86,19 @@ def read_geometry(word_document: bytes, table_stream: bytes, fib: Fib) -> Sectio
             if sig in _SIGNED:
                 operand = abs(struct.unpack_from("<h", window, pos + 2)[0])
             values[field] = operand
-    return SectionGeometry(**values)
+    title_pg = False
+    tp_pos = window.find(struct.pack("<H", 0x300A))  # sprmSFTitlePage
+    if 0 <= tp_pos and tp_pos + 3 <= len(window):
+        title_pg = bool(window[tp_pos + 2])
+    pgn_start: int | None = None
+    restart_pos = window.find(struct.pack("<H", 0x3011))  # sprmSFPgnRestart
+    if 0 <= restart_pos and restart_pos + 3 <= len(window) and window[restart_pos + 2]:
+        pgn_pos = window.find(struct.pack("<H", 0x501C))  # sprmSPgnStart97
+        if 0 <= pgn_pos and pgn_pos + 4 <= len(window):
+            pgn_start = struct.unpack_from("<H", window, pgn_pos + 2)[0]
+        else:
+            pgn_start = 1
+    return SectionGeometry(title_pg=title_pg, page_number_start=pgn_start, **values)
 
 
 def read_mirror_margins(table_stream: bytes, fib: Fib) -> bool:

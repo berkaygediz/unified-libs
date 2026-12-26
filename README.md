@@ -26,12 +26,12 @@ Build and install a wheel from a source checkout:
 git clone https://github.com/berkaygediz/unified-libs.git
 cd unified-libs
 uv build
-pip install dist/unified_libs-2.1.1-py3-none-any.whl
+pip install dist/unified_libs-2.3.0-py3-none-any.whl
 ```
 
-The base wheel always includes all 12 libraries. The per-library extras
+The base wheel always includes all 13 libraries. The per-library extras
 (`unicode-text`, `xml`, `cfb`, `odttf`, `ooxml-crypto`, `table-formula`,
-`hyphenation`, `textprep`, `math`, `msdoc`, `ooxml`, `opc`) add no runtime
+`hyphenation`, `textprep`, `math`, `metafile`, `msdoc`, `ooxml`, `opc`) add no runtime
 packages; they exist only so downstream projects can declare the capabilities
 they use. `all` is an empty convenience marker for requesting every library;
 `dev` installs development tooling (`pytest`, `ruff`, and `build`). Tagged
@@ -50,7 +50,8 @@ releases attach the built wheel and source archive to the GitHub release.
 | `hyphenation` | `unified_libs.hyphenation` | Moby Hyphenator II break-table lookup and soft-hyphen insertion |
 | `textprep` | `unified_libs.textprep` | Text normalization/analysis, bidi levels, line breaking, layout, and measurement helpers |
 | `math` | `unified_libs.math` | MathML parsing/serialization, OMML and LaTeX conversion, and math layout helpers |
-| `msdoc` | `unified_libs.msdoc` | Word 97-2003 binary (MS-DOC) structure parsing helpers for FIB, piece tables, formatting, styles, sections, tables, notes, fonts, and pictures |
+| `metafile` | `unified_libs.metafile` | Pure-stdlib WMF and EMF vector metafile parsing into geometric primitives |
+| `msdoc` | `unified_libs.msdoc` | Legacy binary (MS-DOC) structure parsing helpers for FIB, piece tables, formatting, styles, sections, tables, notes, fonts, and pictures |
 | `ooxml` | `unified_libs.ooxml` | OOXML unit conversions, schema order, theme parsing, font embedding, missing sentinels, shape geometry, and WordprocessingML IR/decoders |
 | `opc` | `unified_libs.opc` | Open Packaging Conventions archive access, relationships, content types, media packing, and stable ZIP rewrite helpers |
 
@@ -73,7 +74,7 @@ dependency graph is acyclic. Current edges:
 
 - `cfb`, `unicode_text`, and `xml` are dependency-free lower layers.
 - `math` -> `xml`, `unicode_text`
-- `odttf`, `hyphenation`, `table_formula`, and `msdoc` are self-contained.
+- `odttf`, `hyphenation`, `table_formula`, `metafile`, and `msdoc` are self-contained.
 - `textprep` -> `unicode_text`
 - `ooxml_crypto` -> `cfb`
 - `ooxml` -> `xml`, `odttf`, `math`

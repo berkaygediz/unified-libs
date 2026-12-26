@@ -20,6 +20,7 @@ __all__ = [
     "Fib",
     "PAIR_ATRD_EXTRA",
     "PAIR_CLX",
+    "PAIR_DGG_INFO",
     "PAIR_DOP",
     "PAIR_GRP_XST_ATN_OWNERS",
     "PAIR_PLCFAND_REF",
@@ -36,6 +37,8 @@ __all__ = [
     "PAIR_PLCF_SED",
     "PAIR_PLC_SPA_HDR",
     "PAIR_PLC_SPA_MOM",
+    "PAIR_PLF_LFO",
+    "PAIR_PLF_LST",
     "PAIR_STSHF",
     "PAIR_STTB_FFN",
     "parse_fib",
@@ -76,8 +79,11 @@ PAIR_PLC_SPA_MOM = 40  # main-story shape anchors (PlcfSpa)
 PAIR_PLC_SPA_HDR = 41  # header/footer-story shape anchors (PlcfSpa)
 PAIR_PLCFEND_REF = 46  # endnote reference marks in the main story
 PAIR_PLCFEND_TXT = 47  # endnote body intervals in the endnote story
+PAIR_DGG_INFO = 50  # OfficeArt drawing group container & BStore
 PAIR_PLCFTXBX_TXT = 56  # main-story text box content intervals
 PAIR_PLCFHDRTXBX_TXT = 58  # header/footer-story text box content intervals
+PAIR_PLF_LST = 73  # list formatting definitions (PlfLst)
+PAIR_PLF_LFO = 74  # list format override table (PlfLfo)
 PAIR_ATRD_EXTRA = 112  # ATRDPost10 array: comment last-modified DTTMs (LO round-trip pinned)
 
 
@@ -124,7 +130,7 @@ def parse_fib(word_document: bytes) -> Fib:
     if w_ident != _WIDENT_WORD97:
         raise DocError(f"Not a supported legacy binary document (wIdent=0x{w_ident:04X}).")
     if n_fib < 193:
-        raise DocError(f"Pre-Word 97 FIB (nFib={n_fib}) is not supported.")
+        raise DocError(f"Unsupported legacy FIB (nFib={n_fib}).")
     lid = struct.unpack_from("<H", word_document, 0x06)[0]  # FibBase.lid (0x08 = pnNext!)
     flags = struct.unpack_from("<H", word_document, 0x0A)[0]
 

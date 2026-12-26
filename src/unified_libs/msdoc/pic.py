@@ -102,8 +102,41 @@ def _wmf_placeable(record: bytes) -> tuple[bytes, str, int, int] | None:
     return record[magic:], "image/x-wmf", width, height
 
 
+def _emf(record: bytes) -> tuple[bytes, str, int, int] | None:
+    sig = record.find(b" EMF")
+    if sig < 40:
+        return None
+    start = sig - 40
+    if start + 44 > len(record):
+        return None
+    rec_type, rec_size = struct.unpack_from("<II", record, start)
+    if rec_type != 1 or rec_size < 88:
+        return None
+    left, top, right, bottom = struct.unpack_from("<iiii", record, start + 8)
+    width, height = abs(right - left), abs(bottom - top)
+    if not _dims_ok(width, height):
+        return None
+    return record[start:], "image/x-emf", width, height
+
+
+def _officeart_blip(record: bytes) -> tuple[bytes, str, int, int] | None:
+    from .officeart import extract_officeart_blip
+
+    # Scan for OfficeArt BLIP records (0xF01A EMF, 0xF01B WMF, 0xF01F DIB) inside PICF.
+    for sig in (b"\x1a\xf0", b"\x1b\xf0", b"\x1f\xf0"):
+        idx = record.find(sig, 68)
+        while idx >= 2:
+            blip = extract_officeart_blip(record, idx - 2)
+            if blip is not None and len(blip.payload) >= 18:
+                w = blip.width if _dims_ok(blip.width, blip.height) else 100
+                h = blip.height if _dims_ok(blip.width, blip.height) else 100
+                return blip.payload, blip.mime, w, h
+            idx = record.find(sig, idx + 2)
+    return None
+
+
 #: Signature decoders, tried in order (cheap find first / most specific first).
-_DECODERS = (_png, _jpeg, _gif, _bmp, _wmf_placeable)
+_DECODERS = (_png, _jpeg, _gif, _bmp, _wmf_placeable, _emf, _officeart_blip)
 
 
 def decode_picture(record: bytes) -> tuple[bytes, str, int, int] | None:

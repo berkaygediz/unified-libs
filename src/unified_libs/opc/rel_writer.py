@@ -32,6 +32,15 @@ REL: dict[str, str] = {
     "commentsExtensible": f"{BASE}/commentsExtensible",
     "people": f"{BASE}/people",
     "theme": f"{BASE}/theme",
+    "chart": f"{BASE}/chart",
+    "chartStyle": "http://schemas.microsoft.com/office/2011/relationships/chartStyle",
+    "chartColors": "http://schemas.microsoft.com/office/2011/relationships/chartColorStyle",
+    "package": f"{BASE}/package",
+    "diagramData": f"{BASE}/diagramData",
+    "diagramLayout": f"{BASE}/diagramLayout",
+    "diagramQuickStyle": f"{BASE}/diagramQuickStyle",
+    "diagramColors": f"{BASE}/diagramColors",
+    "diagramDrawing": "http://schemas.microsoft.com/office/2007/relationships/diagramDrawing",
     "officeDocument": f"{BASE}/officeDocument",
     # Package (root) relationships - docProps live on _rels/.rels, not on the
     # document part. coreProperties sits in the PACKAGE namespace, not officeDocument's.

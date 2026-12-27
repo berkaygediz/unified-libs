@@ -29,6 +29,23 @@ _ROOT_MODULE_EXPORTS: dict[str, tuple[str, ...]] = {
         "LegendPosition",
         "parse_chart_xml",
     ),
+    "chart_writer": (
+        "ChartPayload",
+        "build_embedded_chart_xlsx",
+        "emit_chart_xml",
+        "parse_chartex_xml",
+        "parse_embedded_chart_xlsx",
+        "update_chart_spec_from_xlsx",
+    ),
+    "diagram": (
+        "DEFAULT_DIAGRAM_PALETTE",
+        "DiagramLayoutKind",
+        "DiagramNode",
+        "DiagramPayload",
+        "DiagramSpec",
+        "emit_diagram_parts",
+        "parse_diagram_data_xml",
+    ),
     "export_units": (
         "multiplier_to_line",
         "px_to_eighth_points",

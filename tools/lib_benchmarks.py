@@ -26,6 +26,7 @@ LIBS = (
     "msdoc",
     "ooxml",
     "opc",
+    "svg",
 )
 
 

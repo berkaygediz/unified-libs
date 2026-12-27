@@ -4,10 +4,10 @@
 
 """Verify a built and installed unified-libs wheel.
 
-Checks the wheel archive for the expected metadata version, all 13 library
+Checks the wheel archive for the expected metadata version, all 14 library
 packages, their ``py.typed`` markers, and the license/notice files, then
 verifies that the currently installed ``unified_libs`` package resolves from
-the environment's ``site-packages`` and imports all 13 subpackages at the
+the environment's ``site-packages`` and imports all 14 subpackages at the
 expected version.
 """
 
@@ -37,6 +37,7 @@ PACKAGES = (
     "ooxml",
     "ooxml_crypto",
     "opc",
+    "svg",
     "table_formula",
     "textprep",
     "unicode_text",

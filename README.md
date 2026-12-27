@@ -29,9 +29,9 @@ uv build
 pip install dist/unified_libs-2.3.0-py3-none-any.whl
 ```
 
-The base wheel always includes all 13 libraries. The per-library extras
+The base wheel always includes all 14 libraries. The per-library extras
 (`unicode-text`, `xml`, `cfb`, `odttf`, `ooxml-crypto`, `table-formula`,
-`hyphenation`, `textprep`, `math`, `metafile`, `msdoc`, `ooxml`, `opc`) add no runtime
+`hyphenation`, `textprep`, `math`, `metafile`, `msdoc`, `ooxml`, `opc`, `svg`) add no runtime
 packages; they exist only so downstream projects can declare the capabilities
 they use. `all` is an empty convenience marker for requesting every library;
 `dev` installs development tooling (`pytest`, `ruff`, and `build`). Tagged
@@ -54,6 +54,7 @@ releases attach the built wheel and source archive to the GitHub release.
 | `msdoc` | `unified_libs.msdoc` | Legacy binary (MS-DOC) structure parsing helpers for FIB, piece tables, formatting, styles, sections, tables, notes, fonts, and pictures |
 | `ooxml` | `unified_libs.ooxml` | OOXML unit conversions, schema order, theme parsing, font embedding, missing sentinels, shape geometry, and WordprocessingML IR/decoders |
 | `opc` | `unified_libs.opc` | Open Packaging Conventions archive access, relationships, content types, media packing, and stable ZIP rewrite helpers |
+| `svg` | `unified_libs.svg` | Pure-stdlib Scalable Vector Graphics (SVG / SVGZ) path, shape, style, transform, gradient, and text decoder |
 
 ```python
 from unified_libs.unicode_text import u16_len

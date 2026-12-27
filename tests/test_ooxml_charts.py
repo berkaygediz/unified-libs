@@ -151,3 +151,36 @@ def test_parse_pie_and_scatter_and_horizontal_bar_charts() -> None:
 def test_parse_empty_or_non_chart_returns_none() -> None:
     empty = "<c:chartSpace xmlns:c='http://schemas.openxmlformats.org/drawingml/2006/chart'/>"
     assert parse_chart_xml(empty) is None
+
+
+def test_parse_modern_chart_auto_title_overlap_and_nofill_axis() -> None:
+    xml = """<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"
+        xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+        xmlns:c14="http://schemas.microsoft.com/office/drawing/2007/8/2/chart">
+      <c:lang val="tr-TR"/>
+      <c14:style val="102"/>
+      <c:chart>
+        <c:title><c:overlay val="0"/></c:title>
+        <c:autoTitleDeleted val="0"/>
+        <c:plotArea>
+          <c:barChart><c:barDir val="col"/><c:grouping val="clustered"/>
+            <c:ser><c:idx val="0"/><c:val><c:numLit>
+              <c:ptCount val="1"/><c:pt idx="0"><c:v>3</c:v></c:pt>
+            </c:numLit></c:val></c:ser>
+            <c:ser><c:idx val="1"/><c:val><c:numLit>
+              <c:ptCount val="1"/><c:pt idx="0"><c:v>5</c:v></c:pt>
+            </c:numLit></c:val></c:ser>
+          </c:barChart>
+          <c:valAx>
+            <c:axPos val="l"/>
+            <c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>
+          </c:valAx>
+        </c:plotArea>
+      </c:chart>
+    </c:chartSpace>"""
+    spec = parse_chart_xml(xml)
+    assert spec is not None
+    assert spec.title == "Grafik Başlığı"
+    assert spec.overlap_pct == -27.0
+    assert spec.gap_width_pct == 219.0
+    assert spec.val_axis is not None and spec.val_axis.has_line is False

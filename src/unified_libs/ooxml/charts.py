@@ -74,6 +74,7 @@ class ChartAxis:
     show_gridlines: bool = False
     gridline_color: str = "#d9d9d9"
     line_color: str = "#b3b3b3"
+    has_line: bool = True
     title: str | None = None
 
 
@@ -90,12 +91,15 @@ class ChartSpec:
     cat_axis: ChartAxis | None = None
     val_axis: ChartAxis | None = None
     gap_width_pct: float = 150.0
+    overlap_pct: float = 0.0
     hole_size_pct: float = 50.0
     show_data_labels: bool = False
     plot_fill: str | None = None
     plot_stroke: str | None = None
     chart_fill: str | None = None
     chart_stroke: str | None = None
+    lang: str | None = None
+    style_id: int | None = None
 
 
 def _resolve_color_node(node: XmlNode | None, theme: Theme) -> str | None:
@@ -280,7 +284,10 @@ def _parse_axis(ax: XmlNode, kind: Literal["cat", "val"], theme: Theme) -> Chart
         _, gc = _sp_pr_colors(el(grid_el, "c:spPr"), theme)
         if gc:
             grid_color = gc
-    _, line_color = _sp_pr_colors(el(ax, "c:spPr"), theme)
+    sp_pr = el(ax, "c:spPr")
+    ln_el = el(sp_pr, "a:ln") if sp_pr is not None else None
+    has_line = not (ln_el is not None and el(ln_el, "a:noFill") is not None)
+    _, line_color = _sp_pr_colors(sp_pr, theme)
     title_el = el(ax, "c:title")
     return ChartAxis(
         kind=kind,
@@ -292,8 +299,32 @@ def _parse_axis(ax: XmlNode, kind: Literal["cat", "val"], theme: Theme) -> Chart
         show_gridlines=grid_el is not None,
         gridline_color=grid_color,
         line_color=line_color or "#b3b3b3",
+        has_line=has_line,
         title=_extract_rich_text(title_el),
     )
+
+
+_AUTO_CHART_TITLES: dict[str, str] = {
+    "tr": "Grafik Başlığı",
+    "de": "Diagrammtitel",
+    "fr": "Titre du graphique",
+    "es": "Título del gráfico",
+    "it": "Titolo del grafico",
+    "pt": "Título do Gráfico",
+    "ru": "Название диаграммы",
+    "ja": "グラフ タイトル",
+    "zh": "图表标题",
+    "ko": "차트 제목",
+    "ar": "عنوان المخطط",
+}
+
+
+def _default_chart_title(lang: str | None) -> str:
+    if lang:
+        primary = lang.strip().lower().split("-", 1)[0]
+        if primary in _AUTO_CHART_TITLES:
+            return _AUTO_CHART_TITLES[primary]
+    return "Chart Title"
 
 
 _PLOT_TAG_MAP: dict[str, ChartKind] = {
@@ -349,8 +380,16 @@ def parse_chart_xml(xml_text: str, *, theme: Theme = EMPTY_THEME) -> ChartSpec |
     if not grouping:
         grouping = "clustered" if kind in ("col", "bar") else "standard"
 
+    lang_el = el(root, "c:lang")
+    lang = attr(lang_el, "val") if lang_el is not None else None
+    style_el = find_deep(root, "c14:style") or el(root, "c:style")
+    style_id = _parse_int(attr(style_el, "val")) if style_el is not None else None
+    modern_style = style_id is not None and style_id >= 100
+
     gap_el = el(plot_node, "c:gapWidth")
     gap_width = _parse_float(attr(gap_el, "val")) if gap_el is not None else None
+    overlap_el = el(plot_node, "c:overlap")
+    overlap = _parse_float(attr(overlap_el, "val")) if overlap_el is not None else None
     hole_el = el(plot_node, "c:holeSize")
     hole_size = _parse_float(attr(hole_el, "val")) if hole_el is not None else None
 
@@ -427,6 +466,13 @@ def parse_chart_xml(xml_text: str, *, theme: Theme = EMPTY_THEME) -> ChartSpec |
 
     title_el = el(chart_el, "c:title")
     title = _extract_rich_text(title_el)
+    auto_del_el = el(chart_el, "c:autoTitleDeleted")
+    auto_deleted = auto_del_el is not None and attr(auto_del_el, "val") in ("1", "true")
+    if title is None and not auto_deleted:
+        if len(series_list) == 1 and title_el is not None:
+            title = series_list[0].name
+        elif title_el is not None:
+            title = _default_chart_title(lang)
 
     legend_el = el(chart_el, "c:legend")
     legend_pos: LegendPosition = "none"
@@ -441,6 +487,10 @@ def parse_chart_xml(xml_text: str, *, theme: Theme = EMPTY_THEME) -> ChartSpec |
     plot_fill, plot_stroke = _sp_pr_colors(el(plot_area, "c:spPr"), theme)
     chart_fill, chart_stroke = _sp_pr_colors(el(root, "c:spPr"), theme)
 
+    is_modern_clustered = modern_style and kind in ("col", "bar") and grouping == "clustered"
+    default_gap = 219.0 if is_modern_clustered else 150.0
+    default_overlap = -27.0 if is_modern_clustered else 0.0
+
     return ChartSpec(
         kind=kind,
         grouping=grouping,
@@ -450,11 +500,14 @@ def parse_chart_xml(xml_text: str, *, theme: Theme = EMPTY_THEME) -> ChartSpec |
         legend_pos=legend_pos,
         cat_axis=cat_axis,
         val_axis=val_axis,
-        gap_width_pct=150.0 if gap_width is None else gap_width,
+        gap_width_pct=default_gap if gap_width is None else gap_width,
+        overlap_pct=default_overlap if overlap is None else overlap,
         hole_size_pct=50.0 if hole_size is None else hole_size,
         show_data_labels=show_data_labels,
         plot_fill=plot_fill,
         plot_stroke=plot_stroke,
         chart_fill=chart_fill,
         chart_stroke=chart_stroke,
+        lang=lang,
+        style_id=style_id,
     )

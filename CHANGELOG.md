@@ -4,6 +4,23 @@ All notable changes to unified-libs are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases
 use [Semantic Versioning](https://semver.org/).
 
+## [2.4.0] - 2026-12-29
+
+### Added
+
+- `ooxml.diagrams` & `ooxml.chart_writer`: pure-stdlib DrawingML diagram 5-part
+  writer/parser (`DiagramSpec`, `DiagramPayload`, `emit_diagram_parts`,
+  `parse_diagram_data_xml`) and native OOXML chart + embedded workbook writer.
+- `svg`: pure-stdlib SVG and SVGZ vector decoder package.
+- `sheet`, `numfmt`, `xlsx`, `xls`, `ods`: pure-stdlib spreadsheet model,
+  number formatter, and XLSX/XLS/ODS readers and writers with font, border,
+  alignment, merge, conditional formatting, and freeze-pane support.
+
+### Changed
+
+- Updated CI and Release workflows to current GitHub Actions versions and
+  aligned the package to the unified 2.4.0 ecosystem release line.
+
 ## [2.3.0] - 2026-12-27
 
 ### Added

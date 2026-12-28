@@ -27,7 +27,7 @@ Build and install a wheel from a source checkout:
 git clone https://github.com/berkaygediz/unified-libs.git
 cd unified-libs
 uv build
-pip install dist/unified_libs-2.3.0-py3-none-any.whl
+pip install dist/unified_libs-2.4.0-py3-none-any.whl
 ```
 
 The base wheel always includes all 19 libraries. The per-library extras

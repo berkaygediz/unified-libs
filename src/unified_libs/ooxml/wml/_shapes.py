@@ -12,7 +12,7 @@ from ._common import IRAnchorFloat
 
 if TYPE_CHECKING:
     from ..chart_writer import ChartPayload
-    from ..diagram import DiagramPayload
+    from ..diagrams import DiagramPayload
     from ._document import IRBlock
 
 __all__ = [

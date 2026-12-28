@@ -30,21 +30,16 @@ Moby Hyphenator II word list (Project Gutenberg e-text 3204). The generator's
 docstring documents the source path. No copyright notice is required;
 `THIRD_PARTY_NOTICES.md` records the source for provenance.
 
-## Reviewed textprep golden fixtures
+## Textprep golden fixtures
 
 `tests/textprep/golden/textprep_golden.json` and
-`tests/textprep/golden/linebreak_cases.json` are checked-in vectors
-for Unicode segmentation, bidi, analysis, measurement, rich-inline layout, and
-line breaking. Their `provenance` records identify them as rule-based vectors
-derived from owned oracles and Unicode 17.0.0 behavior, with no external
-capture.
+`tests/textprep/golden/linebreak_cases.json` store checked-in test vectors for
+Unicode segmentation, bidi, analysis, measurement, rich-inline layout, and line
+breaking against Unicode 17.0.0 rules.
 
-The original offline generator script (`textprep-vectors`,
-referenced by the test docstrings and the JSON `provenance.generator` field) is
-absent from this repository snapshot. The JSON fixtures are the reviewed source
-of truth. Treat any fixture change as a deliberate behavior change
-against the Unicode/layout rules; do not regenerate blindly or copy from an
-external implementation.
+The JSON fixtures are the reviewed source of truth for textprep regression
+testing. Treat any fixture change as a deliberate behavior change against the
+Unicode and layout rules.
 
 ## STIX Two Math constants and glyph bounds
 

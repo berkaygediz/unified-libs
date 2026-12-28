@@ -42,7 +42,7 @@ LINEBREAK_GOLDEN = json.loads(
     (_TESTS / "golden" / "linebreak_cases.json").read_text(encoding="utf-8")
 )
 
-#: Synthetic cache keys used by the generator's measurement section.
+#: Synthetic cache keys used by the golden vector suite's measurement section.
 #: Reusing the same keys mirrors the layout run bucket-for-bucket (the values do
 #: not depend on the key - but the cacheKeys assertions reproduce them).
 ROW_FONT = "16px sans-serif"
@@ -202,7 +202,7 @@ class TestGoldenSegmentGraphemeWidths:
         ids=[ascii(c["s"]) for c in LINEBREAK_GOLDEN["segmentGraphemeWidths"]],
     )
     def test_matches_golden(self, case: dict) -> None:
-        # The vectors use the shared "16px sans-serif" measurement
+        # The golden vectors use the shared "16px sans-serif" measurement
         # context; a fresh cache per row is value-equivalent because the
         # context font is pinned by the fixture.
         state = get_font_measurement_state(ROW_FONT, False)

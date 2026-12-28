@@ -2,7 +2,7 @@
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
 """Sections consumed: ``richInline`` - 23 runs / 55 maxWidth walks / 98
-fragments from the generator. Fragments compare
+fragments from the golden vector suite. Fragments compare
 ``itemIndex`` + ``text`` + ``gapBefore`` +
 ``occupiedWidth``; lines compare ``width`` + the ``end`` cursor. The
 parametrized stats test re-derives every walk's line count and widest line
@@ -38,7 +38,7 @@ from unified_libs.textprep.rich_inline import (
 _TESTS = Path(__file__).parent
 GOLDEN = json.loads((_TESTS / "golden" / "textprep_golden.json").read_text(encoding="utf-8"))
 
-#: The 23-run richInline table (see module docstring).
+#: The 23-run golden richInline table (see module docstring).
 RUNS: list[dict] = GOLDEN["richInline"]
 
 #: Deterministic shim font used by every golden run (size 16 -> 8px/grapheme).
@@ -53,7 +53,7 @@ def pristine_layout_state() -> Iterator[None]:
     """Pin shared prepare state to the fresh-cache conditions the goldens ran under.
 
     Font-scoped metric caches, analysis/segmenter caches, and line-text
-    caches persist across tests; the generator computes every walk
+    caches persist across tests; the golden vector suite computes every walk
     with fresh caches, so clear everything ``prepare_*`` reads before and after
     each test (and pin the measure context like the measurement tests do)."""
     set_measure_context(None)

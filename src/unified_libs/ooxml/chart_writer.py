@@ -6,6 +6,8 @@
 from __future__ import annotations
 
 import io
+import re
+import xml.etree.ElementTree as ET
 import zipfile
 from dataclasses import dataclass
 from xml.sax.saxutils import escape
@@ -29,6 +31,7 @@ __all__ = [
     "emit_chart_xml",
     "parse_chartex_xml",
     "parse_embedded_chart_xlsx",
+    "patch_chart_xml",
     "update_chart_spec_from_xlsx",
 ]
 
@@ -42,6 +45,7 @@ class ChartPayload:
     colors_xml: str | None = None
     xlsx_bytes: bytes | None = None
     chart_id: str | None = None
+    theme_colors: tuple[tuple[str, str], ...] = ()
 
 _C_NS = "http://schemas.openxmlformats.org/drawingml/2006/chart"
 _A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
@@ -692,3 +696,450 @@ def update_chart_spec_from_xlsx(spec: ChartSpec, xlsx_bytes: bytes) -> ChartSpec
         lang=spec.lang,
         style_id=spec.style_id,
     )
+
+
+_NS_DECL_RE = re.compile(r'xmlns:([A-Za-z0-9_.-]+)="([^"]+)"')
+_C_TAG = f"{{{_C_NS}}}"
+_A_TAG = f"{{{_A_NS}}}"
+_R_TAG = f"{{{_R_NS}}}"
+_MC_NS = "http://schemas.openxmlformats.org/markup-compatibility/2006"
+_C14_NS = "http://schemas.microsoft.com/office/drawing/2007/8/2/chart"
+_PLOT_TAG_FOR_KIND: dict[ChartKind, str] = {
+    "col": f"{_C_TAG}barChart",
+    "bar": f"{_C_TAG}barChart",
+    "line": f"{_C_TAG}lineChart",
+    "area": f"{_C_TAG}areaChart",
+    "pie": f"{_C_TAG}pieChart",
+    "doughnut": f"{_C_TAG}doughnutChart",
+    "scatter": f"{_C_TAG}scatterChart",
+    "radar": f"{_C_TAG}radarChart",
+}
+_ALL_PLOT_TAGS = frozenset(
+    {
+        f"{_C_TAG}barChart",
+        f"{_C_TAG}bar3DChart",
+        f"{_C_TAG}lineChart",
+        f"{_C_TAG}line3DChart",
+        f"{_C_TAG}areaChart",
+        f"{_C_TAG}area3DChart",
+        f"{_C_TAG}pieChart",
+        f"{_C_TAG}pie3DChart",
+        f"{_C_TAG}ofPieChart",
+        f"{_C_TAG}doughnutChart",
+        f"{_C_TAG}scatterChart",
+        f"{_C_TAG}bubbleChart",
+        f"{_C_TAG}radarChart",
+    }
+)
+
+
+def _register_xml_namespaces(xml_text: str) -> None:
+    """Register standard and document-declared XML prefixes for clean ET output."""
+    defaults = {
+        "c": _C_NS,
+        "a": _A_NS,
+        "r": _R_NS,
+        "mc": _MC_NS,
+        "c14": _C14_NS,
+    }
+    for prefix, uri in defaults.items():
+        ET.register_namespace(prefix, uri)
+    for prefix, uri in _NS_DECL_RE.findall(xml_text):
+        if prefix and uri:
+            ET.register_namespace(prefix, uri)
+
+
+def _et_parse_fragment(fragment: str) -> ET.Element:
+    wrapped = (
+        f'<_w xmlns:c="{_C_NS}" xmlns:a="{_A_NS}" xmlns:r="{_R_NS}">{fragment}</_w>'
+    )
+    return ET.fromstring(wrapped)[0]
+
+
+def _et_set_val(parent: ET.Element, tag: str, val: str, *, insert_at: int | None = None) -> None:
+    child = parent.find(tag)
+    if child is None:
+        child = ET.Element(tag)
+        if insert_at is None:
+            parent.append(child)
+        else:
+            parent.insert(insert_at, child)
+    child.set("val", val)
+
+
+def _et_extract_text(elem: ET.Element | None) -> str:
+    if elem is None:
+        return ""
+    parts: list[str] = []
+    for t_node in elem.iter(f"{_A_TAG}t"):
+        if t_node.text:
+            parts.append(t_node.text)
+    if parts:
+        return "".join(parts).strip()
+    for v_node in elem.iter(f"{_C_TAG}v"):
+        if v_node.text:
+            parts.append(v_node.text)
+    return "".join(parts).strip()
+
+
+def _et_sheet_prefix(elem: ET.Element | None) -> str:
+    if elem is not None:
+        f_node = elem.find(f".//{_C_TAG}f")
+        if f_node is not None and f_node.text and "!" in f_node.text:
+            return f_node.text.split("!", 1)[0]
+    return "Sheet1"
+
+
+def _et_patch_ser(
+    ser: ET.Element,
+    idx: int,
+    series: ChartSeries,
+    cats: tuple[str, ...],
+    kind: ChartKind,
+    *,
+    explicit_colors: bool,
+    sheet_prefix: str,
+) -> None:
+    _et_set_val(ser, f"{_C_TAG}idx", str(idx), insert_at=0)
+    _et_set_val(ser, f"{_C_TAG}order", str(idx), insert_at=1)
+    col = _col_letter(idx + 1)
+
+    # Update series title (c:tx) while preserving sibling order.
+    tx_xml = (
+        f"<c:tx><c:strRef><c:f>{escape(sheet_prefix)}!${col}$1</c:f>"
+        f"{_str_cache_xml((series.name,))}</c:strRef></c:tx>"
+    )
+    new_tx = _et_parse_fragment(tx_xml)
+    old_tx = ser.find(f"{_C_TAG}tx")
+    if old_tx is not None:
+        pos = list(ser).index(old_tx)
+        ser.remove(old_tx)
+        ser.insert(pos, new_tx)
+    else:
+        ser.insert(2, new_tx)
+
+    # Only replace c:spPr when the user explicitly changed series color/palette.
+    if explicit_colors:
+        new_sp = _et_parse_fragment(_series_sp_pr(series, idx, kind))
+        old_sp = ser.find(f"{_C_TAG}spPr")
+        if old_sp is not None:
+            pos = list(ser).index(old_sp)
+            ser.remove(old_sp)
+            ser.insert(pos, new_sp)
+        else:
+            tx_pos = list(ser).index(new_tx)
+            ser.insert(tx_pos + 1, new_sp)
+
+        if kind in ("pie", "doughnut"):
+            for old_dpt in list(ser.findall(f"{_C_TAG}dPt")):
+                ser.remove(old_dpt)
+            sp_pos = list(ser).index(new_sp)
+            for pi in range(len(series.values)):
+                pt_col = (
+                    series.point_colors[pi]
+                    if pi < len(series.point_colors) and series.point_colors[pi]
+                    else DEFAULT_CHART_PALETTE[pi % len(DEFAULT_CHART_PALETTE)]
+                )
+                dpt_el = _et_parse_fragment(
+                    f'<c:dPt><c:idx val="{pi}"/>'
+                    f'<c:spPr><a:solidFill><a:srgbClr val="{_clean_hex(pt_col, "#4472c4")}"/>'
+                    "</a:solidFill></c:spPr></c:dPt>"
+                )
+                ser.insert(sp_pos + 1 + pi, dpt_el)
+
+    # Patch category & value references + caches.
+    cat_end_row = max(2, len(cats) + 1)
+    val_end_row = max(2, len(series.values) + 1)
+    val_ref = f"{escape(sheet_prefix)}!${col}$2:${col}${val_end_row}"
+    if kind == "scatter":
+        xs = series.x_values or tuple(float(i + 1) for i in range(len(series.values)))
+        x_ref = f"{escape(sheet_prefix)}!$A$2:$A${max(2, len(xs) + 1)}"
+        new_x = _et_parse_fragment(
+            f"<c:xVal><c:numRef><c:f>{x_ref}</c:f>{_num_cache_xml(xs)}</c:numRef></c:xVal>"
+        )
+        new_y = _et_parse_fragment(
+            f"<c:yVal><c:numRef><c:f>{val_ref}</c:f>{_num_cache_xml(series.values)}</c:numRef></c:yVal>"
+        )
+        for tag, replacement in ((f"{_C_TAG}xVal", new_x), (f"{_C_TAG}yVal", new_y)):
+            old = ser.find(tag)
+            if old is not None:
+                pos = list(ser).index(old)
+                ser.remove(old)
+                ser.insert(pos, replacement)
+            else:
+                ser.append(replacement)
+    else:
+        cat_ref = f"{escape(sheet_prefix)}!$A$2:$A${cat_end_row}"
+        new_cat = _et_parse_fragment(
+            f"<c:cat><c:strRef><c:f>{cat_ref}</c:f>{_str_cache_xml(cats)}</c:strRef></c:cat>"
+        )
+        new_val = _et_parse_fragment(
+            f"<c:val><c:numRef><c:f>{val_ref}</c:f>{_num_cache_xml(series.values)}</c:numRef></c:val>"
+        )
+        for tag, replacement in ((f"{_C_TAG}cat", new_cat), (f"{_C_TAG}val", new_val)):
+            old = ser.find(tag)
+            if old is not None:
+                pos = list(ser).index(old)
+                ser.remove(old)
+                ser.insert(pos, replacement)
+            else:
+                ext = ser.find(f"{_C_TAG}extLst")
+                if ext is not None:
+                    ser.insert(list(ser).index(ext), replacement)
+                else:
+                    ser.append(replacement)
+
+
+def _et_build_new_ser(
+    idx: int,
+    series: ChartSeries,
+    cats: tuple[str, ...],
+    kind: ChartKind,
+    sheet_prefix: str,
+) -> ET.Element:
+    ser = ET.Element(f"{_C_TAG}ser")
+    _et_patch_ser(
+        ser,
+        idx,
+        series,
+        cats,
+        kind,
+        explicit_colors=True,
+        sheet_prefix=sheet_prefix,
+    )
+    return ser
+
+
+def patch_chart_xml(
+    existing_xml: str | None,
+    spec: ChartSpec,
+    *,
+    external_data_rid: str | None = None,
+    preserve_style: bool = True,
+    explicit_colors: bool = False,
+) -> str:
+    """Patch ``existing_xml`` in-place with ``spec`` while preserving chart theme and style.
+
+    Keeps original ``c:style`` / ``c14:style``, ``a:schemeClr`` theme slots,
+    ``c:spPr`` / ``c:txPr`` formatting, ``c:overlap`` / ``c:gapWidth``, and axis
+    styling intact whenever the plot family stays compatible. Falls back to
+    :func:`emit_chart_xml` when the chart kind switches to a different plot tag
+    (still carrying over ``c:style`` / ``mc:AlternateContent`` when requested).
+    """
+    if not existing_xml or not preserve_style or "chartSpace" not in existing_xml:
+        return emit_chart_xml(spec, external_data_rid=external_data_rid)
+
+    _register_xml_namespaces(existing_xml)
+    try:
+        root = ET.fromstring(existing_xml)
+    except ET.ParseError:
+        return emit_chart_xml(spec, external_data_rid=external_data_rid)
+
+    if root.tag != f"{_C_TAG}chartSpace":
+        return emit_chart_xml(spec, external_data_rid=external_data_rid)
+
+    chart_el = root.find(f"{_C_TAG}chart")
+    plot_area = chart_el.find(f"{_C_TAG}plotArea") if chart_el is not None else None
+    if chart_el is None or plot_area is None:
+        return emit_chart_xml(spec, external_data_rid=external_data_rid)
+
+    existing_plot: ET.Element | None = None
+    for child in plot_area:
+        if child.tag in _ALL_PLOT_TAGS:
+            existing_plot = child
+            break
+
+    target_plot_tag = _PLOT_TAG_FOR_KIND.get(spec.kind)
+    if existing_plot is None or existing_plot.tag != target_plot_tag:
+        # Chart family changed (e.g. column -> pie): emit fresh plot XML,
+        # carrying over original style block so theme aesthetics stay coherent.
+        ext_el = root.find(f"{_C_TAG}externalData")
+        ext_rid = (
+            ext_el.get(f"{_R_TAG}id") if ext_el is not None else None
+        ) or external_data_rid
+        fresh_xml = emit_chart_xml(spec, external_data_rid=ext_rid)
+        try:
+            fresh_root = ET.fromstring(fresh_xml)
+            for tag in (f"{{{_MC_NS}}}AlternateContent", f"{_C_TAG}style", f"{_C_TAG}txPr"):
+                orig = root.find(tag)
+                if orig is not None and fresh_root.find(tag) is None:
+                    fresh_root.insert(0, orig)
+            return _XML_DECL + ET.tostring(fresh_root, encoding="unicode")
+        except ET.ParseError:
+            return fresh_xml
+
+    # Same plot family: patch in-place!
+    cats = spec.categories
+    n_cats = max(len(cats), max((len(s.values) for s in spec.series), default=0))
+    if not cats and n_cats > 0:
+        cats = tuple(f"Category {i + 1}" for i in range(n_cats))
+
+    if existing_plot.tag == f"{_C_TAG}barChart":
+        bar_dir = "bar" if spec.kind == "bar" else "col"
+        _et_set_val(existing_plot, f"{_C_TAG}barDir", bar_dir, insert_at=0)
+        if spec.grouping in ("clustered", "stacked", "percentStacked"):
+            _et_set_val(existing_plot, f"{_C_TAG}grouping", spec.grouping, insert_at=1)
+    elif existing_plot.tag in (f"{_C_TAG}lineChart", f"{_C_TAG}areaChart"):
+        if spec.grouping in ("standard", "stacked", "percentStacked"):
+            _et_set_val(existing_plot, f"{_C_TAG}grouping", spec.grouping, insert_at=0)
+
+    existing_sers = existing_plot.findall(f"{_C_TAG}ser")
+    sheet_prefix = _et_sheet_prefix(existing_sers[0]) if existing_sers else "Sheet1"
+    first_ser_idx = (
+        list(existing_plot).index(existing_sers[0]) if existing_sers else len(existing_plot)
+    )
+    last_ser_idx = (
+        list(existing_plot).index(existing_sers[-1]) if existing_sers else first_ser_idx
+    )
+
+    for idx, series in enumerate(spec.series):
+        if idx < len(existing_sers):
+            _et_patch_ser(
+                existing_sers[idx],
+                idx,
+                series,
+                cats,
+                spec.kind,
+                explicit_colors=explicit_colors,
+                sheet_prefix=sheet_prefix,
+            )
+        else:
+            new_ser = _et_build_new_ser(idx, series, cats, spec.kind, sheet_prefix)
+            insert_pos = last_ser_idx + 1 + (idx - len(existing_sers))
+            existing_plot.insert(insert_pos, new_ser)
+
+    for extra_ser in existing_sers[len(spec.series):]:
+        existing_plot.remove(extra_ser)
+
+    # Patch data labels (c:dLbls) in-place, preserving existing formatting.
+    dlbls = existing_plot.find(f"{_C_TAG}dLbls")
+    if dlbls is not None:
+        _et_set_val(dlbls, f"{_C_TAG}showVal", "1" if spec.show_data_labels else "0")
+    elif spec.show_data_labels:
+        new_dlbls = _et_parse_fragment(
+            '<c:dLbls><c:showLegendKey val="0"/><c:showVal val="1"/>'
+            '<c:showCatName val="0"/><c:showSerName val="0"/>'
+            '<c:showPercent val="0"/></c:dLbls>'
+        )
+        cur_sers = existing_plot.findall(f"{_C_TAG}ser")
+        ins = (list(existing_plot).index(cur_sers[-1]) + 1) if cur_sers else len(existing_plot)
+        existing_plot.insert(ins, new_dlbls)
+
+    # Patch title only when changed, preserving original typography/layout.
+    old_title = chart_el.find(f"{_C_TAG}title")
+    if spec.title is None:
+        if old_title is not None:
+            chart_el.remove(old_title)
+        _et_set_val(chart_el, f"{_C_TAG}autoTitleDeleted", "1", insert_at=0)
+    else:
+        _et_set_val(chart_el, f"{_C_TAG}autoTitleDeleted", "0", insert_at=0)
+        if old_title is None:
+            pa_pos = list(chart_el).index(plot_area)
+            chart_el.insert(pa_pos, _et_parse_fragment(_title_xml(spec.title)))
+        elif _et_extract_text(old_title) != spec.title:
+            rich = old_title.find(f".//{_C_TAG}rich")
+            if rich is not None:
+                a_p = rich.find(f"{_A_TAG}p")
+                if a_p is not None:
+                    runs = a_p.findall(f"{_A_TAG}r")
+                    if runs:
+                        first_t = runs[0].find(f"{_A_TAG}t")
+                        if first_t is not None:
+                            first_t.text = spec.title
+                        for extra_r in runs[1:]:
+                            a_p.remove(extra_r)
+                    else:
+                        r_el = ET.SubElement(a_p, f"{_A_TAG}r")
+                        t_el = ET.SubElement(r_el, f"{_A_TAG}t")
+                        t_el.text = spec.title
+                else:
+                    pa_pos = list(chart_el).index(old_title)
+                    chart_el.remove(old_title)
+                    chart_el.insert(pa_pos, _et_parse_fragment(_title_xml(spec.title)))
+            else:
+                pa_pos = list(chart_el).index(old_title)
+                chart_el.remove(old_title)
+                chart_el.insert(pa_pos, _et_parse_fragment(_title_xml(spec.title)))
+
+    # Patch legend in-place.
+    old_legend = chart_el.find(f"{_C_TAG}legend")
+    if spec.legend_pos == "none":
+        if old_legend is not None:
+            chart_el.remove(old_legend)
+    elif old_legend is not None:
+        _et_set_val(old_legend, f"{_C_TAG}legendPos", spec.legend_pos, insert_at=0)
+    else:
+        pa_pos = list(chart_el).index(plot_area)
+        chart_el.insert(
+            pa_pos + 1,
+            _et_parse_fragment(
+                f'<c:legend><c:legendPos val="{spec.legend_pos}"/><c:overlay val="0"/></c:legend>'
+            ),
+        )
+
+    # Patch axes (gridlines, visibility, scaling) in-place.
+    cat_ax = plot_area.find(f"{_C_TAG}catAx")
+    if cat_ax is None:
+        cat_ax = plot_area.find(f"{_C_TAG}dateAx")
+    if cat_ax is not None and spec.cat_axis is not None:
+        _et_set_val(cat_ax, f"{_C_TAG}delete", "1" if spec.cat_axis.deleted else "0")
+
+    val_ax = plot_area.find(f"{_C_TAG}valAx")
+    if val_ax is not None and spec.val_axis is not None:
+        _et_set_val(val_ax, f"{_C_TAG}delete", "1" if spec.val_axis.deleted else "0")
+        grid = val_ax.find(f"{_C_TAG}majorGridlines")
+        if spec.val_axis.show_gridlines and grid is None:
+            ax_pos = val_ax.find(f"{_C_TAG}axPos")
+            ins = (list(val_ax).index(ax_pos) + 1) if ax_pos is not None else len(val_ax)
+            val_ax.insert(
+                ins,
+                _et_parse_fragment(
+                    '<c:majorGridlines><c:spPr><a:ln w="9525">'
+                    '<a:solidFill><a:srgbClr val="D9D9D9"/></a:solidFill></a:ln></c:spPr>'
+                    "</c:majorGridlines>"
+                ),
+            )
+        elif not spec.val_axis.show_gridlines and grid is not None:
+            val_ax.remove(grid)
+        scaling = val_ax.find(f"{_C_TAG}scaling")
+        if scaling is not None:
+            for tag, bound in (
+                (f"{_C_TAG}min", spec.val_axis.min_value),
+                (f"{_C_TAG}max", spec.val_axis.max_value),
+            ):
+                b_el = scaling.find(tag)
+                if bound is None:
+                    if b_el is not None:
+                        scaling.remove(b_el)
+                else:
+                    _et_set_val(scaling, tag, f"{bound:g}")
+
+    # Patch explicit chart/plot area fill/stroke only when explicitly requested.
+    if explicit_colors:
+        for parent_el, fill_c, stroke_c in (
+            (plot_area, spec.plot_fill, spec.plot_stroke),
+            (root, spec.chart_fill, spec.chart_stroke),
+        ):
+            if fill_c is not None or stroke_c is not None:
+                parts: list[str] = []
+                if fill_c:
+                    fill_hex = _clean_hex(fill_c, "#ffffff")
+                    parts.append(
+                        f'<a:solidFill><a:srgbClr val="{fill_hex}"/></a:solidFill>'
+                    )
+                if stroke_c:
+                    stroke_hex = _clean_hex(stroke_c, "#d9d9d9")
+                    parts.append(
+                        '<a:ln w="9525"><a:solidFill>'
+                        f'<a:srgbClr val="{stroke_hex}"/></a:solidFill></a:ln>'
+                    )
+                sp_node = _et_parse_fragment(f"<c:spPr>{''.join(parts)}</c:spPr>")
+                old_sp = parent_el.find(f"{_C_TAG}spPr")
+                if old_sp is not None:
+                    pos = list(parent_el).index(old_sp)
+                    parent_el.remove(old_sp)
+                    parent_el.insert(pos, sp_node)
+                else:
+                    parent_el.append(sp_node)
+
+    return _XML_DECL + ET.tostring(root, encoding="unicode")

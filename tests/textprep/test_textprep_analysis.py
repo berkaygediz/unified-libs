@@ -2,8 +2,7 @@
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
 """Profile keys: "default" = {carryCJKAfterClosingQuote: true,
-breakKeepAllAfterPunctuation: true} - the profile the golden
-generator (textprep-vectors) uses."""
+breakKeepAllAfterPunctuation: true} - the profile the golden vector suite uses."""
 
 from __future__ import annotations
 
@@ -48,7 +47,7 @@ PROFILES: dict[str, AnalysisProfile] = {
 
 # ---------------------------------------------------------------------------
 # analyze_text golden (30 cases). Expectations are the rule-based
-# UAX #29 behavior recorded by textprep-vectors; the legacy
+# UAX #29 behavior recorded in the golden vector suite; the legacy
 # dictionary-derived xfail expectations are not part of the corpus.
 
 

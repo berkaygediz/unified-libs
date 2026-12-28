@@ -37,7 +37,7 @@ _ROOT_MODULE_EXPORTS: dict[str, tuple[str, ...]] = {
         "parse_embedded_chart_xlsx",
         "update_chart_spec_from_xlsx",
     ),
-    "diagram": (
+    "diagrams": (
         "DEFAULT_DIAGRAM_PALETTE",
         "DiagramLayoutKind",
         "DiagramNode",

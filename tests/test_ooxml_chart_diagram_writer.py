@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Tests for OOXML chart writer, ChartEx parser, embedded XLSX, and Diagram 5-part writer."""
+"""Tests for OOXML chart writer, ChartEx parser, embedded XLSX, and diagram 5-part writer."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from unified_libs.ooxml.chart_writer import (
     update_chart_spec_from_xlsx,
 )
 from unified_libs.ooxml.charts import ChartAxis, ChartSeries, ChartSpec, parse_chart_xml
-from unified_libs.ooxml.diagram import (
+from unified_libs.ooxml.diagrams import (
     DiagramLayoutKind,
     DiagramNode,
     DiagramSpec,
@@ -155,3 +155,85 @@ def test_diagram_emit_and_parse_all_8_layouts() -> None:
         assert parsed.layout == layout
         assert [n.text for n in parsed.nodes] == ["Plan", "Build", "Verify"]
         assert [c.text for c in parsed.nodes[0].children] == ["Scope"]
+
+
+def test_patch_chart_xml_preserves_theme_scheme_colors_style_and_overlap() -> None:
+    from dataclasses import replace
+
+    from unified_libs.ooxml.chart_writer import patch_chart_xml
+    from unified_libs.ooxml.charts import parse_chart_xml
+    from unified_libs.ooxml.theme import Theme
+
+    themed_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"'
+        ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+        ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+        ' xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"'
+        ' xmlns:c14="http://schemas.microsoft.com/office/drawing/2007/8/2/chart">'
+        '<mc:AlternateContent><mc:Choice Requires="c14">'
+        '<c14:style val="102"/></mc:Choice><mc:Fallback><c:style val="2"/></mc:Fallback>'
+        "</mc:AlternateContent>"
+        "<c:chart>"
+        "<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/>"
+        '<a:p><a:r><a:rPr sz="1400" b="1"/><a:t>Sales</a:t></a:r></a:p>'
+        "</c:rich></c:tx><c:overlay val=\"0\"/></c:title>"
+        "<c:plotArea><c:layout/><c:barChart>"
+        '<c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/>'
+        '<c:ser><c:idx val="0"/><c:order val="0"/>'
+        "<c:tx><c:strRef><c:f>Sheet1!$B$1</c:f>"
+        '<c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>Series 1</c:v></c:pt></c:strCache>'
+        "</c:strRef></c:tx>"
+        '<c:spPr><a:solidFill><a:schemeClr val="accent1"/></a:solidFill></c:spPr>'
+        "<c:cat><c:strRef><c:f>Sheet1!$A$2:$A$3</c:f>"
+        '<c:strCache><c:ptCount val="2"/><c:pt idx="0"><c:v>Q1</c:v></c:pt>'
+        '<c:pt idx="1"><c:v>Q2</c:v></c:pt></c:strCache></c:strRef></c:cat>'
+        "<c:val><c:numRef><c:f>Sheet1!$B$2:$B$3</c:f>"
+        '<c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="2"/>'
+        '<c:pt idx="0"><c:v>4.3</c:v></c:pt><c:pt idx="1"><c:v>2.5</c:v></c:pt>'
+        "</c:numCache></c:numRef></c:val></c:ser>"
+        '<c:gapWidth val="219"/><c:overlap val="-27"/>'
+        '<c:axId val="1001"/><c:axId val="1002"/>'
+        "</c:barChart>"
+        '<c:catAx><c:axId val="1001"/><c:scaling><c:orientation val="minMax"/></c:scaling>'
+        '<c:delete val="0"/><c:axPos val="b"/><c:crossAx val="1002"/></c:catAx>'
+        '<c:valAx><c:axId val="1002"/><c:scaling><c:orientation val="minMax"/></c:scaling>'
+        '<c:delete val="0"/><c:axPos val="l"/><c:majorGridlines/>'
+        '<c:crossAx val="1001"/></c:valAx>'
+        "</c:plotArea>"
+        '<c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend>'
+        "</c:chart></c:chartSpace>"
+    )
+    theme = Theme(colors={"accent1": "156082", "accent2": "E97132", "accent3": "196B24"})
+    parsed = parse_chart_xml(themed_xml, theme=theme)
+    assert parsed is not None
+    assert parsed.series[0].fill_color == "#156082"
+
+    # Toggle data labels and update a numeric value without changing colours.
+    edited = replace(
+        parsed,
+        show_data_labels=True,
+        series=(replace(parsed.series[0], values=(9.0, 2.5)),),
+    )
+    patched = patch_chart_xml(themed_xml, edited, preserve_style=True, explicit_colors=False)
+    assert 'schemeClr val="accent1"' in patched
+    assert 'gapWidth val="219"' in patched
+    assert 'overlap val="-27"' in patched
+    assert 'style val="102"' in patched
+    reparsed = parse_chart_xml(patched, theme=theme)
+    assert reparsed is not None
+    assert reparsed.series[0].fill_color == "#156082"
+    assert reparsed.series[0].values == (9.0, 2.5)
+    assert reparsed.show_data_labels is True
+    assert reparsed.gap_width_pct == 219.0
+    assert reparsed.overlap_pct == -27.0
+
+    # Explicit colour change updates srgbClr while still preserving gapWidth/overlap.
+    recolored = replace(
+        edited,
+        series=(replace(edited.series[0], fill_color="#2b7a4b", stroke_color="#2b7a4b"),),
+    )
+    patched_col = patch_chart_xml(patched, recolored, preserve_style=True, explicit_colors=True)
+    assert 'srgbClr val="2B7A4B"' in patched_col
+    assert 'gapWidth val="219"' in patched_col
+    assert 'overlap val="-27"' in patched_col

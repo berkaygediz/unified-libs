@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Sections consumed from the generator:
+"""Sections consumed from the golden vector suite:
 
 - ``preparedCases`` (22 cases): every parallel array plus the case-level ``segments`` of
 ``prepare_with_segments`` - font ``400 16px Carlito`` with each case's ``whiteSpace`` /
@@ -47,12 +47,12 @@ from unified_libs.textprep.measurement import get_measure_context
 _TESTS = Path(__file__).parent
 GOLDEN = json.loads((_TESTS / "golden" / "linebreak_cases.json").read_text(encoding="utf-8"))
 
-#: The 22 prepare dumps.
+#: The 22 golden prepare dumps.
 CASES: list[dict] = GOLDEN["preparedCases"]
-#: 84 per-maxWidth walk/count/measure observations.
+#: 84 per-maxWidth walk/count/measure golden observations.
 _RESULTS = [(case, result) for case in CASES for result in case["results"]]
 _RESULT_IDS = [f"{case['name']}@{result['maxWidth']}" for case, result in _RESULTS]
-#: The 8 range→text cases with 106 probes.
+#: The 8 golden range→text cases with 106 probes.
 TEXT_CASES: list[dict] = GOLDEN["lineText"]
 _PROBES = [
     (case, index, probe)
@@ -61,7 +61,7 @@ _PROBES = [
 ]
 _PROBE_IDS = [f"{case['name']}#{index}" for case, index, _probe in _PROBES]
 
-#: Deterministic shim font used by the generator (16px -> 8px/grapheme).
+#: Deterministic shim font used by the golden vector suite (16px -> 8px/grapheme).
 FONT = "400 16px Carlito"
 
 #: Arbitrary non-integral line height: ``height == line_count * line_height``

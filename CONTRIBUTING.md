@@ -38,12 +38,15 @@ libraries.
   - `ooxml_crypto` -> `cfb`
   - `ooxml` -> `xml`, `odttf`, `math`
   - `opc` -> `xml`
+  - `xlsx` -> `opc`, `xml`, `sheet`, `numfmt`
+  - `xls` -> `cfb`, `sheet`
+  - `ods` -> `xml`, `sheet`
   No other inter-library imports are allowed.
 - Keep type markers (`py.typed`) and public docstrings. New public functions
   need type annotations and tests.
 - Add focused tests under `tests/` for behavior changes and bug fixes.
 - Update `docs/table_formula_spec.md` for formula grammar or semantics changes,
-  `docs/provenance.md` for generated data or golden changes, and
+  `docs/provenance.md` for generated data or golden fixture changes, and
   `THIRD_PARTY_NOTICES.md` (plus any license file) for bundled third-party data
   changes.
 - Run `ruff check src tests benchmarks tools`, `pytest`, and the benchmark

@@ -126,7 +126,7 @@ use [Semantic Versioning](https://semver.org/).
   edge-case fixes.
 - Tools and provenance: corrected segmentation/table generator paths and
   headers, reproducible STIX extraction scripts, and documented golden
-  golden provenance.
+  vector provenance.
 
 ### Verification
 

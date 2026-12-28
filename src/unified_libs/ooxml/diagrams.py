@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Berkay Gediz and unified-libs contributors
 
-"""Pure-stdlib OOXML Diagram (DrawingML Diagrams) model, parser, and 5-part writer."""
+"""Pure-stdlib OOXML DrawingML diagram model, parser, and 5-part writer."""
 
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ def _deep_text(node: XmlNode | None) -> str:
         else:
             parts.append(_deep_text(ch))
     return "".join(parts)
+
 
 __all__ = [
     "DEFAULT_DIAGRAM_PALETTE",
@@ -68,7 +69,7 @@ class DiagramPayload:
 
 @dataclass(frozen=True, slots=True)
 class DiagramNode:
-    """One semantic node in a Diagram diagram outline."""
+    """One semantic node in a DrawingML diagram outline."""
 
     id: str
     text: str
@@ -77,7 +78,7 @@ class DiagramNode:
 
 @dataclass(frozen=True, slots=True)
 class DiagramSpec:
-    """Format-neutral Diagram specification across 8 canonical diagram layouts."""
+    """Format-neutral DrawingML diagram specification across 8 canonical layouts."""
 
     layout: DiagramLayoutKind = "process"
     nodes: tuple[DiagramNode, ...] = ()
@@ -174,10 +175,14 @@ def parse_diagram_data_xml(data_xml: str) -> DiagramSpec | None:
             if mid not in seen_all:
                 roots.append(_build(mid, seen_all))
 
-    # Extract layout hint from loTypeId if present.
+    # Extract layout hint from loCatId / loTypeId if present.
     layout: DiagramLayoutKind = "process"
     pr_set = find_deep(root, "dgm:prSet")
-    lo_id = (attr(pr_set, "loTypeId") or "").lower() if pr_set is not None else ""
+    lo_id = (
+        f"{attr(pr_set, 'loCatId') or ''} {attr(pr_set, 'loTypeId') or ''}".strip().lower()
+        if pr_set is not None
+        else ""
+    )
     if lo_id:
         for key, kind in (
             ("cycle", "cycle"),

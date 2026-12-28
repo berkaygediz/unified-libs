@@ -1,6 +1,6 @@
 # Table Formula Behavior Specification
 
-Reviewed behavior specification for the unified-libs table formula engine
+Behavior specification for the unified-libs table formula engine
 (`unified_libs.table_formula.evaluator`), derived from product table-formula
 callers, UI requirements, and behavioral tests. It defines required
 user-visible behavior and public API contracts, not an implementation recipe.

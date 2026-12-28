@@ -3,7 +3,7 @@
 
 """Tests for unified_libs.textprep.line_break and line_text.
 
-Sections consumed from the generator (textprep-vectors):
+Sections consumed from the golden vector suite:
 preparedCases (22 cases; 84 walk/raw/count/step/measure results over their
 maxWidth sweeps, 206 normalize probes, 76 stepFromChunk probes) and line_text
 (8 cases, 106 range probes)."""
@@ -282,7 +282,7 @@ def _prepared_text(case: dict) -> PreparedTextWithSegments:
 class TestGoldenLineText:
     @pytest.mark.parametrize(("case", "probe"), _LT_PARAMS, ids=_LT_IDS)
     def test_matches_golden(self, case: dict, probe: dict) -> None:
-        """buildLineTextFromRange reproduces the visible text exactly.
+        """buildLineTextFromRange reproduces the golden visible text exactly.
 
         Ranges are recorded verbatim by the generator, so this pins the
         invisible-segment rules

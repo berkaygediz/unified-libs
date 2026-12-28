@@ -56,10 +56,14 @@ def _odf_formula_to_a1(raw: str) -> str:
     return f if f.startswith("=") else f"={f}"
 
 
+_OF_COMMA_RE = re.compile(r'"(?:[^"]|"")*"|,')
+
+
 def _a1_formula_to_odf(raw: str) -> str:
     body = raw[1:] if raw.startswith("=") else raw
     body = re.sub(r"\b([A-Z]{1,3}[1-9][0-9]*):([A-Z]{1,3}[1-9][0-9]*)\b", r"[.\1:.\2]", body)
     body = re.sub(r"(?<!\.)(?<!\[)\b([A-Z]{1,3}[1-9][0-9]*)\b(?!\])", r"[.\1]", body)
+    body = _OF_COMMA_RE.sub(lambda m: m.group(0) if m.group(0).startswith('"') else ";", body)
     return f"of:={body}"
 
 
@@ -292,7 +296,8 @@ def write_ods_bytes(wb: Workbook) -> bytes:
                 if cell.style_id:
                     attrs.append(f'table:style-name="ce{cell.style_id}"')
                 if cell.formula:
-                    attrs.append(f'table:formula="{escape(_a1_formula_to_odf(cell.formula))}"')
+                    odf_f = escape(_a1_formula_to_odf(cell.formula), {'"': "&quot;"})
+                    attrs.append(f'table:formula="{odf_f}"')
                 val = cell.value
                 text_inner = ""
                 if isinstance(val, bool):
@@ -322,7 +327,8 @@ def write_ods_bytes(wb: Workbook) -> bytes:
         f"{_XML_DECL}"
         f'<office:document-content xmlns:office="{_NS_OFFICE}" '
         f'xmlns:table="{_NS_TABLE}" xmlns:text="{_NS_TEXT}" '
-        f'xmlns:style="{_NS_STYLE}" xmlns:fo="{_NS_FO}" office:version="1.3">'
+        f'xmlns:style="{_NS_STYLE}" xmlns:fo="{_NS_FO}" '
+        'xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" office:version="1.3">'
         f"<office:automatic-styles>{''.join(style_xmls)}</office:automatic-styles>"
         f"<office:body><office:spreadsheet>{''.join(table_xmls)}"
         "</office:spreadsheet></office:body></office:document-content>"

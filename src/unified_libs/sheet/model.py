@@ -15,6 +15,7 @@ __all__ = [
     "Cell",
     "CellStyle",
     "CellValue",
+    "ConditionalFormatRule",
     "MergedRange",
     "Sheet",
     "Workbook",
@@ -177,6 +178,19 @@ class MergedRange:
         return cls(min(r1, r2), min(c1, c2), max(r1, r2), max(c1, c2))
 
 
+@dataclass(frozen=True, slots=True)
+class ConditionalFormatRule:
+    """OOXML worksheet conditional formatting rule."""
+
+    sqref: str
+    rule_type: Literal["cellIs", "dataBar", "colorScale", "iconSet", "expression"]
+    operator: str | None = None
+    formula: str | None = None
+    colors: tuple[str, ...] = ()
+    icon_set: str | None = None
+    priority: int = 1
+
+
 @dataclass(slots=True)
 class Sheet:
     """Sparse worksheet storing cells, dimensions, merges, freeze panes, and filters."""
@@ -191,6 +205,7 @@ class Sheet:
     auto_filter: tuple[int, int, int, int] | None = None
     hidden_rows: set[int] = field(default_factory=set)
     hidden_cols: set[int] = field(default_factory=set)
+    conditional_formats: list[ConditionalFormatRule] = field(default_factory=list)
 
     def bounds(self) -> tuple[int, int]:
         """Return ``(row_count, col_count)`` covering all populated cells and merges."""

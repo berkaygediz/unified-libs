@@ -169,3 +169,63 @@ def test_xlsx_xlfn_extension_formula_roundtrip() -> None:
     assert rt_sh.cells[(0, 0)].formula == '=IFS(A2>10,"IFS(literal)",TRUE,"low")'
     assert rt_sh.cells[(0, 1)].formula == "=ISOWEEKNUM(DATE(2025,1,15))"
     assert rt_sh.cells[(0, 2)].formula == '=XLOOKUP("k",A1:A2,B1:B2,"none")'
+
+
+def test_xlsx_conditional_formatting_roundtrip() -> None:
+    from unified_libs.sheet import ConditionalFormatRule
+
+    sh = Sheet(name="CF")
+    for r, v in enumerate((10, 25, 50, 90)):
+        sh.cells[(r, 0)] = Cell(value=v)
+    sh.conditional_formats.extend(
+        [
+            ConditionalFormatRule(
+                sqref="A1:A4", rule_type="dataBar", colors=("#2563EB",), priority=1
+            ),
+            ConditionalFormatRule(
+                sqref="A1:A4",
+                rule_type="colorScale",
+                colors=("#DC2626", "#FACC15", "#16A34A"),
+                priority=2,
+            ),
+            ConditionalFormatRule(
+                sqref="A1:A4", rule_type="iconSet", icon_set="3Arrows", priority=3
+            ),
+            ConditionalFormatRule(
+                sqref="A1:A4",
+                rule_type="cellIs",
+                operator="greaterThan",
+                formula="40",
+                priority=4,
+            ),
+        ]
+    )
+    wb = Workbook(sheets=[sh])
+    rt = read_xlsx_bytes(write_xlsx_bytes(wb))
+    cfs = rt.sheets[0].conditional_formats
+    assert len(cfs) == 4
+    assert cfs[0].rule_type == "dataBar" and cfs[0].colors == ("#2563eb",)
+    assert cfs[1].rule_type == "colorScale" and len(cfs[1].colors) == 3
+    assert cfs[2].rule_type == "iconSet" and cfs[2].icon_set == "3Arrows"
+    assert (
+        cfs[3].rule_type == "cellIs"
+        and cfs[3].operator == "greaterThan"
+        and cfs[3].formula == "40"
+    )
+
+
+def test_ods_openformula_quoted_args_and_namespace_roundtrip() -> None:
+    import io
+    import zipfile
+
+    sh = Sheet(name="OF")
+    sh.cells[(0, 0)] = Cell(formula='=SUMIF(A2:A5,"Eng,North",B2:B5)')
+    wb = Workbook(sheets=[sh])
+    raw = write_ods_bytes(wb)
+    with zipfile.ZipFile(io.BytesIO(raw), "r") as zf:
+        xml_txt = zf.read("content.xml").decode("utf-8")
+    assert 'xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2"' in xml_txt
+    assert "&quot;Eng,North&quot;" in xml_txt
+    assert ";[." in xml_txt
+    rt = read_ods_bytes(raw)
+    assert rt.sheets[0].cells[(0, 0)].formula == '=SUMIF(A2:A5,"Eng,North",B2:B5)'

@@ -344,11 +344,56 @@ def _build_sheet_xml(
         m_items = "".join(f'<mergeCell ref="{m.to_a1()}"/>' for m in sheet.merges)
         merges_xml = f'<mergeCells count="{len(sheet.merges)}">{m_items}</mergeCells>'
 
+    cf_xml = ""
+    if sheet.conditional_formats:
+        cf_parts: list[str] = []
+        for idx, cf in enumerate(sheet.conditional_formats, start=1):
+            prio = cf.priority if cf.priority > 0 else idx
+            r_attrs = [f'type="{escape(cf.rule_type)}"', f'priority="{prio}"']
+            if cf.operator:
+                r_attrs.append(f'operator="{escape(cf.operator)}"')
+            inner = ""
+            if cf.rule_type == "dataBar":
+                col = _argb(cf.colors[0]) if cf.colors else "FF2563EB"
+                inner = (
+                    '<dataBar><cfvo type="min"/><cfvo type="max"/>'
+                    f'<color rgb="{col or "FF2563EB"}"/></dataBar>'
+                )
+            elif cf.rule_type == "colorScale":
+                cols = [_argb(c) or "FF2563EB" for c in cf.colors] or ["FFDC2626", "FF16A34A"]
+                if len(cols) >= 3:
+                    cfvos = (
+                        '<cfvo type="min"/><cfvo type="percentile" val="50"/>'
+                        '<cfvo type="max"/>'
+                    )
+                    c_tags = "".join(f'<color rgb="{c}"/>' for c in cols[:3])
+                else:
+                    cfvos = '<cfvo type="min"/><cfvo type="max"/>'
+                    c_tags = "".join(f'<color rgb="{c}"/>' for c in cols[:2])
+                inner = f"<colorScale>{cfvos}{c_tags}</colorScale>"
+            elif cf.rule_type == "iconSet":
+                iset = f' iconSet="{escape(cf.icon_set)}"' if cf.icon_set else ""
+                inner = (
+                    f"<iconSet{iset}>"
+                    '<cfvo type="percent" val="0"/>'
+                    '<cfvo type="percent" val="33"/>'
+                    '<cfvo type="percent" val="67"/>'
+                    "</iconSet>"
+                )
+            elif cf.formula:
+                inner = f"<formula>{escape(cf.formula)}</formula>"
+            cf_parts.append(
+                f'<conditionalFormatting sqref="{escape(cf.sqref)}">'
+                f'<cfRule {" ".join(r_attrs)}>{inner}</cfRule>'
+                "</conditionalFormatting>"
+            )
+        cf_xml = "".join(cf_parts)
+
     return (
         f'{_XML_DECL}<worksheet xmlns="{_S_NS}">'
         f"{views_xml}{cols_xml}"
         f"<sheetData>{''.join(row_parts)}</sheetData>"
-        f"{af_xml}{merges_xml}"
+        f"{af_xml}{merges_xml}{cf_xml}"
         "</worksheet>"
     )
 

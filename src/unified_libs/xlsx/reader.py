@@ -18,6 +18,7 @@ from unified_libs.sheet import (
     Cell,
     CellStyle,
     CellValue,
+    ConditionalFormatRule,
     MergedRange,
     Sheet,
     Workbook,
@@ -368,6 +369,50 @@ def _parse_sheet(
                         sheet.merges.append(MergedRange.from_a1(ref))
                     except ValueError:
                         pass
+                elem.clear()
+            elif lt == "conditionalFormatting":
+                sqref = elem.attrib.get("sqref", "").strip()
+                if sqref:
+                    for rule_el in elem:
+                        if _local(rule_el.tag) != "cfRule":
+                            continue
+                        rtype = rule_el.attrib.get("type", "")
+                        if rtype not in (
+                            "cellIs",
+                            "dataBar",
+                            "colorScale",
+                            "iconSet",
+                            "expression",
+                        ):
+                            continue
+                        op = rule_el.attrib.get("operator")
+                        prio = _int_attr(rule_el, "priority", 1)
+                        formula_txt: str | None = None
+                        colors: list[str] = []
+                        icon_set: str | None = None
+                        for sub in rule_el:
+                            slt = _local(sub.tag)
+                            if slt == "formula" and sub.text:
+                                formula_txt = sub.text.strip()
+                            elif slt in ("dataBar", "colorScale"):
+                                for ch in sub:
+                                    if _local(ch.tag) == "color":
+                                        rgb = _clean_rgb(ch.attrib.get("rgb"))
+                                        if rgb:
+                                            colors.append(rgb)
+                            elif slt == "iconSet":
+                                icon_set = sub.attrib.get("iconSet")
+                        sheet.conditional_formats.append(
+                            ConditionalFormatRule(
+                                sqref=sqref,
+                                rule_type=rtype,  # type: ignore[arg-type]
+                                operator=op,
+                                formula=formula_txt,
+                                colors=tuple(colors),
+                                icon_set=icon_set,
+                                priority=prio,
+                            )
+                        )
                 elem.clear()
             elif lt == "pane":
                 if elem.attrib.get("state") in ("frozen", "frozenSplit"):

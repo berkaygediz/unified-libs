@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a bug or compatibility issue in unified-libs
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the issue and affected subpackage.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Provide a short Python snippet or input fixture.
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version and OS
+      placeholder: "Python 3.14 on Linux / Windows"
+    validations:
+      required: true

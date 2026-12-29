@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose a standard-library module or format enhancement in unified-libs
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Requested capability
+      description: Describe the format or API need.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Design notes
+      description: Note any performance or zero-dependency considerations.

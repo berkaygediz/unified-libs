@@ -4,6 +4,13 @@ All notable changes to unified-libs are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases
 use [Semantic Versioning](https://semver.org/).
 
+## [2.4.1] - 2026-12-29
+
+### Changed
+
+- Added GitHub issue templates, pull request template, and Dependabot
+  configuration, and aligned the package to the unified 2.4.1 release line.
+
 ## [2.4.0] - 2026-12-29
 
 ### Added

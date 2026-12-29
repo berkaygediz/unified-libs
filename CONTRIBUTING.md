@@ -22,8 +22,7 @@ uv run python tools/lib_benchmarks.py
 
 Run one benchmark with `uv run python -P benchmarks/<name>.py`; the `-P` flag
 prevents the sibling `benchmarks/xml.py` from shadowing the standard-library
-`xml` package. The runner accepts `--lib <name>` to select one of the 12
-libraries.
+`xml` package. The runner accepts `--lib <name>` to run a single benchmark.
 
 ## Guidelines
 
@@ -31,17 +30,8 @@ libraries.
   use only the Python standard library.
 - Keep shared helpers in their owning library. Libraries may import each other
   only through documented one-way dependencies on lower-level unified-libs
-  packages that avoid duplicating shared code. Keep the graph acyclic,
-  document changes in the README, and keep this edge list current:
-  - `math` -> `xml`, `unicode_text`
-  - `textprep` -> `unicode_text`
-  - `ooxml_crypto` -> `cfb`
-  - `ooxml` -> `xml`, `odttf`, `math`
-  - `opc` -> `xml`
-  - `xlsx` -> `opc`, `xml`, `sheet`, `numfmt`
-  - `xls` -> `cfb`, `sheet`
-  - `ods` -> `xml`, `sheet`
-  No other inter-library imports are allowed.
+  packages that avoid duplicating shared code. Keep the dependency graph acyclic
+  and maintain the canonical edge list in [README.md](README.md#dependencies).
 - Keep type markers (`py.typed`) and public docstrings. New public functions
   need type annotations and tests.
 - Add focused tests under `tests/` for behavior changes and bug fixes.

@@ -27,7 +27,7 @@ Build and install a wheel from a source checkout:
 git clone https://github.com/berkaygediz/unified-libs.git
 cd unified-libs
 uv build
-pip install dist/unified_libs-2.4.0-py3-none-any.whl
+pip install dist/unified_libs-*.whl
 ```
 
 The base wheel always includes all 19 libraries. The per-library extras
@@ -47,7 +47,7 @@ and source archive to the GitHub release.
 | `xml` | `unified_libs.xml` | Strict/tolerant XML parsing, node model, emitter/writer helpers, and tree queries |
 | `cfb` | `unified_libs.cfb` | Read-only Compound File Binary (OLE2) container reader |
 | `odttf` | `unified_libs.odttf` | Open XML embedded font obfuscation and deobfuscation |
-| `ooxml-crypto` | `unified_libs.ooxml_crypto` | Encrypted OOXML detection and MS-OFFCRYPTO `EncryptionInfo` header inspection |
+| `ooxml-crypto` | `unified_libs.ooxml_crypto` | Encrypted OOXML/ODT detection, MS-OFFCRYPTO `EncryptionInfo` parsing, and AES-256 Agile/Standard encryption & decryption |
 | `table-formula` | `unified_libs.table_formula` | Table formula parsing, evaluation, and numeric/picture formatting |
 | `hyphenation` | `unified_libs.hyphenation` | Multilingual break-table and algorithmic hyphenation with soft-hyphen insertion |
 | `textprep` | `unified_libs.textprep` | Text normalization/analysis, bidi levels, line breaking, layout, and measurement helpers |
@@ -118,9 +118,9 @@ uv run python -P benchmarks/math.py
 uv run python -P benchmarks/ooxml.py
 ```
 
-The 12 benchmark scripts are `cfb.py`, `hyphenation.py`, `math.py`, `msdoc.py`,
-`odttf.py`, `ooxml.py`, `ooxml_crypto.py`, `opc.py`, `table_formula.py`,
-`textprep.py`, `unicode_text.py`, and `xml.py`.
+The 13 benchmark scripts cover `cfb.py`, `hyphenation.py`, `math.py`, `msdoc.py`,
+`odttf.py`, `ooxml.py`, `ooxml_crypto.py`, `opc.py`, `svg.py`,
+`table_formula.py`, `textprep.py`, `unicode_text.py`, and `xml.py`.
 
 - Formula parser specification: [docs/table_formula_spec.md](docs/table_formula_spec.md)
 - Data and golden provenance: [docs/provenance.md](docs/provenance.md)

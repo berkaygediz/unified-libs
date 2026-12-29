@@ -49,7 +49,7 @@ jobs:
         run: uv run --no-sync python -c "import glob, subprocess, sys; wheels = glob.glob('dist/unified_libs-*.whl'); assert len(wheels) == 1, wheels; subprocess.check_call(['uv', 'pip', 'install', '--python', sys.executable, '--force-reinstall', '--no-deps', wheels[0]])"
       - name: Wheel smoke and tag version check
         run: uv run --no-sync python -P tools/wheel_smoke.py "${{ steps.version.outputs.version }}" --wheel "dist/unified_libs-${{ steps.version.outputs.version }}-py3-none-any.whl"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/*

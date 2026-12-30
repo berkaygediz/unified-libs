@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unified-libs"
-version = "2.4.1"
+version = "2.5.0"
 description = "Standalone, stdlib-only Python libraries for text, XML, OOXML, and spreadsheet processing."
 readme = "README.md"
 license = "Apache-2.0"

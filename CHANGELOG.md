@@ -4,6 +4,15 @@ All notable changes to unified-libs are documented in this file. The format
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases
 use [Semantic Versioning](https://semver.org/).
 
+## [2.5.0] - 2026-12-30
+
+### Changed
+
+- Upgraded CI and Release workflows to current GitHub Actions major versions
+  (`actions/checkout@v7`, `actions/setup-python@v7`, `actions/upload-artifact@v7`,
+  `actions/download-artifact@v8`, `softprops/action-gh-release@v3`).
+- Aligned the package to the unified 2.5.0 ecosystem release line.
+
 ## [2.4.1] - 2026-12-29
 
 ### Changed
